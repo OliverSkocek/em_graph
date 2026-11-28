@@ -3247,46 +3247,310 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 		\frac12\bigl(m^2+\omega_j^2\bigr)z_j\overline z_j.
 	\end{equation}
 \end{theorem}
-\begin{proof} 
-	Der Hamiltonoperator l\"asst sich zerlegen als:
-\begin{equation*}
-	\hat{H} = \hat{T} + \hat{V}
-\end{equation*}
-wobei
-\begin{align*}
-	&\hat{T} = -\frac{1}{2}\sum_{x\in V}(\frac{\partial^2}{\partial \Phi_{R}(x)^2}+\frac{\partial^2}{\partial \Phi_{I}(x)^2})= -2\sum_{x\in V}\frac{\partial^2}{\partial \overline{\Phi}(x)\partial \Phi(x)}\\
-	&\hat{V} = \frac{1}{2}(\langle \Phi, (\Delta^{a}_r+ m^2)\Phi\rangle_{\mathfrak{E},\mathbb{C}})
-\end{align*}
-Der zugehörige Eich-Laplace Operator ist positiv definit und l\"asst sich nach dem Spektralsatz schreiben als
+\begin{proof}
+	Wir zerlegen den Hamiltonoperator in einen kinetischen und einen
+	Potentialterm:
 	\begin{equation*}
-	\Delta^{a}_r = U^\dagger R U
-\end{equation*}
-wobei $U$ eine unit\"are Matrix und $R$ eine nichtnegative Diagonalmatrix ist.\\
-\\
-Wie in Theorem~\ref{thm:hamilton_sum} definieren wir: 
-\begin{equation*}
-	\hat{U}(\psi)(q)=\psi(U(q))
-\end{equation*}
-Nachdem \(U\) unitär ist können wir wieder mit Hilfe des Transformationssatzes für Integrale die Unitarität von $\hat{U}$ zeigen und die adjungierte ist gegeben durch 
-\begin{equation*}
-	\hat{U}^\dagger(\psi)(q)=\psi(U^\dagger(q))
-\end{equation*}
-Der Rest des Beweises läuft analog zum Beweis von Theorem~\ref{thm:hamilton_sum}. Ein Unterschied ist, dass der \(\Delta^{a}_r + m^2\) positiv ist.\\
-\\
-Fangen wir an mit der Invarianz des Laplace Operators unter unitärer Transformation:
+		\hat H_{\mathrm{KG}}=\hat T+\hat V,
+	\end{equation*}
+	wobei
 	\begin{align*}
-	\sum_{x\in V}\frac{\partial}{\partial \overline{\Phi(x)}}\frac{\partial}{\partial \Phi(x)}\phi(U(\Phi))&=
-	\sum_{x\in V}\frac{\partial}{\partial \overline{\Phi(x)}}(\sum_{y\in V}U_{y,x}\frac{\partial}{\partial \Phi^{'}(y)}\phi)(U(\Phi))\\
-	&=
-	\sum_{x\in V}(\sum_{z\in V}\sum_{y\in V}\overline{U}_{z,x}U_{y,x}\frac{\partial^2}{\partial \overline{\Phi^{'}(z)}\partial \Phi^{'}(y)}\phi)(U(a))\\
-	&=
-	(\sum_{z\in V}\sum_{y\in V}\delta_{y,z}\frac{\partial^2}{\partial \overline{\Phi^{'}(z)}\partial \Phi^{'}(y)})\phi(U(a))\\
-	&=
-	(\sum_{y\in V}\frac{\partial^2}{\partial \overline{\Phi^{'}(y)}\partial \Phi^{'}(y)}\phi)(U(a))\\
-\end{align*}
-Hier haben wir die Kettenregel des Wirtinger Kalküls verwendet.\\
-\\
-Der Beweis für potentielle Energie $\hat{V}$ ist komplett analog zu dem Beweis von Theorem~\ref{thm:hamilton_sum}.
+		\hat T
+		&=
+		-\frac12\sum_{x\in V}
+		\frac{1}{A_D(x)}
+		\left(
+		\frac{\partial^2}{\partial\Phi_R(x)^2}
+		+
+		\frac{\partial^2}{\partial\Phi_I(x)^2}
+		\right)
+		\\
+		&=
+		-2\sum_{x\in V}
+		\frac{1}{A_D(x)}
+		\frac{\partial^2}{\partial\overline{\Phi(x)}\partial\Phi(x)},
+		\\
+		\hat V
+		&=
+		\frac12
+		\left\langle
+		\hat\Phi,\,
+		(\Delta_r^a+m^2)\hat\Phi
+		\right\rangle_{\lambda\mathfrak E}.
+	\end{align*}
+	Wie im Fall der Maxwell Theorie wenden wir eine lineare Skalierung 
+	\[
+	S:=\sqrt{A_D}.
+	\]
+ ein und führen neue komplexe Feldkoordinaten ein durch
+	\[
+	\widetilde\Phi:=\sqrt{A_D}\Phi.
+	\]
+	Dann gilt
+	\[
+	\frac{\partial}{\partial\Phi(x)}
+	=
+	\sqrt{A_D}\,
+	\frac{\partial}{\partial\widetilde\Phi(x)},
+	\qquad
+	\frac{\partial}{\partial\overline{\Phi(x)}}
+	=
+	\sqrt{A_D}\,
+	\frac{\partial}{\partial\overline{\widetilde\Phi(x)}}.
+	\]
+	Einsetzen in den kinetischen Term ergibt
+	\begin{align*}
+		\hat T
+		&=
+		-\frac12\sum_{x\in V}
+		\frac{1}{A_D}
+		\left(
+		A_D
+		\frac{\partial^2}{\partial\widetilde\Phi_R(x)^2}
+		+
+		A_D
+		\frac{\partial^2}{\partial\widetilde\Phi_I(x)^2}
+		\right)
+		\\
+		&=
+		-\frac12\sum_{x\in V}
+		\left(
+		\frac{\partial^2}{\partial\widetilde\Phi_R(x)^2}
+		+
+		\frac{\partial^2}{\partial\widetilde\Phi_I(x)^2}
+		\right)
+		\\
+		&=
+		-2\sum_{x\in V}
+		\frac{\partial^2}
+		{\partial\overline{\widetilde\Phi(x)}\partial\widetilde\Phi(x)}.
+	\end{align*}
+	Der kinetische Term ist in den Koordinaten \(\widetilde\Phi\) also
+	metrikfrei.\\
+	\\
+	Für den Potentialterm gilt
+	\begin{align*}
+		\hat V
+		&=
+		\frac12
+		\left\langle
+		\Phi,\,
+		(\Delta_r^a+m^2)\Phi
+		\right\rangle_{\lambda\mathfrak E}
+		\\
+		&=
+		\frac12
+		\left\langle
+		S^{-1}\widetilde\Phi,\,
+		S^2(\Delta_r^a+m^2)S^{-1}\widetilde\Phi
+		\right\rangle_{\mathfrak E}
+		\\
+		&=
+		\frac12
+		\left\langle
+		\widetilde\Phi,\,
+		S(\Delta_r^a+m^2)S^{-1}\widetilde\Phi
+		\right\rangle_{\mathfrak E}.
+	\end{align*}
+	Der Operator
+	\[
+	L:=S^2(\Delta_r^a+m^2)
+	\]
+	ist bezüglich des ungewichteten Skalarprodukts
+	\(\langle\cdot,\cdot\rangle_{\mathfrak E}\)
+	selbstadjungiert. Da \(m>0\) ist und \(\Delta_r^a\) positiv
+	semidefinit ist, ist \(L\) positiv definit. Daher ist auch
+	\[
+	\widetilde L:=S(\Delta_r^a+m^2)S^{-1}
+	\]
+	bezüglich des ungewichteten Skalarprodukts
+	\(\langle\cdot,\cdot\rangle_{\mathfrak E}\)
+	selbstadjungiert und positiv definit.
+	\\
+	\\
+	Nach dem Spektralsatz existieren eine unitäre Matrix
+	\(U\in\mathbb C^{V\times V}\) und positive Zahlen
+	\(\lambda_1,\dots,\lambda_{|V|}>0\), sodass
+	\[
+	\widetilde L=U^\dagger D U,
+	\qquad
+	D=\operatorname{diag}(\lambda_1,\dots,\lambda_{|V|}).
+	\]
+	Wir definieren daher die weiteren Koordinaten
+	\[
+	Z:=U\widetilde\Phi.
+	\]
+	Als Nächstes zeigen wir, dass der kinetische Term unter dieser
+	unitären Koordinatentransformation invariant bleibt. Sei
+	\(\phi\in\mathfrak D_{\mathrm{KG}}\). Nach der Kettenregel des
+	Wirtinger-Kalküls gilt
+	\begin{align*}
+		\sum_{x\in V}
+		\frac{\partial}{\partial\overline{\widetilde\Phi(x)}}
+		\frac{\partial}{\partial\widetilde\Phi(x)}
+		\phi(U\widetilde\Phi)
+		&=
+		\sum_{x\in V}
+		\frac{\partial}{\partial\overline{\widetilde\Phi(x)}}
+		\left(
+		\sum_{y\in V}
+		U_{y,x}
+		\frac{\partial\phi}{\partial Z(y)}
+		\right)(U\widetilde\Phi)
+		\\
+		&=
+		\sum_{x\in V}
+		\left(
+		\sum_{y\in V}\sum_{z\in V}
+		\overline{U_{y,x}}U_{z,x}
+		\frac{\partial^2\phi}
+		{\partial\overline{Z(y)}\partial Z(z)}
+		\right)(U\widetilde\Phi)
+		\\
+		&=
+		\sum_{y\in V}\sum_{z\in V}
+		\left(
+		\sum_{x\in V}
+		\overline{U_{y,x}}U_{z,x}
+		\right)
+		\frac{\partial^2\phi}
+		{\partial\overline{Z(y)}\partial Z(z)}
+		(U\widetilde\Phi)
+		\\
+		&=
+		\sum_{y\in V}
+		\frac{\partial^2\phi}
+		{\partial\overline{Z(y)}\partial Z(y)}
+		(U\widetilde\Phi).
+	\end{align*}
+	Im vorletzten Schritt wurde die Unitarität von \(U\),
+	\[
+	\sum_{x\in V}\overline{U_{y,x}}U_{z,x}=\delta_{y,z},
+	\]
+	verwendet. Somit gilt
+	\[
+	\hat T
+	=
+	-2\sum_{x\in V}
+	\frac{\partial^2}
+	{\partial\overline{Z(x)}\partial Z(x)}.
+	\]
+	Für den Potentialterm erhalten wir
+	\begin{align*}
+		\hat V
+		&=
+		\frac12
+		\left\langle
+		\widetilde\Phi,\,
+		\widetilde L\widetilde\Phi
+		\right\rangle_{\mathfrak E}
+		\\
+		&=
+		\frac12
+		\left\langle
+		U^\dagger Z,\,
+		\widetilde LU^\dagger Z
+		\right\rangle_{\mathbb{C}^V}
+		\\
+		&=
+		\frac12
+		\left\langle
+		Z,\,
+		U\widetilde LU^\dagger Z
+		\right\rangle_{\mathbb{C}^V}
+		\\
+		&=
+		\frac12
+		\sum_{x\in V}
+		\lambda_x\overline{Z(x)}Z(x).
+	\end{align*}
+	Es bleibt die entsprechende unitäre Transformation auf dem
+	Hilbertraum zu definieren. Die Gesamtabbildung der Feldkoordinaten ist
+	\[
+	T:=US.
+	\]
+	Da \(S\) positiv diagonal und \(U\) unitär ist, gilt
+	\[
+	|\det T|=|\det U|\det(S)=\det(S).
+	\]
+	Wir definieren daher
+	\begin{equation}
+		\widehat U(\psi)(\Phi)
+		:=
+		\det(S)\,\psi(T\Phi),
+		\qquad
+		\psi\in\mathfrak H_{\mathrm{KG}}(G).
+		\label{eq:KG-Hilberttrafo}
+	\end{equation}
+	Mit dem Transformationssatz für Integrale folgt
+	\begin{align*}
+		\|\widehat U\psi\|_{\mathfrak H_{\mathrm{KG}}}^2
+		&=
+		\int_{\mathfrak E_{\mathbb C}(G)}
+		\left|
+		\det(S)\psi(T\Phi)
+		\right|^2
+		\,d\lambda(\Phi)
+		\\
+		&=
+		\det(S)^2
+		\int_{\mathfrak E_{\mathbb C}(G)}
+		|\psi(T\Phi)|^2
+		\,d\lambda(\Phi)
+		\\
+		&=
+		\det(S)^2
+		\det(S)^{-2}
+		\int_{\mathfrak E_{\mathbb C}(G)}
+		|\psi(\xi)|^2
+		\,d\lambda(\xi)
+		\\
+		&=
+		\|\psi\|_{\mathfrak H_{\mathrm{KG}}}^2.
+	\end{align*}
+	Also ist \(\widehat U\) unitär. Seine Adjungierte ist gegeben durch
+	\begin{equation}
+		\widehat U^\dagger(\psi)(\xi)
+		=
+		\det(S)^{-1}\psi(T^{-1}\xi).
+		\label{eq:KG-Hilberttrafo-adj}
+	\end{equation}
+	Schließlich ist
+\[
+	\widehat U^\dagger\hat H_{\mathrm{KG}}\widehat U	=
+	\sum_{x\in V}\hat h_x,
+	\label{eq:KG-Hamilton-Zerlegung}
+\]
+	wobei
+	\begin{equation}
+	\hat h_x
+	=
+	-2
+	\frac{\partial^2}
+	{\partial\overline{Z(x)}\partial Z(x)}
+	+
+	\frac{\lambda_x}{2}
+	\overline{Z(x)}Z(x).
+	\label{eq:KG-Modenoperator}
+	\end{equation}
+	genau der Hamiltonoperator in den Koordinaten \(Z\) ist. Wegen
+	\(\lambda_x>0\) setzen wir
+	\[
+	\omega_x:=\sqrt{\lambda_x}>0.
+	\]
+	Damit lässt sich jeder Modenoperator als
+	\begin{equation}
+		\hat h_x
+		=
+		-2
+		\frac{\partial^2}
+		{\partial\overline{Z(x)}\partial Z(x)}
+		+
+		\frac{\omega_x^2}{2}
+		\overline{Z(x)}Z(x)
+		\label{eq:KG-Modenoperator-Frequenz}
+	\end{equation}
+	schreiben. Dies beweist die behauptete Zerlegung.
 \end{proof}
 \noindent
 Die wichtigste lokal erhaltene Größe der Klein-Gordon-Theorie neben der Gesamtenergie $H$ ist die Ladung $q = \Im(\overline{\Phi}\,\Phi')$. 
