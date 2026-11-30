@@ -303,10 +303,11 @@ Wir fassen die bisher beschriebenen Eigenschaften von Gittern nun in einer Defin
 	Die Ecken von $G$ stimmen über die Abbildung $x \mapsto \mathbb{F}(x)$ eindeutig mit den Flächen von $(G^D)^D$ überein.
 	\\
 	\\
-	Die Definition der dualen Orientierung~\ref{fig:proof_orienation} führt bei der zweiten Anwendung wieder zurück zur ursprünglichen Orientierung. Wenn die primäre Orientierung von $A_1$ von die Kante $e$ von $x$ nach $y$ durchläuft, dann zeigt die duale Orientierung von $\mathbb{F}(x)$ von $A_2$ anch $A_1$. Weiters zeigt die biduale Orientierung von $A_1$ zeigt dann wieder von $x$ nach $y$.
+	Die Definition der dualen Orientierung~\ref{fig:proof_orienation} der Elemente führt bei der zweiten Anwendung wieder zurück zur ursprünglichen Orientierung. Wenn die primäre Orientierung von $A_1$ die Kante $e$ von $x$ nach $y$ durchläuft, dann zeigt die duale Orientierung von $\mathbb{F}(x)$ von $A_2$ nach $A_1$. Weiters zeigt die biduale Orientierung von $A_1$  dann wieder von $x$ nach $y$.
 	\\
 	\\
-	Folgen wir aber analog der Definition der dualen Ausrichtung so liefert die zweifache Anwendung die entgegengesetzte Richtung der Kanten. Die ungerichtete Kantenbeziehung bleibt aber erhalten womit der Satz bewiesen ist.
+	Folgen wir aber analog der Definition der dualen Ausrichtung der Kanten so liefert die zweifache Anwendung die entgegengesetzte Richtung der Kanten. Die ungerichtete Kantenbeziehung bleibt aber erhalten womit der Satz bewiesen ist.
+	
 \end{proof}
 \begin{definition}[Metrisches Netz]
 	Sei \(G=(V,E,F, p,q)\) ein Netz,
@@ -333,9 +334,9 @@ Wir fassen die bisher beschriebenen Eigenschaften von Gittern nun in einer Defin
 	die \textbf{duale Flächenfunktion} \(\mathbb{A}_D \colon V \to
 	\mathbb{R}_{>0}\) werden definiert durch
 	\[
-	\mathbb{A}(A) := \sum_{e \in \partial A} \frac{r(e) \cdot h_{\mathrm{in}(A)}(e)}{2},
+	\mathbb{A}(A) := \sum_{e \in  A} \frac{r(e) \cdot h_{\mathrm{in}(A)}(e)}{2},
 	\qquad
-	\mathbb{A}_D(x) := \sum_{e \in \partial \mathbb{F}(x)} \frac{r_D(e) \cdot
+	\mathbb{A}_D(x) := \sum_{e \in  \mathbb{F}(x)} \frac{r_D(e) \cdot
 		h_{D\mathrm{in}(\mathbb{F}(x))}(e)}{2},
 	\]
 	wobei \(\mathbb{F}(x)\) das duale Element um die Ecke \(x\) ist und
@@ -380,30 +381,50 @@ zusammenhängend ist.
 		\(A\in U(\gamma)\), falls \(\gamma\) die gemeinsame Kante im Uhrzeigersinn
 		von \(A\) durchläuft, und \(A\in I(\gamma)\) sonst.
 		
-		\item Für jedes nicht an \(\gamma\) angrenzende Element \(A\) gilt:
-		\(A\) gehört zu derselben Teilmenge wie alle zu \(A\) benachbarten
-		Elemente.
+		\item Zwei Elemente, die eine Kante $e$ teilen, die nicht auf $\gamma$ liegt, gehören
+		zum selben Teilnetz.
 	\end{itemize}
 	Wenn eine Netzteilung bezüglich $\gamma$ existiert, dann nennen wir $\gamma$ \textbf{zerlegend}.\\
 	\\
 	Die Mengen \(I(\gamma)\) und \(U(\gamma)\) nennen wir das \textbf{innere}
 	beziehungsweise \textbf{äußere Teilnetz} von \(G\) bezüglich \(\gamma\).
 \end{definition}
-\begin{proposition}[Jordanscher Kurvensatz]\label{prop: 13}
-Sei \(G=(V,E,F,p,q)\) ein planares Netz, dann ist jeder nichttiviale\footnote{Ein nichttrivialer Pfad besteht aus mindestens einer Kante.} einfach geschlossener Pfad $\gamma$ zerlegend.	
+\begin{proposition}[Netzteilung]\label{prop: 13}
+	Sei $G=(V,E,F,p,q)$ ein planares Netz. Dann ist jeder einfach geschlossene Pfad $\gamma$
+	mit mindestens drei Kanten zerlegend.
 \end{proposition}
 \begin{proof}
-	Sei \(\iota\colon G\hookrightarrow\mathbb{R}^2\) eine planare Einbettung.
-	Dann ist \(\iota(\gamma)\) eine einfache geschlossene Kurve in der Ebene.
-	Nach dem Jordan-Kurvensatz zerlegt \(\iota(\gamma)\) die Ebene in zwei
-	Zusammenhangskomponenten \(U_{\mathrm{in}},U_{\mathrm{out}}\). Jedes
-	Element \(A\in F\) liegt vollständig im Abschluss genau einer dieser
-	Komponenten. Durch
+	Sei $\iota\colon G\hookrightarrow\mathbb{R}^2$ eine planare Einbettung, deren Gebiete die
+	Elemente von $F$ sind. Dann ist $\iota(\gamma)$ ein einfach geschlossener Polygonzug, und
+	nach dem Jordanschen Kurvensatz hat $\mathbb{R}^2\setminus\iota(\gamma)$ genau zwei
+	Zusammenhangskomponenten, die beide $\iota(\gamma)$ als Rand haben. Die Komponente links
+	von $\gamma$ (in Durchlaufrichtung) sei $U_\ell$, die rechts davon $U_r$; dies ist längs
+	ganz $\gamma$ dieselbe Komponente.
+	\\
+	\\
+	\emph{Orientierung.} Die Randorientierungen zweier an eine Kante grenzender Flächen sind
+	dort entgegengesetzt, ebenso die Elementorientierungen (Verträglichkeit). Da der duale
+	Graph zusammenhängend ist (Satz~\ref{def:netz}), stimmen die Elementorientierungen entweder
+	alle mit den von der Orientierung der Ebene induzierten überein oder alle nicht; im zweiten
+	Fall wählen wir die Gegenorientierung der Ebene. Dann durchläuft $\gamma$ eine Kante $e\in A$
+	genau dann gegen den Uhrzeigersinn von $A$, wenn $A$ links von $\gamma$ liegt.
+	\\
+	\\
+	\emph{Zuordnung.} Das Innere $\mathrm{int}(A)$ ist zusammenhängend und trifft $\iota(\gamma)$
+	nicht, liegt also in genau einer Komponente. Setze
 	\[
-	I(\gamma):=\{A\in F:\mathrm{int}(A)\subseteq U_{\mathrm{in}}\},\qquad
-	U(\gamma):=\{A\in F:\mathrm{int}(A)\subseteq U_{\mathrm{out}}\}
+	I(\gamma):=\{A\in F:\mathrm{int}(A)\subseteq U_\ell\},\qquad
+	U(\gamma):=\{A\in F:\mathrm{int}(A)\subseteq U_r\}.
 	\]
-	ist eine Netzteilung gemäß Definition gegeben.
+	Ein an $\gamma$ angrenzendes Element $A$ liegt nach der Orientierungsüberlegung genau dann in
+	$I(\gamma)$, wenn $\gamma$ die gemeinsame Kante gegen den Uhrzeigersinn von $A$ durchläuft;
+	das ist für alle gemeinsamen Kanten dieselbe Aussage, da $\mathrm{int}(A)$ in einer
+	Komponente liegt.\\
+	\\
+	\emph{Kanten außerhalb $\gamma$.} Sei $e\notin\gamma$ und $z$ ein innerer Punkt von
+	$\iota(e)$. Da $\iota(\gamma)$ abgeschlossen ist und $z\notin\iota(\gamma)$ gilt, gibt es
+	eine Kreisscheibe $D$ um $z$ mit $D\cap\iota(\gamma)=\emptyset$. $D$ ist zusammenhängend und
+	trifft beide an $e$ grenzenden Flächen, daher liegen diese in derselben Komponente.
 \end{proof}
 \noindent
 Diese Zerlegungseigenschaft ist die
@@ -463,7 +484,7 @@ Es gibt eine nat\"urliche Beziehung zwischen diesen drei R\"aumen:
 \begin{proposition}\label{prop:adj_div_grad}
 	Sei $G=(V,E, p, q)$ ein Digraph. Der Gradient und die Divergenz sind lineare Operatoren und es gilt
 	\[
-	\mathrm{div} = - \mathrm{grad}^\top
+	\mathrm{div} = - \mathrm{grad}^{\mathsf T}
 	\]
 \end{proposition}
 \begin{proof}
@@ -505,20 +526,32 @@ Es gibt eine nat\"urliche Beziehung zwischen diesen drei R\"aumen:
 	\end{equation}
 \end{lemma}
 \begin{proof}
-	Nach Bemerkung~\ref{bem: 1} genügt es ein Element $A \in I(\gamma)$, das eine oder mehrere Kanten mit $\gamma$ teilt, die $x_k$, $x_{k+1}$ $\dots$ $x_{k+n}$ verbinden, zu betrachten.
-	Erweitern wir den Pfad $\gamma$, indem wir zwischen $x_k$ und $x_{k+n}$,  die übrigen Ecken von $A$, im Uhrzeigersinn von A laufend einfügen, sodass für resultierende Pfad $\gamma'$ gilt $I(\gamma')=I(\gamma)\setminus\{A\}$.
-	Dann gilt die Zerlegungsformel
+	Für $A\in F$ und $e\in A$ sei $\tau(e,A)=+1$, falls $e$ beim Umlauf gegen den
+	Uhrzeigersinn um $A$ in Pfeilrichtung durchlaufen wird, und $\tau(e,A)=-1$ sonst.
+	Nach Bemerkung~\ref{bem: 1} gilt $\mathrm{rot}(f)(A)=\sum_{e\in A}\tau(e,A)\,f(e)$, also
 	\[
-	S_G(\gamma)(f) \;=\; S_G(\gamma')(f) \;+\; \mathrm{rot}(f)(A).
+	\sum_{A\in I(\gamma)}\mathrm{rot}(f)(A)
+	=\sum_{e\in E} f(e)\sum_{\substack{A\in I(\gamma)\\ e\in A}}\tau(e,A).
 	\]
-	Da $G$ nur endlich viele Elemente enthält, wiederholen wir diesen Vorgang endlich oft, bis keine Elemente mehr übrig bleibt und erhalten so das gesuchte Resultat.
+	Wir unterscheiden für jede Kante $e$:
+	\begin{itemize}
+		\item Liegen beide Elemente von $e$ in $I(\gamma)$, so gilt wegen der Verträglichkeit
+		$\tau(e,A_1)=-\tau(e,A_2)$, der Beitrag ist $0$.
+		\item Liegt kein Element von $e$ in $I(\gamma)$, so ist der Beitrag $0$.
+		\item Liegt genau ein Element $A$ von $e$ in $I(\gamma)$, so ist $e$ nach
+		Definition 1.5 eine Kante von $\gamma$, und $\gamma$ durchläuft $e$ gegen den
+		Uhrzeigersinn von $A$. Daher ist $\tau(e,A)=\sigma_e$, das Vorzeichen
+		aus Definition 1.9. Da $\gamma$ einfach geschlossen ist, kommt jede
+		Kante von $\gamma$ genau einmal vor.
+	\end{itemize} 
+	Damit bleibt $\sum_{e\in\gamma}\sigma_e f(e)=S_G(\gamma)(f)$.
 \end{proof}
 \begin{proposition}\label{pfadunab}
 	Sei $G=(V,E,F,p,q)$ ein planares Netz und $f \in \mathfrak{K}(G)$ mit $\mathrm{rot}(f)=0$. 
 	Dann gilt: Jeder geschlossene Pfad in $G$ hat Pfadsumme Null.
 \end{proposition}
 \begin{proof}
-	Es genügt, einfach geschlossene Pfade zu betrachten, da jeder komplexere geschlossene Pfad sich als Zusammensetzung solcher schreiben lässt.
+	Es genügt, einfach geschlossene Pfade zu betrachten, da jeder komplexere geschlossene Pfad sich als Zusammensetzung solcher schreiben lässt. Die Aussage ist für geschlossene Pfade mit nur 2 Elementen trivial.
 	Sei also $\gamma$ ein einfach geschlossener Pfad in $G$, der gegen den Uhrzeigersinn durchlaufen wird.\\
 	\\
 	Dieser Pfad zerlegt $G$ laut Satz~\ref{prop: 13} in zwei Teilnetze, deren Schnitt genau $\gamma$ ist.
@@ -526,7 +559,7 @@ Es gibt eine nat\"urliche Beziehung zwischen diesen drei R\"aumen:
 	\\
 	Daher können wir den Stokes-Hilfssatz anwenden und erhalten:
 	\begin{equation}
-		S_H(\gamma)(f) \;=\; \sum_{A \in I(\gamma))} \mathrm{rot}(f)(A) = 0.
+		S_G(\gamma)(f) \;=\; \sum_{A \in I(\gamma))} \mathrm{rot}(f)(A) = 0.
 	\end{equation}
 	Somit verschwindet die Pfadsumme für jeden einfach geschlossenen Pfad und folglich auch für beliebige geschlossene Pfade.
 \end{proof}
@@ -584,7 +617,7 @@ Dies führt zur Formulierung eines diskreten Gegenstücks des de Rham-Komplexes.
 	\\
 	\medskip\noindent
 	\textbf{3. Schritt:} $ \operatorname{Bild}(\mathrm{rot})$ ist das orthogonale Komplement der konstanten Flächenfunktionen.  
-	Dies folgt unmittelbar aus dem adjungierten Zusammenhang $\mathrm{div} = -\mathrm{grad}^\top$: 
+	Dies folgt unmittelbar aus dem adjungierten Zusammenhang $\mathrm{div} = -\mathrm{grad}^{\mathsf T}$: 
 	das Bild von $\mathrm{rot}$ besteht genau aus den Flächenfunktionen mit verschwindendem Skalarprodukt 
 	gegenüber allen Konstanten, also aus dem Unterraum $\{g\in \mathfrak{F}(G): \langle g, \mathbf{1}_F\rangle_{\mathfrak{F}} =0\}$.\\
 	\\
@@ -624,7 +657,7 @@ Ein weiteres zentrales Theorem der Vektoranalysis folgt unmittelbar aus dem disk
 	\]
 	und der linearen Algebra-Identität
 	\[
-	\ker(A)^\perp =  \operatorname{Bild}(A^\top)
+	\ker(A)^\perp =  \operatorname{Bild}(A^{\mathsf T})
 	\]
 	folgt unmittelbar die Helmholtz-Zerlegung:
 	\[
@@ -645,7 +678,7 @@ Bisher haben wir in diesem Kapitel nur kombinatorische Strukturen betrachtet, ab
 \begin{proposition}\label{prop:metr_adj}
 	Sei $G=(V,E,F,p,q,h,h_D)$ ein metrisches Netz, dann gilt
 \[
-	\frac{\mathrm{div}r_D}{\mathbb{A}_D} = - r^{-1}\mathrm{grad}^\top
+	\frac{\mathrm{div}r_D}{\mathbb{A}_D} = - r^{-1}\mathrm{grad}^{\mathsf T}
 \]
 \end{proposition}
 \begin{proof}
@@ -768,7 +801,7 @@ wird im folgenden Kapitel eine Theorie entwickelt.
 	\mathrm{grad}_0 = D \cdot \mathrm{grad}_1,
 	\]
 	wobei $D$ eine Diagonalmatrix mit Einträgen $\pm 1$ ist. 
-	Nach Satz~2.1 folgt somit die Orientierungunabhängigkeit.\\
+	Nach Satz~\ref{prop:adj_div_grad} folgt somit die Orientierungunabhängigkeit.\\
 	\\
 	Für die Symmetrie sei $u,v \in \mathfrak{E}(G)$. Dann gilt:
 	\[
@@ -807,48 +840,36 @@ innerhalb der hier entwickelten Graphentheorie:
 	eine Eckfunktion mit $u|_\partial = 0$. Dann gilt:
 	\[
 	\langle u, u \rangle_{\mathfrak{E}} 
-	\;\leq\; \frac{|V|}{\min_{e\in E} r(e)} \;
+	\;\leq\; \frac{|V|(|V|-1)}{\min_{e\in E} r(e)} \;
 	\langle u, \Delta_r(u) \rangle_{\mathfrak{E}} .
 	\]
 \end{proposition}
 \begin{proof}
-	Sei $x \in V \setminus \partial$ und $(x_1, \dots, x_n)$ ein Pfad, ohne Schleifen, 
-	von einer Ecke in $\partial$ nach $x$ mit Kanten $(e_1,\dots,e_{n-1})$. 
-	Dann gilt für die Pfadsumme:
+	Sei $x \in V \setminus \partial$. Da $G$ zusammenhängend und $\partial \neq \emptyset$ ist,
+	gibt es einen Pfad ohne Schleifen $(x_1, \dots, x_n)$ mit $x_1 \in \partial$, $x_n = x$
+	und Kanten $(e_1,\dots,e_{n-1})$. Insbesondere gilt $n-1 \le |V|-1$.
+	Wegen $u(x_1)=0$ gilt für die Pfadsumme
 	\[
 	u(x) \;=\; \sum_{i=1}^{n-1} \sigma_i \, \mathrm{grad}(u)(e_i),
 	\]
-	wobei die Vorzeichen $\sigma_i \in \{\pm 1\}$ durch die Orientierung bestimmt sind. \\
-	\\
-	Quadrieren liefert
-	\[
-	u(x)^2 = \Bigl(\sum_{i=1}^{n-1} \sigma_i \, \mathrm{grad}(u)(e_i)\Bigr)^2.
-	\]
-	Multiplizieren und Dividieren mit den Wurzeln der Kantengewichte ergibt
+	wobei die Vorzeichen $\sigma_i \in \{\pm 1\}$ durch die Orientierung bestimmt sind.
+	Mit der Cauchy-Schwarzschen Ungleichung folgt
 	\begin{align*}
-		\Bigl(\sum_{i=1}^{n-1} \sigma_i \,\mathrm{grad}(u)(e_i)\Bigr)^2 
-		&\leq 
-		\Bigl(\max_{e\in E}\tfrac{\sum_{s=1}^{n-1}\sqrt{r(e_s)}}{\sqrt{r(e)}}\Bigr)^2 \\
-		&\quad \cdot \Biggl(\sum_{i=1}^{n-1} 
-		\sigma_i \,\frac{\sqrt{r(e_i)}}{\sum_{s=1}^{n-1}\sqrt{r(e_s)}}
-		\,\mathrm{grad}(u)(e_i)\Biggr)^2.
+		u(x)^2
+		&=\Bigl(\sum_{i=1}^{n-1} \frac{1}{\sqrt{r(e_i)}}\cdot\sqrt{r(e_i)}\,\sigma_i \,\mathrm{grad}(u)(e_i)\Bigr)^2 \\
+		&\leq
+		\Bigl(\sum_{i=1}^{n-1} \frac{1}{r(e_i)}\Bigr)
+		\Bigl(\sum_{i=1}^{n-1} r(e_i) \,\mathrm{grad}(u)(e_i)^2\Bigr)\\
+		&\leq
+		\frac{|V|-1}{\min_{e\in E}r(e)}
+		\sum_{e\in E} r(e) \,\mathrm{grad}(u)(e)^2
+		= \frac{|V|-1}{\min_{e\in E}r(e)}\,\langle u, \Delta_r u\rangle_{\mathfrak{E}}.
 	\end{align*}
-	Die Anwendung der Jensen-Ungleichung liefert schließlich
+	Für $x\in\partial$ gilt $u(x)^2=0$, die Abschätzung ist dort trivial.
+	Summation über alle $x\in V$ liefert
 	\[
-	u(x)^2 \;\leq\; 
-	\Bigl(\max_{e\in E} \tfrac{1}{r(e)}\Bigr) 
-	\cdot \sum_{i=1}^{n-1} \bigl(\sqrt{r(e_i)} \, \mathrm{grad}(u)(e_i)\bigr)^2
-	\;\leq\;
-	\Bigl(\max_{e\in E} \tfrac{1}{r(e)}\Bigr) 
-	\sum_{k\in E} \bigl(\sqrt{r(k)}\,\mathrm{grad}(u)(k)\bigr)^2.
-	\]
-	Summiert man nun über alle $x \in V$, so folgt
-	\[
-	\langle u, u \rangle_{\mathfrak{E}}
-	\;\leq\; \frac{|V|}{\min_{e\in E} r(e)} \,
-	\langle \sqrt{r}\,\mathrm{grad}(u), \sqrt{r}\,\mathrm{grad}(u)\rangle_{\mathfrak{K}}
-	= \frac{|V|}{\min_{e\in E} r(e)} \,
-	\langle u, \Delta_r(u) \rangle_{\mathfrak{E}}.
+	\langle u, u \rangle_{\mathfrak{E}} = \sum_{x\in V} u(x)^2
+	\;\leq\; \frac{|V|\,(|V|-1)}{\min_{e\in E}r(e)}\,\langle u, \Delta_r u\rangle_{\mathfrak{E}}.
 	\]
 \end{proof}
 \noindent
@@ -931,7 +952,7 @@ Das Symbol $V$ steht für die Spannungsquelle bzw. die vorgegebene Randbedingung
 \\
 Die Laplace-Matrix wird als
 \[
-\Delta_r = \mathrm{grad}^\top \, \mathrm{diag}(r) \, \mathrm{grad}
+\Delta_r = \mathrm{grad}^{\mathsf T} \, \mathrm{diag}(r) \, \mathrm{grad}
 \]
 berechnet. In unserem Beispiel ergibt dies:
 \[
@@ -1187,7 +1208,7 @@ Analog zum kontinuierlichen Fall lassen sich die Maxwell-Gleichungen auf planare
 	Sei \(G\) ein planares metrisches Netz und \(r > 0\) eine Kantenfunktion auf \(G\).  
 	Dann definieren wir eine lineare Transformation 
 	\[
-	T : C^1(\mathbb{R}, \mathfrak{E}) \times C^1(\mathbb{R}, \mathfrak{K}) \to C^1(\mathbb{R}, \mathfrak{K}) \times C^1(\mathbb{R}, \mathfrak{F})
+	T : C^1(\mathbb{R}, \mathfrak{E}) \times C^1(\mathbb{R}, \mathfrak{K}) \to C^1(\mathbb{R}, \mathfrak{F}) \times C^1(\mathbb{R}, \mathfrak{K})
 	\]
 	durch
 	\begin{equation}
@@ -1274,129 +1295,81 @@ Hiermit wurden die wesentlichen Aspekte der Potentialdarstellung vorgestellt. Di
 Als Nächstes konstruieren wir eine Lösung der Maxwell-Gleichungen in Potentialdarstellung (Gleichung \eqref{eq:potential_ampere}) im stromlosen Fall \( j \equiv 0 \).\\
 \\
 Aufgrund der Eichinvarianz von \eqref{eq:potential_ampere} existiert stets eine Lösung mit \(\phi \equiv 0\). Somit können wir ohne Einschränkung der Allgemeinheit das Skalarpotential \(\phi\) aus \eqref{eq:potential_ampere}  eliminieren.
-
 \begin{lemma}\label{lem:loesung_anfangswert}
-	Sei \( L : V \to V \) eine positiv semidefinite lineare Abbildung in einem endlichdimensionalen reellen Vektorraum \( V = \mathbb{R}^n \) mit \( n \geq 1 \). Weiter seien \( u_0, v_0 \in V \) Anfangsdaten und \( u \in C^2(\mathbb{R}, V) \) eine gesuchte Funktion.  
-	Dann ist die Lösung des Anfangswertproblems
+	Sei $L:V\to V$ eine positiv semidefinite lineare Abbildung auf $V=\mathbb R^n$ mit
+	$n\ge1$, und seien $u_0,v_0\in V$. Dann besitzt das Anfangswertproblem
 	\begin{align}
-		u''(t) + L u(t) &= 0, \label{eq:diffgleichung}\\
-		u(0) &= u_0, \label{eq:anfangswert1}\\
-		u'(0) &= v_0, \label{eq:anfangswert2}
+		u''(t)+Lu(t)&=0, \label{eq:diffgleichung}\\
+		u(0)&=u_0, \label{eq:anfangswert1}\\
+		u'(0)&=v_0, \label{eq:anfangswert2}
 	\end{align}
-	gegeben durch
+	genau eine Lösung $u\in C^2(\mathbb R,V)$, und sie ist gegeben durch
 	\begin{equation}
-		u(t) = U^\dagger \bigl( (\cos(R t) + 1_{\{0\}}(R))\, U u_0 + (\sin(R t) + 1_{\{0\}}(R) t) \, U v_0 \bigr),\label{eq:loesung1}
+		u(t)=U^{\mathsf T}\Bigl(\cos(Rt)\,Uu_0+t\,\mathrm{S}(Rt)\,Uv_0\Bigr),
+		\label{eq:loesung1}
 	\end{equation}
-	wobei \(U\) orthogonal, \(R\) eine Diagonalmatrix mit nichtnegativen Einträgen ist und \( L = U^\dagger R^2 U \) gilt.
+	wobei $L=U^{\mathsf T}R^2U$ mit $U$ orthogonal und $R$ diagonal mit nichtnegativen
+	Einträgen ist, $\cos(Rt)$ und $\mathrm{S}(Rt)$ eintragsweise auf der Diagonale
+	ausgewertet werden und $\mathrm{S}(s):=\sin(s)/s$ für $s\ne0$, $\mathrm{S}(0):=1$ gilt.
 \end{lemma}
 \begin{proof}
-	Nach dem Spektralsatz endlichdimensionaler reeller Vektorräume existiert eine Zerlegung der positiv semidefiniten Matrix \(L\) der Form
+	Da $L$ symmetrisch und positiv semidefinit ist, gibt es nach dem Spektralsatz eine
+	orthogonale Matrix $U$ und eine Diagonalmatrix $R\ge0$ mit $L=U^{\mathsf T}R^2U$
+	(die Diagonaleinträge von $R$ sind die Wurzeln der Eigenwerte von $L$).
+	Für $w:=Uu$ gilt
 	\[
-	L = U^\dagger R^2 U,
+	w''+R^2w=U\bigl(u''+Lu\bigr)=0,
+	\qquad w(0)=Uu_0,\quad w'(0)=Uv_0 .
 	\]
-	wobei \( R \geq 0 \) eine Diagonalmatrix und \( U \) eine orthogonale Matrix ist.\\
-	\\
-	Als Nächstes formen wir \eqref{eq:diffgleichung} um:
-	\begin{align*}
-		U (u'' + L u) &= 0 \\
-		(U u)'' + U L u &= 0 \\
-		(U u)'' + U L U^\dagger \cdot U u &= 0,
-	\end{align*}
-	wobei wir \( v := U u \) setzen und somit
-	\begin{equation}
-		v'' + R^2 v = 0.\label{eq:diffeqv}
-	\end{equation}
-	Die allgemeine Lösung von \eqref{eq:diffeqv} erhält man komponentenweise für alle \(n \geq 1\):
+	Diese Gleichung entkoppelt komponentenweise: Für $k=1,\dots,n$ mit
+	Diagonaleintrag $R_k$ ist
 	\[
-	v_n(t) = 
-	\begin{cases}
-		v_n(0) \cos(R_n t) + v_n'(0) \sin(R_n t), & R_n > 0, \\
-		v_n(0) + v_n'(0) t, & R_n = 0,
-	\end{cases}
+	w_k''+R_k^2w_k=0 .
 	\]
-	wobei \(R_n\) das entsprechende Diagonalelement von \(R\) ist. Durch Umschreiben in Matrixform und Rücktransformation mit \( U^\dagger \) erhält man das Resultat \eqref{eq:loesung1}.
-\end{proof}
+	Für $R_k>0$ ist $w_k(t)=w_k(0)\cos(R_kt)+w_k'(0)\sin(R_kt)/R_k$ die Lösung,
+	für $R_k=0$ ist $w_k(t)=w_k(0)+w_k'(0)\,t$. Beide Fälle schreiben sich einheitlich als
+	\[
+	w_k(t)=w_k(0)\cos(R_kt)+t\,\mathrm{S}(R_kt)\,w_k'(0).
+	\]
+	Rücktransformation mit $u=U^{\mathsf T}w$ liefert \eqref{eq:loesung1}.
+	Die Eindeutigkeit folgt aus dem Satz von Picard--Lindelöf, angewandt auf das
+	lineare System erster Ordnung $(u,u')'=\begin{pmatrix}0&I\\-L&0\end{pmatrix}(u,u')$.
+\end{proof}\noindent
+Sei $W:=\epsilon\,r\,r_D$ (Diagonalmatrix auf $\mathfrak K(G)$) und
+$\langle u,v\rangle_\epsilon:=\langle u,Wv\rangle_{\mathfrak K}$.
 
-\begin{proposition}
-	Sei \( G \) ein planares metrisches Netz, \( r > 0 \), \( a_0, e_0 \) Kantenfunktionen, \( \mu: F \to \mathbb{R}_{>0}\) eine Flächenfunktion auf \(G\) und \( \epsilon: E \to \mathbb{R}_{>0}\). Dann existiert eine Kurve \( a \in C^2(\mathbb{R}, \mathfrak{K}) \), sodass für alle \( t \in \mathbb{R} \) gilt:
-	\begin{equation}
-		a''(t) - r_D^{-1} \mathrm{grad}_D \left( \frac{1}{\mu} \frac{\mathrm{rot}}{\mathbb{A}} \left( r a(t) \right) \right) / \epsilon = 0\label{eq:prop_eq123}
-	\end{equation}
-	und die Anfangsbedingungen
-	\begin{align}
-		a(0) &= a_0, \\
-		a'(0) &= e_0
-	\end{align}
-	erfüllt sind.
+\begin{proposition}\label{sat:maxwell-loesung}
+	Sei $G$ ein planares metrisches Netz mit Metrik $r,\epsilon:E\to\mathbb R_{>0}$, sei weiters $\mu:F\to\mathbb R_{>0}$
+	und $a_0,e_0\in\mathfrak K(G)$. Mit
+	\[
+	L u:=-\epsilon^{-1}r_D^{-1}\,\mathrm{grad}_D\Bigl(\mu^{-1}\mathbb A^{-1}\,\mathrm{rot}(ru)\Bigr)
+	\]
+	besitzt das Problem
+	\[
+	a''(t)+La(t)=0,\qquad a(0)=a_0,\qquad a'(0)=-e_0
+	\]
+	genau eine Lösung $a\in C^2(\mathbb R,\mathfrak K(G))$. Der Operator $L$ ist bezüglich
+	$\langle\cdot,\cdot\rangle_\epsilon$ symmetrisch und positiv semidefinit, und mit
+	$S:=\sqrt W$, $\widetilde Q:=S^{-1}QS^{-1}=U^{\mathsf T}R^2U$ gilt
+	\[
+	a(t)=S^{-1}U^{\mathsf T}\Bigl(\cos(Rt)\,US a_0-t\,\operatorname{sinc}(Rt)\,US e_0\Bigr).
+	\]
 \end{proposition}
 \begin{proof}
-	Es bleibt zu zeigen, dass die lineare Abbildung \( L : \mathfrak{K} \to \mathfrak{K} \), definiert durch
+	Mit $Q:=-r\,\mathrm{grad}_D\bigl(\mu^{-1}\mathbb A^{-1}\mathrm{rot}(r\,\cdot)\bigr)$ gilt $WL=Q$.
+	Wegen $\mathrm{grad}_D^{\mathsf T}=-\mathrm{rot}$ (Satz~\ref{prop:adj_div_grad} für das duale Netz) folgt
 	\[
-	L(u) := -r_D^{-1} \mathrm{grad}_D \left( \frac{1}{\mu} \frac{\mathrm{rot}}{\mathbb{A}} \left( r u \right) \right) / \epsilon,
+	\langle u,Lv\rangle_\epsilon=\langle u,Qv\rangle_{\mathfrak K}
+	=\bigl\langle \mathrm{rot}(ru),\,\mu^{-1}\mathbb A^{-1}\mathrm{rot}(rv)\bigr\rangle_{\mathfrak F}.
 	\]
-	positiv semidefinit. Hierzu wählen $\langle .,. \rangle_{\lambda\mathfrak{K}}$ Skalarprodukt.
-	\begin{align*}
-		\langle u, L(u) \rangle_{\lambda\mathfrak{K}}
-		&= \left\langle r_Dru, -r_D^{-1} \mathrm{grad}_D \left( \frac{1}{\mu} \frac{\mathrm{rot}}{\mathbb{A}} \left( r u \right) \right) / \epsilon \right\rangle_{\mathfrak{K}} \\
-		&= \left\langle r u, - \mathrm{grad}_D \left( \frac{1}{\mu} \frac{\mathrm{rot}}{\mathbb{A}}\left( r u \right) \right) \right\rangle_{\mathfrak{K}} / \epsilon \\
-		&= \left\langle \mathrm{rot} (r u), \frac{\mathrm{rot}}{\mu\mathbb{A}}\left( r u \right) \right\rangle_{\mathfrak{F}} / \epsilon \geq 0.
-	\end{align*}
+	Das ist symmetrisch in $u,v$ und für $u=v$ nichtnegativ. Daher ist $Q$ symmetrisch positiv
+	semidefinit bezüglich $\langle\cdot,\cdot\rangle_{\mathfrak K}$, ebenso
+	$\widetilde Q=S^{-1}QS^{-1}=SLS^{-1}$. Für $w:=Sa$ gilt $w''+\widetilde Qw=S(a''+La)=0$ mit
+	$w(0)=Sa_0$, $w'(0)=-Se_0$. Hilfssatz~\ref{lem:loesung_anfangswert} liefert $w$, und
+	$a=S^{-1}w$ ist die behauptete Lösung. Die Eindeutigkeit folgt aus Picard--Lindelöf für das
+	System erster Ordnung $(a,a')'=\begin{pmatrix}0&I\\-L&0\end{pmatrix}(a,a')$.
 \end{proof}
 \noindent
-Wenn \(\epsilon > 0\) keine Konstante, sondern eine Kantenfunktion ist, kann ebenfalls eine Lösung konstruiert werden. Hierzu transformieren wir (\eqref{eq:prop_eq123} in eine Differentialgleichung erster Ordnung:
-\begin{equation}
-	\frac{d}{dt}
-	\begin{pmatrix}
-		a(t) \\
-		u(t)
-	\end{pmatrix}
-	=
-	\begin{pmatrix}
-		0 & \mathbb{I} \\
-		L & 0
-	\end{pmatrix}
-	\begin{pmatrix}
-		a(t) \\
-		u(t)
-	\end{pmatrix}
-\end{equation}
-mit Anfangsbedingungen \( a(0) = a_0 \in \mathfrak{K} \) und \( u(0) = a'(0) = u_0 \in \mathfrak{K} \). Die allgemeine Lösung dieser Gleichung für \( t \in \mathbb{R} \) lautet:
-\begin{equation}
-	\begin{pmatrix}
-		a(t) \\
-		u(t)
-	\end{pmatrix}
-	=
-	e^{ 
-		\begin{pmatrix}
-			0 & \mathbb{I} \\
-			L & 0
-		\end{pmatrix} t 
-	}
-	\begin{pmatrix}
-		a_0 \\
-		u_0
-	\end{pmatrix}
-	= \sum_{n=0}^\infty \frac{t^n}{n!}
-	\begin{pmatrix}
-		0 & \mathbb{I} \\
-		L & 0
-	\end{pmatrix}^n
-	\begin{pmatrix}
-		a_0 \\
-		u_0
-	\end{pmatrix}.
-\end{equation}
-Das Matrixexponential kann als Potenzreihe oder mit Hilfe der reellen Jordanschen Normalform der Matrix 
-\[
-M := \begin{pmatrix}
-	0 & \mathbb{I} \\
-	L & 0
-\end{pmatrix}
-\] 
-wie im \eqref{lem:loesung_anfangswert} konstruiert werden.
-\\
-\\
 Zum Abschluss geben wir eine weitere alternative Darstellung der Maxwell\-Gleichungen, 
 nämlich die \textbf{Hamiltonsche Formulierung der Maxwell\-Theorie}. 
 Diese orientiert sich an der Gesamtenergie aus dem Energieerhaltungssatz~\ref{thm:Energieerhaltung}. 
@@ -1529,21 +1502,39 @@ Als Nächstes soll die Schrödingergleichung für das elektromagnetische Feld fo
 Eine Betrachtung der Hamiltonfunktion \eqref{eq:Hamilton} zeigt, dass das Problem 
 äquivalent zur Bewegung von \( |E| \) Punktmassen mit Massen \((\epsilon\,rr_D)(k)\) 
 für jedes \( k \in E \) im entsprechenden Potential ist.
-\begin{definition} \label{def:hermite_raum}
-	Sei \(G\) ein planares metrisches Netz. Gegeben seien positive Kantenfunktionen 
-	\(r, \epsilon: E \to \mathbb{R}_{>0}\), eine positive Flächenfunktion 
-	\(\mu: F \to \mathbb{R}_{>0}\) sowie eine stetige Kurve selbstadjungierter Operatoren 
-	\(\hat{j}: \mathbb{R} \to L(\mathfrak{H}(G))\), welche die externe Stromdichte beschreibt.
+\begin{definition}\label{def:hermite_raum}
+	Sei $G$ ein planares metrisches Netz. Gegeben seien positive Kantenfunktionen
+	$r,\epsilon:E\to\mathbb R_{>0}$, eine positive Flächenfunktion
+	$\mu:F\to\mathbb R_{>0}$ sowie eine Familie $\hat j(t)$, $t\in\mathbb R$, von
+	Operatoren auf $\mathfrak H(G)=L^2(\mathfrak K(G),\mathbb C;\lambda)$, welche die
+	externe Stromdichte beschreibt.\\
+	\\
+	Wir setzen voraus, dass jedes $\hat j(t)$ den unten
+	definierten Raum $\mathcal D$ in sich abbildet und auf $\mathcal D$ symmetrisch ist
+	(etwa die Multiplikation mit einer Kantenfunktion $j(t)\in\mathfrak K(G)$), und dass
+	$t\mapsto\hat j(t)\psi$ für jedes $\psi\in\mathcal D$ stetig in $\mathfrak H(G)$ ist.
 	\\
 	\\
+	Für $a\in\mathfrak K(G)$ und $\alpha\in\mathbb N_0^E$ sei
+	$a^\alpha:=\prod_{k\in E}a_k^{\alpha_k}$.
 	Der \textbf{Hermite-Polynomraum} der Maxwell-Theorie ist definiert als
 	\begin{equation}
-		\mathcal{D} = \operatorname{span}\left\{ a \mapsto a^\alpha e^{-\frac{\|a\|^2}{2}} 
-		\;:\; \alpha \in \mathbb{N}^{E} \right\} \subseteq \mathfrak{H}(G),
+		\mathcal D=\operatorname{span}\bigl\{\,g_{\alpha,M}\;:\;
+		\alpha\in\mathbb N_0^E,\;M\in\mathcal M\bigr\}\subseteq\mathfrak H(G),
 	\end{equation}
-	wobei \(\|a\|^2 = \sum_{k \in E} |a_k|^2\) und \(a^\alpha = \prod_{k \in E} a_k^{\alpha_k}\).
+	mit
+	\begin{equation}
+		g_{\alpha,M}(a):=a^\alpha\,e^{-\frac12\langle a,Ma\rangle},
+	\end{equation}
+	wobei $\mathcal M$ die Menge der reellen, symmetrischen, positiv definiten
+	$|E|\times|E|$-Matrizen bezeichnet und $\langle\cdot,\cdot\rangle$ das
+	Standardskalarprodukt auf $\mathbb R^{E}$ ist.
+	Der Raum $\mathcal D$ ist dicht in $\mathfrak H(G)$,
+	invariant unter jeder invertierbaren linearen Koordinatentransformation
+	$a\mapsto Ta$ (dabei geht $M$ in $T^{\mathsf T}MT$ über) sowie unter
+	Multiplikation mit Polynomen und unter partiellen Ableitungen.
 \end{definition}
-\begin{remark}
+\begin{remark}\label{bem: rl_op}
 Der Raum \(\mathcal{D}\) ist dicht in \(\mathfrak{H}\) und invariant 
 unter den relevanten Operatoren (Multiplikation mit Polynomen und Ableitungen).
 \end{remark}
@@ -1799,7 +1790,7 @@ Dies wollen wir für den vereinfachten Fall des ladungsfreien und stromlosen Fal
 	\(U \in \mathbb{R}^{|E|\times|E|}\) und eine Diagonalmatrix 
 	\(R = \operatorname{diag}(\lambda_1,\dots,\lambda_{|E|})\) mit:
 	\[
-	\tilde{Q} = U^T R U.
+	\tilde{Q} = U^{\mathsf T} R U.
 	\]
 	Die Eigenwerte \(\lambda_j\) sind nichtnegativ. Nach dem de-Rham-Komplex 
 	(Theorem~\ref{thm:derham}) gilt \(\ker Q = \ker(\frac{\operatorname{rot}}{\mathbb{A}}r) 
@@ -1840,24 +1831,24 @@ Dies wollen wir für den vereinfachten Fall des ladungsfreien und stromlosen Fal
 	\]
 	Definiere den unitären Operator \(\hat{U}: \mathfrak{H} \to \mathfrak{H}\) durch:
 	\[
-	\bigl(\hat{U}\phi\bigr)(a) = \frac{1}{\sqrt{\det S}} \, \phi\bigl(US a\bigr), 
+	\bigl(\hat{U}\phi\bigr)(a) =  \sqrt{\det S}\, \phi\bigl(US a\bigr), 
 	\quad \phi \in \mathfrak{H}.
 	\]
 	Da \(S\) eine positive Diagonalmatrix und \(U\) orthogonal ist, ist \(\hat{U}\) unitär 
-	(Transformationssatz für Integrale mit Jacobi-Determinante \(1/\det S\)).\\
+	(Transformationssatz für Integrale mit Jacobi-Determinante \(\det S\)).\\
 	\\
 	Der adjungierte Operator \(\hat{U}^\dagger: \mathfrak{H} \to \mathfrak{H}\) ist gegeben durch:
 	\[
-	\bigl(\hat{U}^\dagger\phi\bigr)(a') = \sqrt{\det S} \, \phi\bigl(S^{-1}U^T a'\bigr), 
+	\bigl(\hat{U}^\dagger\phi\bigr)(a') = \frac{1}{\sqrt{\det S}} \, \phi\bigl(S^{-1}U^{\mathsf T} a'\bigr), 
 	\quad \phi \in \mathfrak{H}.
 	\]
-	Es gilt somit:
+	Es gilt somit: 
 	\begin{align*}
 		\hat{U}^\dagger \hat{V} \hat{U}\phi(a')
 		&= \hat{U}^\dagger \left( \frac{1}{2}\bigl\langle a, Q a\bigr\rangle_{\mathfrak{K}} \right) 
-		\frac{1}{\sqrt{\det S}}\phi(US a)\\
-		&= \frac{1}{2}\bigl\langle S^{-1}U^T a', Q S^{-1}U^T a'\bigr\rangle_{\mathfrak{K}}\phi(a')\\
-		&= \frac{1}{2}\bigl\langle a', U S^{-1} Q S^{-1}U^T a'\bigr\rangle_{\mathfrak{K}}\phi(a')\\
+		\sqrt{\det S}\phi(US a)\\
+		&= \frac{1}{2}\bigl\langle S^{-1}U^{\mathsf T} a', Q S^{-1}U^{\mathsf T} a'\bigr\rangle_{\mathfrak{K}}\phi(a')\\
+		&= \frac{1}{2}\bigl\langle a', U S^{-1} Q S^{-1}U^{\mathsf T} a'\bigr\rangle_{\mathfrak{K}}\phi(a')\\
 		&= \frac{1}{2}\bigl\langle a', R a'\bigr\rangle_{\mathfrak{K}} \phi(a')\\
 		&= \sum_{j=|V|}^{|E|} \frac{1}{2} \omega_{j-|V|+1}^2 {a'}_j^2\phi(a').
 	\end{align*}
@@ -1915,40 +1906,54 @@ ladungsfreien Raum im Sinne von
 entspricht. Die zugehörigen Zustände wären uneigentliche Elemente des Hilbertraums 
 $\mathfrak{H}$. Da wir jedoch Zustände mit ladungsfreiem Raum beschreiben wollen, 
 führen wir einen reduzierten Hilbertraum ein.
-\begin{definition}
-	Sei \(G\) ein planares metrisches Netz, dann definieren wir den \textbf{Hilbertraum der ladungsfreien Maxwell-Theorie} als
+\begin{definition}\label{def:Hfrei}
+	Sei $G$ ein planares metrisches Netz, und seien $S=\sqrt{\epsilon\,r\,r_D}$,
+	$U$ und $\omega_1,\dots,\omega_{|F|-1}>0$ wie in Hilfssatz~\ref{lem:hamilton_sum}.
+	Der \textbf{physikalische Unterraum}
 	\[
-	\mathfrak{H}_{\mathrm{frei}} = L^2(\mathbb{R}^{|F|-1}, \mathbb{C}),
+	\mathfrak K_{\mathrm{phys}}
+	:=\ker\bigl(\mathrm{div}(\epsilon\,r_D\,\cdot)\bigr)
+	=\operatorname{Bild}\bigl((\epsilon r_D)^{-1}\mathrm{grad}_D\bigr)
+	=(\ker Q)^{\perp_\epsilon}
 	\]
-	wobei \(\mathbb{R}^{|F|-1}\) mit \(\operatorname{Bild}\bigl(\frac{1}{r_D}\operatorname{grad}_D\bigr)\) 
-	über die orthonormale Basis \(\{b_k\}_{k=1}^{|F|-1}\) identifiziert wird:
+	ist das Komplement von $\ker Q$ bezüglich $\langle\cdot,\cdot\rangle_\epsilon$; er hat die
+	Dimension $|F|-1$. Die Vektoren
 	\[
-	b_k = U^T e_{k + |V|-1}, \quad k=1,\dots,|F|-1,
+	b_k:=S^{-1}U^{\mathsf T}e_{k+|V|-1},\qquad k=1,\dots,|F|-1,
 	\]
-	mit \(\{e_k\}_{k=1}^{|E|}\) als Standardbasis von \(\mathfrak{K}\).\\
+	bilden eine Orthonormalbasis von $\mathfrak K_{\mathrm{phys}}$ bezüglich
+	$\langle\cdot,\cdot\rangle_\epsilon$, und die Abbildung
+	\[
+	\Pi:\mathfrak K_{\mathrm{phys}}\to\mathbb R^{|F|-1},\qquad
+	(\Pi a)_k:=\langle b_k,a\rangle_\epsilon=(USa)_{k+|V|-1},
+	\]
+	ist eine Isometrie. Wir identifizieren $\mathfrak K_{\mathrm{phys}}$ über $\Pi$ mit
+	$\mathbb R^{|F|-1}$ und bezeichnen die Koordinaten mit $q=(q_1,\dots,q_{|F|-1})$.\\
 	\\
-	Das Skalarprodukt ist wie gewohnt
+	Der \textbf{Hilbertraum der ladungsfreien Maxwell-Theorie} ist
 	\[
-	\langle \phi, \psi \rangle_{\mathfrak{H}_{\mathrm{frei}}} 
-	= \int_{\mathbb{R}^{|F|-1}} \overline{\phi(a)}\, \psi(a)\, da.
+	\mathfrak H_{\mathrm{frei}}:=L^2(\mathbb R^{|F|-1},\mathbb C;\lambda)
+	\]
+	mit dem Skalarprodukt
+	\[
+	\langle\phi,\psi\rangle_{\mathfrak H_{\mathrm{frei}}}
+	=\int_{\mathbb R^{|F|-1}}\overline{\phi(q)}\,\psi(q)\,dq .
 	\]
 	Der \textbf{freie Hermite-Polynomraum} ist
-	\begin{equation}
-		\mathfrak{D}_{\mathrm{frei}} 
-		= \operatorname{span}\bigl\{\,a \mapsto P_\alpha(a) 
-		e^{-\frac{\|a\|^2}{2}} : \alpha\in\mathbb{N}_0^{|F|-1}\bigr\}
-		\subseteq \mathfrak{H}_{\mathrm{frei}}, \label{def:hermite_frei}
+	\begin{equation}\label{eq:Dfrei}
+		\mathfrak D_{\mathrm{frei}}
+		=\operatorname{span}\Bigl\{\,q\mapsto P_\alpha(q)\,e^{-\frac12\sum_{j}\omega_jq_j^2}
+		\;:\;\alpha\in\mathbb N_0^{|F|-1}\Bigr\}
 	\end{equation}
-	wobei \(P_\alpha(a) = \prod_{j=1}^{|F|-1} a_j^{\alpha_j}\) das Monom zum Multiindex 
-	\(\alpha = (\alpha_1,\dots,\alpha_{|F|-1})\) bezeichnet.\\
-	\\
-	Der \textbf{freie Hamiltonoperator} ist die Summe der eindimensionalen harmonischen 
-	Oszillatoren aus \eqref{eq:hj}:
-	\begin{equation}
-		\hat{H}_{\mathrm{frei}} = \sum_{j=1}^{|F|-1} \hat{h}_j, \quad
-		\hat{h}_j = \frac{1}{2}\bigl(\hat{\pi}_j^2 + \omega_j^2 \hat{a}_j^2\bigr), \label{eq:free_hamilton}
+	mit $P_\alpha(q)=\prod_{j}q_j^{\alpha_j}$ und $\Omega_{\omega_j}$ aus Definition~\ref{def:Vernichtung}.
+	Der \textbf{freie Hamiltonoperator} ist die Summe der Oszillatoren aus \eqref{eq:hj}
+	(mit den Frequenzen $\omega_j$ der Moden $j+|V|-1$),
+	\begin{equation}\label{eq:free_hamilton}
+		\hat H_{\mathrm{frei}}=\sum_{j=1}^{|F|-1}\hat h_j,\qquad
+		\hat h_j=\tfrac12\bigl(\hat\pi_j^2+\omega_j^2\hat q_j^2\bigr),\quad
+		\hat\pi_j=-i\partial_{q_j},\ (\hat q_j\psi)(q)=q_j\psi(q),
 	\end{equation}
-	mit \(\hat{\pi}_j = -i\partial_{a_j}\).
+	mit Definitionsbereich $\mathfrak D_{\mathrm{frei}}$, den $\hat H_{\mathrm{frei}}$ in sich abbildet.
 \end{definition}
 \noindent
 Im Folgenden lösen wir nach Dirac'scher Tradition den quantenmechanischen harmonischen 
@@ -1957,13 +1962,24 @@ des freien elektromagnetischen Feldes auf unabhängige harmonische Oszillatoren.
 für jeden Eigenwert $\omega_j$ der Matrix $Q$. Von nun an schreiben wir 
 vereinfacht $\omega$ statt $\omega_j$.  
 \begin{definition}[Vernichtungsoperator]\label{def:Vernichtung}
-	Sei $\Omega = \operatorname{span}\bigl\{\,a \mapsto a^n 
-	e^{-\frac{a^2}{2}} : n\in\mathbb{N}_0\bigr\} \subseteq L^2(\mathbb{R}, \mathbb{C}; \lambda)$
-	der Hermite-Polynomraum auf $\mathbb{R}$. Der \textbf{Vernichtungsoperator} der Frequenz 
-	$\omega > 0$ ist der lineare Operator $\hat{a}_\omega: \Omega \to \Omega$ definiert durch
+	Sei $\omega>0$. Wir betrachten den \textbf{Hermite-Polynomraum der Frequenz $\omega$ auf $\mathbb R$}
 	\begin{equation}
-		\hat{a}_\omega = \sqrt{\frac{\omega}{2}}\Bigl(\hat{a} + \frac{i}{\omega}\hat{\pi}\Bigr)
-		= \sqrt{\frac{\omega}{2}}\left(a + \frac{1}{\omega}\frac{d}{dq}\right). \label{eq:annihilation}
+		\Omega_\omega=\Bigl\{\,q\mapsto p(q)\,e^{-\omega q^2/2}\;:\;p \text{ komplexes Polynom auf } \mathbb R\Bigr\}
+		\subseteq L^2(\mathbb R,\mathbb C;\lambda),
+	\end{equation}
+	das ist die Ein-Moden-Version des Raums $\mathcal D$ aus Definition~\ref{def:hermite_raum}.\\
+	\\
+	Auf $\Omega_\omega$ seien der Ortsoperator $\hat q$ und der Impulsoperator $\hat\pi$ durch
+	\begin{equation}
+		(\hat q\psi)(q)=q\,\psi(q),\qquad (\hat\pi\psi)(q)=-i\,\psi'(q)
+	\end{equation}
+	definiert. Der \textbf{Vernichtungsoperator} der Frequenz $\omega$ ist der lineare Operator
+	$\hat a_\omega:\Omega_\omega\to\Omega_\omega$,
+	\begin{equation}
+		\hat a_\omega
+		=\sqrt{\frac{\omega}{2}}\Bigl(\hat q+\frac{i}{\omega}\hat\pi\Bigr)
+		=\sqrt{\frac{\omega}{2}}\Bigl(q+\frac1\omega\frac{d}{dq}\Bigr).
+		\label{eq:annihilation}
 	\end{equation}
 \end{definition}
 \noindent
@@ -1975,21 +1991,21 @@ Vernichtungsoperators fest.
 	\begin{equation}
 		\hat{a}_\omega^\dagger = \sqrt{\frac{\omega}{2}}(a - \frac{1}{\omega}\frac{d}{da})\label{eq:erzeuger}
 	\end{equation}
-	und ist ebenfalls auf $\Omega$ definiert und es gilt:
+	und ist ebenfalls auf $\Omega_\omega$ definiert und es gilt:
 	\begin{equation}
 		[\hat{a}_\omega, \hat{a}_\omega^\dagger] = 1
 	\end{equation}
 \end{proposition}
 \begin{proof}
-	Sei $f\in\Omega$, dann gibt es ein komplexes Polynom $p$ auf $\mathbb{R}$, sodass gilt
+	Sei $f\in\Omega_\omega$, dann gibt es ein komplexes Polynom $p$ auf $\mathbb{R}$, sodass gilt
 	\begin{align*}
-		\hat{a}_\omega (a\mapsto p(a)e^{-a^2/2}) &= a \mapsto \sqrt{\frac{\omega}{2}}(a p(a)e^{-a^2/2} +  \frac{1}{\omega}(\frac{dp}{da}e^{-a^2/2} - a p(a)e^{-a^2/2}))\\&=(a \mapsto (\sqrt{\frac{\omega}{2}}(a p(a) +  \frac{1}{\omega}(\frac{dp}{da} - a p(a))))e^{-a^2/2})\in \Omega
+		\hat{a}_\omega (a\mapsto p(a)e^{-a^2/2}) &= a \mapsto \sqrt{\frac{\omega}{2}}(a p(a)e^{-a^2/2} +  \frac{1}{\omega}(\frac{dp}{da}e^{-a^2/2} - a p(a)e^{-a^2/2}))\\&=(a \mapsto (\sqrt{\frac{\omega}{2}}(a p(a) +  \frac{1}{\omega}(\frac{dp}{da} - a p(a))))e^{-a^2/2})\in \Omega_\omega
 	\end{align*}
-Es folgt, dass $\hat{a}_\omega$ eine lineare Abbildung in $\Omega$ ist. \\
+Es folgt, dass $\hat{a}_\omega$ eine lineare Abbildung in $\Omega_\omega$ ist. \\
 \\
 Der Beweis f\"ur den laut \ref{eq:erzeuger} adjungierten Operator geht analog.\\
 \\
-Ein Beweis, dass $\Omega$ dicht in $L^2(\mathbb{R}, \mathbb{C},\lambda)$ liegt findet sich in (Teschl, Mathematical Methods in Quantum Mechanics, Lemma 8.3)\\
+Ein Beweis, dass $\Omega_\omega$ dicht in $L^2(\mathbb{R}, \mathbb{C},\lambda)$ liegt findet sich in (Teschl, Mathematical Methods in Quantum Mechanics, Lemma 8.3)\\
 \\
 Der Kern des Operators $\hat{a}_\omega$ erf\"ullt folgende Differentialgleichung.
 \begin{equation*}
@@ -2000,7 +2016,7 @@ Dies ist eine homogene lineare Differentialgleichung und als solche gibt es f\"u
 	f_c(a) = c\textrm{ }e^{-\omega a^2 / 2}
 \end{equation*}
 Zeigen wir nun, da\ss{} \eqref{eq:erzeuger} tats\"achlich der zu $\hat{a}_\omega$ adjungierte Operator ist.
-Sei $\phi, \psi \in \Omega$, dann verwenden wir partielle Integration um zu zeigen, dass \eqref{eq:erzeuger} auf $\Omega$ der Definition der Adjungierten entspricht:
+Sei $\phi, \psi \in \Omega_\omega$, dann verwenden wir partielle Integration um zu zeigen, dass \eqref{eq:erzeuger} auf $\Omega_\omega$ der Definition der Adjungierten entspricht:
 \begin{align*}
 	\langle \phi, \hat{a}_\omega\psi\rangle_{L^2} &= 
 	\int_\mathbb{R} \overline{\phi}(a)( \sqrt{\frac{\omega}{2}}(a\psi +  \frac{1}{\omega}\frac{d\psi}{da}(a)))d\lambda(a)\\&=
@@ -2027,31 +2043,43 @@ Wir untersuchen als Nächstes den \textbf{Teilchenzahloperator}
 	\hat{N}_\omega = \hat{a}_\omega^\dagger\hat{a}_\omega. \label{eq:number}
 \end{equation}
 \begin{lemma}\label{thm:Teilcheanzahl}
-	Der Teilchenzahloperator ist ein dicht definierer linearer Operator und erf\"ullt die Vertauschungsrelationen
+	Sei $\omega>0$, $\hat N_\omega:=\hat a_\omega^\dagger\hat a_\omega$ mit Definitionsbereich
+	$\Omega_\omega$ und $\hat h_\omega:=\tfrac12\bigl(\hat\pi^2+\omega^2\hat q^2\bigr)
+	=\tfrac12\bigl(-\tfrac{d^2}{dq^2}+\omega^2q^2\bigr)$ auf $\Omega_\omega$.
+	Dann bildet $\hat N_\omega$ den Raum $\Omega_\omega$ in sich ab, ist also dicht definiert,
+	und es gilt
+	\begin{equation}\label{eq:hN}
+		\hat h_\omega=\omega\bigl(\hat N_\omega+\tfrac12\bigr),
+	\end{equation}
+	sowie
 	\begin{align}
-		& [\hat{N}_\omega, \hat{a}_\omega] = -\hat{a}_\omega\label{eq:komm1}\\
-		& [\hat{N}_\omega, \hat{a}^\dagger_\omega] = \hat{a}^\dagger_\omega\label{eq:komm2}
+		[\hat N_\omega,\hat a_\omega]&=-\hat a_\omega,\label{eq:komm1}\\
+		[\hat N_\omega,\hat a_\omega^\dagger]&=\hat a_\omega^\dagger.\label{eq:komm2}
 	\end{align}
-	Es gilt die Identit\"at:
-\begin{equation}
-	\hat{h}_\omega = \omega (\hat{N}_\omega + \frac{1}{2})
-\end{equation}
 \end{lemma}
 \begin{proof}
-	Da $\hat{a}_\omega$ und $\hat{a}^\dagger_\omega$ nach Satz~\ref{thm:vernicht_erzeug} lineare Abbildungen auf $\Omega$ sind, ist $\hat{N}_\omega$ wohldefiniert und da $\Omega$ dicht in $L^2(\mathbb{R}, \mathbb{C}; \lambda)$ liegt auch dicht definiert.\\
+	Nach Satz~\ref{thm:vernicht_erzeug} bilden $\hat a_\omega$ und $\hat a_\omega^\dagger$ den Raum
+	$\Omega_\omega$ in sich ab; daher gilt dies auch für $\hat N_\omega$, und $\Omega_\omega$ liegt
+	dicht in $L^2(\mathbb R,\mathbb C;\lambda)$.\\
 	\\
-	Kommen wir nun zu den Vertauschungsrelationen \eqref{eq:komm1} und \eqref{eq:komm2}
+	\emph{Identität \eqref{eq:hN}.} Mit $\hat a_\omega=\sqrt{\omega/2}\,(q+\omega^{-1}\tfrac{d}{dq})$ und
+	$\hat a_\omega^\dagger=\sqrt{\omega/2}\,(q-\omega^{-1}\tfrac{d}{dq})$ gilt
+	\[
+	\hat N_\omega=\frac\omega2\Bigl(q-\frac1\omega\frac d{dq}\Bigr)\Bigl(q+\frac1\omega\frac d{dq}\Bigr)
+	=\frac\omega2\Bigl(q^2-\frac1{\omega^2}\frac{d^2}{dq^2}+\frac1\omega\Bigl(q\frac d{dq}-\frac d{dq}q\Bigr)\Bigr).
+	\]
+	Wegen $q\frac d{dq}-\frac d{dq}q=-1$ folgt
+	\[
+	\hat N_\omega=\frac1{2\omega}\Bigl(-\frac{d^2}{dq^2}+\omega^2q^2\Bigr)-\frac12
+	=\frac1\omega\,\hat h_\omega-\frac12 .
+	\]
+	\emph{Vertauschungsrelationen.} Aus $[\hat a_\omega,\hat a_\omega^\dagger]=1$ (Satz~\ref{thm:vernicht_erzeug}) folgt
 	\begin{align*}
-		\hat{N}_\omega\hat{a}_\omega = \hat{a}^\dagger_\omega\hat{a}_\omega\hat{a}_\omega = (\hat{a}_\omega\hat{a}^\dagger_\omega - 1 )\hat{a}_\omega=\hat{a}_\omega\hat{a}^\dagger_\omega\hat{a}_\omega - \hat{a}_\omega = \hat{a}_\omega\hat{N}_\omega - \hat{a}_\omega
+		\hat N_\omega\hat a_\omega&=\hat a_\omega^\dagger\hat a_\omega\hat a_\omega
+		=(\hat a_\omega\hat a_\omega^\dagger-1)\hat a_\omega=\hat a_\omega\hat N_\omega-\hat a_\omega,\\
+		\hat N_\omega\hat a_\omega^\dagger&=\hat a_\omega^\dagger\hat a_\omega\hat a_\omega^\dagger
+		=\hat a_\omega^\dagger(\hat a_\omega^\dagger\hat a_\omega+1)=\hat a_\omega^\dagger\hat N_\omega+\hat a_\omega^\dagger .
 	\end{align*}
-	\begin{align*}
-	\hat{N}_\omega\hat{a}_\omega^\dagger = \hat{a}^\dagger_\omega\hat{a}_\omega\hat{a}_\omega^\dagger = \hat{a}^\dagger_\omega(\hat{a}_\omega^\dagger\hat{a}_\omega+1)=\hat{a}^\dagger_\omega\hat{a}_\omega^\dagger\hat{a}_\omega+\hat{a}^\dagger_\omega=\hat{a}^\dagger_\omega\hat{N}_\omega+\hat{a}^\dagger_\omega
-\end{align*}
-Abschlie\ss{}end gilt nach \eqref{eq:ref12}
-\begin{align*}
-	\hat{N}_\omega &=
-	\frac{\omega}{2}(-\frac{1}{\omega^2}\frac{d^2}{dq^2}+q^2 - \frac{1}{\omega}[\frac{d}{dq},q])\\&=\frac{1}{2\omega}(-\frac{d^2}{dq^2}+\omega^2q^2 - \omega [\frac{d}{dq},q])= \frac{1}{\omega}(\hat{h}_\omega - \frac{\omega}{2} )
-\end{align*}
 \end{proof}
 \noindent
 Wir interpretieren den Teilchenzahloperator $\hat{N}_\omega$ als die Anzahl der Teilchen oder Photonen der Mode $\omega$ des elektromagnetischen Feldes. Erzeugungs- und Vernichtungsoperatoren erzeugen respektive vernichten formal diese Teilchen.
@@ -2060,70 +2088,89 @@ Den Kern des Vernichtungsoperators nennen wir den Vakuumzustand des freien elekt
 Die mit dem Feld assoziierten Teilchen sind also nichts anderes als die zu den Moden des Feldes geh\"orenden Eigenfunktionen beziehungsweise Energieniveaus.\\
 \\
 Um diese Interpretation zu untermauern untersuchen wir den Teilchenzahloperator weiter.
-\begin{proposition}
-	Das Spektrum des Teilchenzahloperator $\hat{N}_\omega$ ist die Menge der nat\"urlichen Zahlen mit Null. \label{thm:tz-spec}
+\begin{proposition}\label{thm:tz-spec}
+	Sei $\omega>0$ und $\hat N_\omega=\hat a_\omega^\dagger\hat a_\omega$ mit
+	Definitionsbereich $\Omega_\omega$. Dann ist $\hat N_\omega$ wesentlich
+	selbstadjungiert auf $\Omega_\omega$, und für den (selbstadjungierten) Abschluss,
+	den wir wieder mit $\hat N_\omega$ bezeichnen, gilt
 	\begin{equation}
-		\sigma(\hat{N}_\omega)=\mathbb{N}_0.
+		\sigma(\hat N_\omega)=\mathbb N_0 .
 	\end{equation}
-Alle Spektralwerte sind Eigenwerte $\sigma(\hat{N}_\omega)=\sigma_p(\hat{N}_\omega)$ und die Eigenr\"aume sind eindimensional.
+	Alle Spektralwerte sind Eigenwerte, $\sigma(\hat N_\omega)=\sigma_p(\hat N_\omega)$,
+	die Eigenräume sind eindimensional, und der Eigenraum zu $n\in\mathbb N_0$ wird von
+	$\psi_n:=\hat a_\omega^{\dagger n}\psi_0$ mit $\psi_0(q)=e^{-\omega q^2/2}$ aufgespannt.
 \end{proposition}
 \begin{proof}
-	Nachdem f\"ur den Teilchenzahloperator $\hat{N}_\omega =\hat{a}^\dagger_\omega\hat{a}_\omega\geq 0$ gilt, ist auch $\sigma(\hat{N}_\omega)\geq 0$.\\
-	\\
-	Nach Satz~\ref{thm:vernicht_erzeug} ist $0$ ein Eigenwert mit $\psi_0=e^{-\omega x^2 / 2}$, da f\"ur beliebiges $\phi\in \Omega$ gilt
+	\emph{Schritt 1: Grundeigenschaften auf $\Omega_\omega$.}
+	Für $\psi=p\,e^{-\omega q^2/2}\in\Omega_\omega$ gilt
 	\begin{equation*}
-		\langle \phi, \hat{N}_\omega\psi_0\rangle_{L^2}=\langle \phi, \hat{a}^\dagger_\omega\hat{a}_\omega\psi_0\rangle_{L^2}=\langle \hat{a}_\omega\phi, \hat{a}_\omega\psi_0\rangle_{L^2}=0
+		\hat a_\omega\psi=\tfrac1{\sqrt{2\omega}}\,p'\,e^{-\omega q^2/2},\qquad
+		\hat a_\omega^\dagger\psi=\sqrt{\tfrac\omega2}\Bigl(2qp-\tfrac1\omega p'\Bigr)e^{-\omega q^2/2},
 	\end{equation*}
-und somit der Kern von $\hat{N}_\omega$ mit dem von $\hat{a}_\omega$ \"ubereinstimmt.\\
-\\
-Sei $\lambda$ ein Eigenwert von $\hat{N}_\omega$ und $\psi$ der zugeh\"orende Eigenvektor, dann gilt:
-\begin{equation*}
-	\hat{N}_\omega\hat{a}_\omega\psi=\hat{a}_\omega\hat{N}_\omega\psi-\hat{a}_\omega\psi=(\lambda -1)\hat{a}_\omega\psi
-\end{equation*}
-\begin{equation*}
-	\hat{N}_\omega\hat{a}_\omega^\dagger\psi=\hat{a}_\omega^\dagger\hat{N}_\omega\psi+\hat{a}_\omega^\dagger\psi=(\lambda +1)\hat{a}_\omega^\dagger\psi
-\end{equation*}
-Es bildet also $\hat{a}_\omega^\dagger$ Eigenvektoren zu $\lambda$ auf Eigenvektoren zu $(\lambda + 1)$ ab und $\hat{a}_\omega$ Eigenvektoren zu $\lambda $ auf Eigenvektoren zu $\lambda -1$ ab.\\
-\\
-Somit haben wir mit $\psi_0$ und f\"ur jedes $k\in\mathbb{N}$ mit $\psi_k= \hat{a}_\omega^{\dagger k}\psi_0$ einen Eigenvektor konstruiert.\\
-\\
-Zeigen wir als n\"achstes, dass die Eigenr\"aume zu jedem Eigenwert aus $\mathbb{N}$ eindimensional sind.
-F\"ur den Eigenwert Null wurde bereits gezeigt, dass der zugeh\"orende Eigenraum eindimensional ist. Wir m\"ussen daher zeigen, dass beim \"Ubergang von $n\rightarrow n+1$ keine \"Anderung der Dimensionalit\"at des Eigenraums stattfinden kann.\\
-\\
-Betrachten wir hierzu $n+1$ und nehmen an es gibt  zugeh\"orende linear unabh\"angige Eigenvektoren $\psi_a$ und $\psi_b$.\\
-\\
-Nachdem $\hat{a}_\omega\psi_a$ und $\hat{a}_\omega\psi_b$ Eigenvektoren zu $n$ sind m\"ussen diese linear abh\"angig sein daher gibt es $u_1\neq0$ und $u_2\neq 0$ sodass:
-\begin{equation*}
-	u_1\hat{a}_\omega\psi_a+u_2\hat{a}_\omega\psi_b=0
-\end{equation*}
-Damit ist aber $u_1\psi_a+u_2\psi_b$ im Kern von $\hat{a}_\omega$ und damit im Kern von $\hat{N}_\omega$.
-Das einzige Element des Eigenraums zu $n+1$, das dies erf\"ullt ist der Nullvektor.\\
-\\
-Als n\"achstes zeigen wir, das es keine anderen Eigenwerte gibt.\\
-Sei $n<\lambda<n+1$ mit \(n\in\mathbb{N}_0\) ein Eigenwert. Durch $n+1$-maliges anwenden von $\hat{a}_\omega$ auf den zugeh\"origen Eigenvektor erhalten wir einen Eigenvektor zu einem negative Eigenwert, was $\sigma(\hat{N}_\omega)$ widerspricht.\\
-\\
-Wir haben bislang gezeigt dass $\sigma_p(\hat{N}_\omega)=
-\mathbb{N}$ ist. Um zu zeigen, dass dies alle Spektralwerte sind reicht es zu bemerken, dass die Menge der Eigenvektoren von $\hat{N}_\omega$ ein Orthogonalsystem bilden, dass den dichten Teilraum $\Omega_\omega=\{q\mapsto p(q)e^{-\omega x^2 / 2}: \text{p ist ein komplexes Polynom auf $\mathbb{R}$}\}$ aufspannt.
-\\
-\\
-Sei hierzu $m>n$, dann sind die Eigenvektoren paarweise orthogonal: 
-\begin{align*}
-	\langle \psi_n,\psi_m\rangle_{L^2}&=
-	\langle \hat{a}_\omega^{\dagger n}\psi_0,\hat{a}_\omega^{\dagger m}\psi_0\rangle_{L^2}=
-	\langle \hat{a}_\omega^{\dagger (n-1)}\psi_0,\hat{a}_\omega\hat{a}_\omega^{\dagger m}\psi_0\rangle_{L^2}\\&=
-	\langle \hat{a}_\omega^{\dagger (n-1)}\psi_0,(\hat{a}_\omega^\dagger \hat{a}_\omega +1)\hat{a}_\omega^{\dagger (m-1)}\psi_0\rangle_{L^2}\\&= m
-	\langle \hat{a}_\omega^{\dagger (n-1)}\psi_0,\hat{a}_\omega^{\dagger (m-1)}\psi_0\rangle_{L^2}\\&=\dots\\&= m!
-	\langle \hat{a}_\omega^{\dagger (n-m)}\psi_0,\psi_0\rangle_{L^2}\\&= m!
-	\langle \hat{a}_\omega^{\dagger (n-m-1)}\psi_0,\hat{a}_\omega\psi_0\rangle_{L^2}=0
-\end{align*}
-Die Wirkung des Erzeugungsoperators auf ein Element\\ $\psi=(q\mapsto p(q)e^{-\omega q^2/2})\in\Omega_\omega$ ist
-\begin{equation*}
-\hat{a}_\omega^\dagger\psi  = \sqrt{\frac{\omega}{2}}(q - \frac{1}{\omega}\frac{d}{dq})\psi = \sqrt{\frac{\omega}{2}}(2qp(q)-\frac{1}{\omega}p^\prime(q) )e^{-\omega q^2/2}
-\end{equation*}
-Falls $\{(q\mapsto q^ke^{-\omega q^2/2}): k\leq n\}\subset \text{span}(\{\hat{a}_\omega^{\dagger k}\psi_0: k\leq n\})$ f\"ur ein $n\in\mathbb{N}$ gilt, dann gilt dies somit auch f\"ur $n+1$.\\Es gilt offensichtlich f\"ur $n=0$ und somit f\"ur ganz $\mathbb{N}$.
-\end{proof}
+	beide Operatoren bilden $\Omega_\omega$ in sich ab, und $\hat a_\omega^\dagger$ ist auf
+	$\Omega_\omega$ die Adjungierte von $\hat a_\omega$ (Satz~\ref{thm:vernicht_erzeug}).
+	Insbesondere ist $\ker\hat a_\omega=\mathbb C\psi_0$.
+	Daher bildet auch $\hat N_\omega$ den Raum $\Omega_\omega$ in sich ab, ist symmetrisch,
+	und es gilt
+	\begin{equation}
+		\langle\phi,\hat N_\omega\psi\rangle=\langle\hat a_\omega\phi,\hat a_\omega\psi\rangle,\qquad
+		\langle\psi,\hat N_\omega\psi\rangle=\|\hat a_\omega\psi\|^2\ge0 .
+		\label{eq:N-positiv}
+	\end{equation}
+	Mit $[\hat a_\omega,\hat a_\omega^\dagger]=1$ folgen $[\hat N_\omega,\hat a_\omega^\dagger]=\hat a_\omega^\dagger$
+	und $\hat a_\omega\hat a_\omega^\dagger=\hat N_\omega+1$.\\
+	\\
+	\emph{Schritt 2: Die Vektoren $\psi_k$.}
+	Es ist $\psi_k\in\Omega_\omega$ und $\hat N_\omega\psi_0=0$. Aus
+	$\hat N_\omega\hat a_\omega^\dagger\psi_k=\hat a_\omega^\dagger\hat N_\omega\psi_k+\hat a_\omega^\dagger\psi_k$
+	folgt induktiv $\hat N_\omega\psi_k=k\,\psi_k$. Ferner gilt
+	\begin{equation*}
+		\|\psi_{k+1}\|^2=\langle\psi_k,\hat a_\omega\hat a_\omega^\dagger\psi_k\rangle
+		=\langle\psi_k,(\hat N_\omega+1)\psi_k\rangle=(k+1)\|\psi_k\|^2,
+	\end{equation*}
+	also $\|\psi_k\|^2=k!\,\|\psi_0\|^2=k!\sqrt{\pi/\omega}>0$. Die $\psi_k$ sind damit
+	von Null verschiedene Eigenvektoren zu den Eigenwerten $k$.\\
+	\\
+	\emph{Schritt 3: Orthogonalität.}
+	Für $k\neq l$ folgt aus der Symmetrie von $\hat N_\omega$ auf $\Omega_\omega$
+	\begin{equation*}
+		k\langle\psi_l,\psi_k\rangle=\langle\psi_l,\hat N_\omega\psi_k\rangle
+		=\langle\hat N_\omega\psi_l,\psi_k\rangle=l\langle\psi_l,\psi_k\rangle,
+	\end{equation*}
+	also $\langle\psi_l,\psi_k\rangle=0$.\\
+	\\
+	\emph{Schritt 4: Vollständigkeit.}
+	Nach Schritt 1 gilt $\psi_k=p_k\,e^{-\omega q^2/2}$ mit einem Polynom $p_k$ vom Grad
+	genau $k$ (jede Anwendung von $\hat a_\omega^\dagger$ multipliziert den Leitkoeffizienten
+	mit $\sqrt{2\omega}$). Daher ist $\operatorname{span}\{p_0,\dots,p_k\}$ der Raum aller
+	Polynome vom Grad $\le k$, und somit $\operatorname{span}\{\psi_k:k\in\mathbb N_0\}=\Omega_\omega$.
+	Da $\Omega_\omega$ dicht in $L^2(\mathbb R,\mathbb C;\lambda)$ liegt, ist
+	$\varphi_k:=\psi_k/\|\psi_k\|$ eine Orthonormalbasis von $L^2(\mathbb R,\mathbb C;\lambda)$
+	aus Eigenvektoren von $\hat N_\omega$, die alle in $\Omega_\omega$ liegen.\\
+	\\
+	\emph{Schritt 5: Wesentliche Selbstadjungiertheit.}
+	Der Operator $\hat N_\omega$ ist auf $\Omega_\omega$ symmetrisch, und nach Schritt~4 ist
+	$\Omega_\omega=\operatorname{span}\{\varphi_k:k\in\mathbb N_0\}$ für eine Orthonormalbasis
+	$(\varphi_k)_k$ von $L^2(\mathbb R,\mathbb C;\lambda)$ aus Eigenvektoren von $\hat N_\omega$.
+	Ein symmetrischer Operator, dessen Definitionsbereich von einer Orthonormalbasis aus
+	Eigenvektoren aufgespannt wird, ist wesentlich selbstadjungiert
+	(Reed--Simon~I, Thm.~VIII.3: $\operatorname{Bild}(\hat N_\omega\pm i)$ enthält alle $\varphi_k$
+	und ist daher dicht). Der Abschluss ist
+	\begin{equation*}
+		D(\hat N_\omega)=\Bigl\{\textstyle\sum_kc_k\varphi_k:\ \sum_kk^2|c_k|^2<\infty\Bigr\},\qquad
+		\hat N_\omega\sum_kc_k\varphi_k=\sum_kk\,c_k\varphi_k .
+	\end{equation*}
+	\emph{Schritt 6: Spektrum und Eigenräume.}
+	Jedes $n\in\mathbb N_0$ ist ein Eigenwert mit Eigenvektor $\varphi_n$. Ist
+	$\lambda\notin\mathbb N_0$, so ist $\hat N_\omega-\lambda$ bijektiv mit beschränkter Inverser
+	$\varphi_k\mapsto(k-\lambda)^{-1}\varphi_k$ (Norm $1/\operatorname{dist}(\lambda,\mathbb N_0)$),
+	also $\lambda\in\rho(\hat N_\omega)$. Damit ist $\sigma(\hat N_\omega)=\mathbb N_0=\sigma_p(\hat N_\omega)$.
+	Ist schließlich $\hat N_\omega\psi=n\psi$ mit $\psi=\sum_kc_k\varphi_k$, so folgt
+	$(k-n)c_k=0$ für alle $k$, also $c_k=0$ für $k\neq n$ und $\psi\in\mathbb C\varphi_n$.
+	Die Eigenräume sind somit eindimensional.
+\end{proof} 
 \noindent
-Nach Theorem~\ref{lem:hamilton_sum} haben wir hiermit gezeigt, dass der Hamiltonoperator des freien elektromagnetischen Feldes ein reines Punktspektrum hat
+Nach Hilfssatz~\ref{lem:hamilton_sum} haben wir hiermit gezeigt, dass der Hamiltonoperator des freien elektromagnetischen Feldes ein reines Punktspektrum hat
 \begin{equation}
 	\sigma(\hat{H}_{\mathrm{frei}}) = \left\{\sum_{j=1}^{|F|-1} \omega_j\left(n_j + \frac{1}{2}\right) : n \in \mathbb{N}_0^{|F|-1}\right\},
 \end{equation}
@@ -2220,8 +2267,8 @@ Zur Formulierung führen wir zunächst den Eichgradienten ein.
 	\begin{equation}
 		\Delta^a_r(\Phi)(x)
 		= \mathbb{A}_D^{-1}\Bigg(
-		\sum_{\substack{e\in E\\ p(e)=x}} r_D(e)\bigl(\Phi(x)-e^{iar(e)}\Phi(q(e))\bigr)
-		-\sum_{\substack{e\in E\\ q(e)=x}} r_D(e)\bigl(e^{-iar(e)}\Phi(p(e))-\Phi(x)\bigr)
+		\sum_{\substack{e\in E\\ p(e)=x}} \frac{r_D}{r}(e)\bigl(\Phi(x)-e^{iar(e)}\Phi(q(e))\bigr)
+		-\sum_{\substack{e\in E\\ q(e)=x}} \frac{r_D}{r}(e)\bigl(e^{-iar(e)}\Phi(p(e))-\Phi(x)\bigr)
 		\Bigg)
 	\end{equation}
 	schreiben.\\
@@ -3090,31 +3137,46 @@ der Maxwell-Theorie. Zunächst definieren wir den zugehörigen Hilbertraum.
 Als Nächstes definieren wir die Feldoperatoren der Klein-Gordon-Theorie. 
 Eine Betrachtung der Hamilton-Funktion der Klein-Gordon-Theorie liefert dann, 
 analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
-
 \begin{definition}[Feldoperatoren und Hamiltonoperator des Klein-Gordon-Feldes]
 	\label{def:KG-Feldoperatoren}
-	Sei $G$ ein planares metrisches Netz, $m>0$ eine reelle Zahl, 
-	sowie $r:E\to\mathbb R_{>0}$ und $a\in\mathfrak K(G)$ Kantenfunktionen.  
+	Sei $G$ ein planares metrisches Netz, $m>0$ eine reelle Zahl,
+	sowie $r:E\to\mathbb R_{>0}$ und $a\in\mathfrak K(G)$ Kantenfunktionen.
+	\\
+	\\
+	Für $\Phi=\Phi_R+i\Phi_I\in\mathfrak E_{\mathbb C}(G)$ mit
+	$\Phi_R,\Phi_I\in\mathfrak E(G)$ schreiben wir
+	$\Phi_\sharp:=(\Phi_R,\Phi_I)\in\mathbb R^{2|V|}$, und für Multiindizes
+	$\alpha=(\alpha_j)_{j\in V}$, $\beta=(\beta_j)_{j\in V}\in\mathbb N_0^V$ sei
+	$\Phi_R^\alpha\Phi_I^\beta:=\prod_{j\in V}\Phi_R(j)^{\alpha_j}\Phi_I(j)^{\beta_j}$.
 	\\
 	\\
 	Der \textbf{Hermite-Polynomraum des Klein-Gordon-Feldes} ist definiert als
 	\begin{equation}
 		\mathfrak D_{\mathrm{KG}}
 		=
-		\operatorname{span}\Bigl\{
-		\Phi\mapsto
-		\Phi_R^\alpha\Phi_I^\beta
-		e^{-\frac{\|\Phi_R\|^2+\|\Phi_I\|^2}{2}}
+		\operatorname{span}\bigl\{
+		g_{\alpha,\beta,M}
 		\;:\;
-		\alpha,\beta\in\mathbb N^V
-		\Bigr\}
-		\subseteq
-		\mathfrak H_{\mathrm{KG}}(G),
+		\alpha,\beta\in\mathbb N_0^V,\;M\in\mathcal M
+		\bigr\}
+		\subseteq\mathfrak H_{\mathrm{KG}}(G),
 		\label{eq:KG-Hermite-Raum}
 	\end{equation}
-	wobei $\Phi=\Phi_R+i\Phi_I$ mit $\Phi_R,\Phi_I\in\mathfrak E(G)$ 
-	und $\alpha=(\alpha_j)_{j\in V}$, $\beta=(\beta_j)_{j\in V}$ 
-	multiindizierte Exponenten sind.\\
+	mit
+	\begin{equation}
+		g_{\alpha,\beta,M}(\Phi)
+		:=
+		\Phi_R^\alpha\,\Phi_I^\beta\,
+		e^{-\frac12\langle\Phi_\sharp,\,M\Phi_\sharp\rangle},
+		\label{eq:KG-Gauss}
+	\end{equation}
+	wobei $\mathcal M$ die Menge der reellen, symmetrischen, positiv definiten
+	$2|V|\times2|V|$-Matrizen bezeichnet.
+	Der Raum $\mathfrak D_{\mathrm{KG}}$ ist dicht in $\mathfrak H_{\mathrm{KG}}(G)$
+	(wie in Bemerkung~\ref{bem: rl_op}), invariant unter jeder invertierbaren linearen
+	Koordinatentransformation $\Phi\mapsto T\Phi$ (dabei geht $M$ in
+	$T^{\mathsf T}MT$ über) und unter Multiplikation mit Polynomen
+	sowie unter partiellen Ableitungen.\\
 	\\
 	Für jede Ecke $j\in V$ sind der Realteil
 	$\hat\Phi_R(j):\mathfrak D_{\mathrm{KG}}\to\mathfrak D_{\mathrm{KG}}$
@@ -3136,8 +3198,7 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 	für alle $\psi\in\mathfrak D_{\mathrm{KG}}$.\\
 	\\
 	Analog sind die \textbf{kanonisch konjugierten Impulsoperatoren}
-	$\hat\pi_\Phi(j)=\hat\pi_{\Phi_R}(j)+i\hat\pi_{\Phi_I}(j)$
-	definiert durch
+	$\hat\pi_{\Phi_R}(j)$, $\hat\pi_{\Phi_I}(j)$ definiert durch
 	\begin{align}
 		\hat\pi_{\Phi_R}(j):\psi
 		\longmapsto
@@ -3150,7 +3211,9 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 		-i\frac{\partial\psi}{\partial\Phi_I(j)}(\Phi)\bigr),
 		\label{eq:KG-piI-op}
 	\end{align}
-	für alle $\psi\in\mathfrak D_{\mathrm{KG}}$ und $j\in V$.\\
+	für alle $\psi\in\mathfrak D_{\mathrm{KG}}$ und $j\in V$.
+	Wir schreiben kurz $\hat\pi_\Phi(j):=\hat\pi_{\Phi_R}(j)+i\hat\pi_{\Phi_I}(j)$;
+	im Folgenden treten nur $\hat\pi_{\Phi_R}(j)^2$ und $\hat\pi_{\Phi_I}(j)^2$ auf.\\
 	\\
 	Die Operatoren $\hat\Phi_R(j)$ und $\hat\Phi_I(j)$ sind
 	Multiplikationsoperatoren, während $\hat\pi_{\Phi_R}(j)$ und
@@ -3158,9 +3221,7 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 	Feldkomponenten wirken.\\
 	\\
 	Der \textbf{Hamiltonoperator des Klein-Gordon-Feldes}
-	\[
-	\hat H_{\mathrm{KG}}:\mathfrak D_{\mathrm{KG}}\to\mathfrak D_{\mathrm{KG}}
-	\]
+	$\hat H_{\mathrm{KG}}:\mathfrak D_{\mathrm{KG}}\to\mathfrak D_{\mathrm{KG}}$
 	ist definiert durch
 	\begin{equation}
 		\hat H_{\mathrm{KG}}
@@ -3168,11 +3229,7 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 		\frac12
 		\left(
 		\sum_{x\in V}
-		\left(
-		\frac{\hat\pi_{\Phi_R}(x)^2}{\mathbb A_D(x)}
-		+
-		\frac{\hat\pi_{\Phi_I}(x)^2}{\mathbb A_D(x)}
-		\right)
+		\frac{\hat\pi_{\Phi_R}(x)^2+\hat\pi_{\Phi_I}(x)^2}{\mathbb A_D(x)}
 		+
 		\left\langle
 		\hat\Phi,
@@ -3190,13 +3247,17 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 	(\Delta_r^a+m^2)\hat\Phi
 	\right\rangle_{\lambda\mathfrak E}
 	=
-	\sum_{x\in V}\mathbb{A}_D(x)
-	\overline{\hat\Phi(x)}
-	\bigl((\Delta_r^a+m^2)\hat\Phi\bigr)(x).
+	\sum_{x\in V}\mathbb{A}_D(x)\,
+	\overline{\hat\Phi(x)}\,
+	\bigl((\Delta_r^a+m^2)\hat\Phi\bigr)(x),
 	\]
-	Sei $\psi_0\in\mathfrak H(G)$ gegeben. Eine Abbildung
-	$\psi\in C^1(\mathbb R,\mathfrak H(G))$ heißt
-	\textbf{Lösung der Schrödinger-Gleichung des Klein-Gordon-Feldes},
+	wobei $\overline{\hat\Phi(x)}:=\hat\Phi_R(x)-i\hat\Phi_I(x)$.
+	Da $\hat H_{\mathrm{KG}}$ aus Multiplikation mit Polynomen vom Grad $\le2$ und
+	zweiten Ableitungen besteht, bildet er $\mathfrak D_{\mathrm{KG}}$ in sich ab.\\
+	\\
+	Sei $\psi_0\in\mathfrak D_{\mathrm{KG}}$ gegeben. Eine stetig differenzierbare
+	Abbildung $\psi:\mathbb R\to\mathfrak D_{\mathrm{KG}}\subseteq\mathfrak H_{\mathrm{KG}}(G)$
+	heißt \textbf{Lösung der Schrödinger-Gleichung des Klein-Gordon-Feldes},
 	wenn sie die Gleichung
 	\begin{equation}
 		i\frac{\mathrm d}{\mathrm dt}\psi(t)
@@ -3228,7 +3289,7 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 	\]
 	und nichtnegative Frequenzen
 	\[
-	(\omega_j)_{j=0}^{|V|-1}\subset\mathbb R_{\ge0},
+	(\omega_j)_{x\in V} \subset\mathbb R_{\ge0},
 	\]
 	sodass für den Hamiltonoperator
 	$\hat H_{\mathrm{KG}}$ des Klein-Gordon-Feldes aus
@@ -3236,15 +3297,15 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 	\begin{equation}\label{eq:KG-Hamilton-diagonal}
 		\hat U^\dagger\hat H_{\mathrm{KG}}\hat U
 		=
-		\sum_{j=0}^{|V|-1}\hat h_j.
+		\sum_{x\in V}\hat h_x.
 	\end{equation}
-	Dabei sind die eindimensionalen Modenoperatoren $\hat h_j$ gegeben durch
+	Dabei sind die eindimensionalen Modenoperatoren $\hat h_x$ gegeben durch
 	\begin{equation}\label{eq:KG-hj-Wirtinger}
-		\hat h_j
+		\hat h_x
 		=
-		-2\frac{\partial^2}{\partial z_j\partial\overline z_j}
+		-2\frac{\partial^2}{\partial z_x\partial\overline z_x}
 		+
-		\frac12\bigl(m^2+\omega_j^2\bigr)z_j\overline z_j.
+		\frac12\bigl(m^2+\omega_x^2\bigr)z_x\overline z_x.
 	\end{equation}
 \end{theorem}
 \begin{proof}
@@ -3290,12 +3351,12 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 	\[
 	\frac{\partial}{\partial\Phi(x)}
 	=
-	\sqrt{A_D}\,
+	\sqrt{A_D}(x)\,
 	\frac{\partial}{\partial\widetilde\Phi(x)},
 	\qquad
 	\frac{\partial}{\partial\overline{\Phi(x)}}
 	=
-	\sqrt{A_D}\,
+	\sqrt{A_D}(x)\,
 	\frac{\partial}{\partial\overline{\widetilde\Phi(x)}}.
 	\]
 	Einsetzen in den kinetischen Term ergibt
@@ -3464,93 +3525,44 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 		\sum_{x\in V}
 		\lambda_x\overline{Z(x)}Z(x).
 	\end{align*}
-	Es bleibt die entsprechende unitäre Transformation auf dem
-	Hilbertraum zu definieren. Die Gesamtabbildung der Feldkoordinaten ist
+	Es bleibt die entsprechende unitäre Transformation auf dem Hilbertraum zu
+	definieren. Die Gesamtabbildung der Feldkoordinaten ist $T:=US$. Als reell-lineare
+	Abbildung auf $\mathfrak E_{\mathbb C}(G)\cong\mathbb R^{2|V|}$ gilt
 	\[
-	T:=US.
-	\]
-	Da \(S\) positiv diagonal und \(U\) unitär ist, gilt
-	\[
-	|\det T|=|\det U|\det(S)=\det(S).
+	|\det\nolimits_{\mathbb R}T| = |\det\nolimits_{\mathbb C}T|^2
+	= \bigl(|\det U|\det S\bigr)^2=\det(S)^2 .
 	\]
 	Wir definieren daher
 	\begin{equation}
-		\widehat U(\psi)(\Phi)
-		:=
-		\det(S)\,\psi(T\Phi),
-		\qquad
-		\psi\in\mathfrak H_{\mathrm{KG}}(G).
-		\label{eq:KG-Hilberttrafo}
+		\widehat U(\psi)(\Phi):=\det(S)\,\psi(T\Phi),\qquad \psi\in\mathfrak H_{\mathrm{KG}}(G).
 	\end{equation}
-	Mit dem Transformationssatz für Integrale folgt
+	Mit dem Transformationssatz folgt
 	\begin{align*}
-		\|\widehat U\psi\|_{\mathfrak H_{\mathrm{KG}}}^2
-		&=
-		\int_{\mathfrak E_{\mathbb C}(G)}
-		\left|
-		\det(S)\psi(T\Phi)
-		\right|^2
-		\,d\lambda(\Phi)
-		\\
-		&=
-		\det(S)^2
-		\int_{\mathfrak E_{\mathbb C}(G)}
-		|\psi(T\Phi)|^2
-		\,d\lambda(\Phi)
-		\\
-		&=
-		\det(S)^2
-		\det(S)^{-2}
-		\int_{\mathfrak E_{\mathbb C}(G)}
-		|\psi(\xi)|^2
-		\,d\lambda(\xi)
-		\\
-		&=
-		\|\psi\|_{\mathfrak H_{\mathrm{KG}}}^2.
+		\|\widehat U\psi\|_{\mathfrak H_{KG}}^2
+		&=\det(S)^2\int_{\mathfrak E_{\mathbb C}(G)}|\psi(T\Phi)|^2\,d\lambda(\Phi)\\
+		&=\det(S)^2\det(S)^{-2}\int_{\mathfrak E_{\mathbb C}(G)}|\psi(\xi)|^2\,d\lambda(\xi)
+		=\|\psi\|_{\mathfrak H_{KG}}^2 .
 	\end{align*}
-	Also ist \(\widehat U\) unitär. Seine Adjungierte ist gegeben durch
+	Also ist $\widehat U$ unitär, und seine Adjungierte ist
 	\begin{equation}
-		\widehat U^\dagger(\psi)(\xi)
-		=
-		\det(S)^{-1}\psi(T^{-1}\xi).
-		\label{eq:KG-Hilberttrafo-adj}
+		\widehat U^\dagger(\psi)(\xi)=\det(S)^{-1}\,\psi(T^{-1}\xi).
 	\end{equation}
-	Schließlich ist
-\[
-	\widehat U^\dagger\hat H_{\mathrm{KG}}\widehat U	=
-	\sum_{x\in V}\hat h_x,
-	\label{eq:KG-Hamilton-Zerlegung}
-\]
-	wobei
+	Da $\widehat U\psi=\det(S)\,\psi\circ T$ ist und $Z=T\Phi$ gilt, ist
+	$\widehat U^\dagger\hat H_{\mathrm{KG}}\widehat U$ der Hamiltonoperator in den
+	Koordinaten $Z$, also
+	\begin{equation}\label{eq:KG-Hamilton-Zerlegung}
+		\widehat U^\dagger\hat H_{\mathrm{KG}}\widehat U=\sum_{x\in V}\hat h_x,\qquad
+		\hat h_x=-2\frac{\partial^2}{\partial\overline{Z(x)}\,\partial Z(x)}
+		+\frac{\lambda_x}{2}\overline{Z(x)}Z(x).
+	\end{equation}
+	Wegen $\widetilde L=S\Delta_r^aS^{-1}+m^2$ und
+	$S\Delta_r^aS^{-1}=S^{-1}(\mathbb A_D\Delta_r^a)S^{-1}\ge0$ gilt $\lambda_x\ge m^2$.
+	Wir setzen $\omega_x:=\sqrt{\lambda_x-m^2}\ge0$, also $\lambda_x=m^2+\omega_x^2$, und erhalten
 	\begin{equation}
-	\hat h_x
-	=
-	-2
-	\frac{\partial^2}
-	{\partial\overline{Z(x)}\partial Z(x)}
-	+
-	\frac{\lambda_x}{2}
-	\overline{Z(x)}Z(x).
-	\label{eq:KG-Modenoperator}
+		\hat h_x=-2\frac{\partial^2}{\partial\overline{Z(x)}\,\partial Z(x)}
+		+\frac12\bigl(m^2+\omega_x^2\bigr)\overline{Z(x)}Z(x).
 	\end{equation}
-	genau der Hamiltonoperator in den Koordinaten \(Z\) ist. Wegen
-	\(\lambda_x>0\) setzen wir
-	\[
-	\omega_x:=\sqrt{\lambda_x}>0.
-	\]
-	Damit lässt sich jeder Modenoperator als
-	\begin{equation}
-		\hat h_x
-		=
-		-2
-		\frac{\partial^2}
-		{\partial\overline{Z(x)}\partial Z(x)}
-		+
-		\frac{\omega_x^2}{2}
-		\overline{Z(x)}Z(x)
-		\label{eq:KG-Modenoperator-Frequenz}
-	\end{equation}
-	schreiben. Dies beweist die behauptete Zerlegung.
+	Dies beweist die behauptete Zerlegung.
 \end{proof}
 \noindent
 Die wichtigste lokal erhaltene Größe der Klein-Gordon-Theorie neben der Gesamtenergie $H$ ist die Ladung $q = \Im(\overline{\Phi}\,\Phi')$. 
@@ -4011,7 +4023,7 @@ Eine direkte Konsequenz dieser Beobachtung ist die Unm\"oglichkeit, dass $\mathf
 \noindent
 Wir zeigen als Nächstes, dass für $\xi\in\mathfrak{E}(G)$ mit $\sum_{x\in V}\xi(x)=0$ sich die unter $\hat{U}_\xi$-invarianten Funktionen $\psi$ mit wenig Mühe konstruieren lassen.
 \begin{definition}\label{def:trafo2}
-	Sei $G$ ein planares Netz mit Flächen $f$, $r>0\in\mathfrak{K}(G)$, $Q$ die Pseudoinverse von $r\mathrm{grad}$, sowie $u:\mathfrak{K}(G)\to\mathbb{R}^{|f|-1}$ mit $uu^T=\mathbf{1}_{\mathbb{R}^{|f|-1}}$ und $u^Tu=P_{\ker(\mathrm{div}\,r)}$, und $v:\mathfrak{K}(G)\to\mathbb{R}^{|V|-1}$ mit $vv^T=\mathbf{1}_{\mathbb{R}^{|V|-1}}$ und $v^Tv=P_{\ker(\mathrm{div}_D\,r^{-1})}$.
+	Sei $G$ ein planares Netz mit Flächen $f$, $r>0\in\mathfrak{K}(G)$, $Q$ die Pseudoinverse von $r\mathrm{grad}$, sowie $u:\mathfrak{K}(G)\to\mathbb{R}^{|f|-1}$ mit $uu^{\mathsf T}=\mathbf{1}_{\mathbb{R}^{|f|-1}}$ und $u^{\mathsf T}u=P_{\ker(\mathrm{div}\,r)}$, und $v:\mathfrak{K}(G)\to\mathbb{R}^{|V|-1}$ mit $vv^{\mathsf T}=\mathbf{1}_{\mathbb{R}^{|V|-1}}$ und $v^{\mathsf T}v=P_{\ker(\mathrm{div}_D\,r^{-1})}$.
 	\\
 	\\
 	Die Zeilen von $u$ und $v$ bilden orthonormale Basen der Räume $\ker(\mathrm{div}\,r)$ bzw. $\ker(\mathrm{div}_D\,r^{-1})$. Beachte $\mathfrak{K}= \ker(\mathrm{div}\,r)\oplus \ker(\mathrm{div}_D\,r^{-1})$
@@ -4038,19 +4050,19 @@ Diese Transformation hat einige wichtige Regularitätseigenschaften.
 	\\
 	Sei $x\in \mathbb{R}^{|f|-1}$, $y\in \mathbb{R}^{|V|-1}$ und $\Phi\in\mathfrak{E}_\mathbb{C}$, dann definieren wir
 	\begin{align*}
-		\gamma^{-1}(\Phi, x, y) &= (\Phi e^{iQ(u^T(x)+v^T(y))},u^T(x)+v^T(y))\\
-		&= (\Phi e^{iQ(v^T(y))},u^T(x)+v^T(y))
+		\gamma^{-1}(\Phi, x, y) &= (\Phi e^{iQ(u^{\mathsf T}(x)+v^{\mathsf T}(y))},u^{\mathsf T}(x)+v^{\mathsf T}(y))\\
+		&= (\Phi e^{iQ(v^{\mathsf T}(y))},u^{\mathsf T}(x)+v^{\mathsf T}(y))
 	\end{align*}
 	Es gilt dann f\"ur $\Phi\in\mathfrak{E}_\mathbb{C}(G)$ und $a\in\mathfrak{K}(G)$:
 	\begin{align*}
 		\gamma^{-1}\circ\gamma(\Phi, a) &= \gamma^{-1}(\Phi e^{-iQ(a)}, u(a), v(a))\\
-		&= (\Phi e^{-iQ(a)}e^{iQ(v^Tv(a))}, u^Tu(a) + v^Tv(a))\\
+		&= (\Phi e^{-iQ(a)}e^{iQ(v^{\mathsf T}v(a))}, u^{\mathsf T}u(a) + v^{\mathsf T}v(a))\\
 		&= (\Phi , a)\\
 	\end{align*}
 	Umgekehrt gilt f\"ur $x\in \mathbb{R}^{|f|-1}$, $y\in \mathbb{R}^{|V|-1}$ und $\Phi\in\mathfrak{E}_\mathbb{C}$:
 	\begin{align*}
-		\gamma\circ\gamma^{-1}(\Phi, x, y)&= \gamma(\Phi e^{iQ(v^T(y))},u^T(x)+v^T(y))\\
-		&= (\Phi e^{iQ(v^T(y))}e^{-iQ(v^T(y))},uu^T(x),vv^T(y))\\
+		\gamma\circ\gamma^{-1}(\Phi, x, y)&= \gamma(\Phi e^{iQ(v^{\mathsf T}(y))},u^{\mathsf T}(x)+v^{\mathsf T}(y))\\
+		&= (\Phi e^{iQ(v^{\mathsf T}(y))}e^{-iQ(v^{\mathsf T}(y))},uu^{\mathsf T}(x),vv^{\mathsf T}(y))\\
 		&= (\Phi,x,y)\\
 	\end{align*}
 Sein nun abschlie\ss{}end $f\in F(\mathfrak{E}_\mathbb{C}(G)\times\mathbb{R}^{|f|-1}\times\mathbb{R}^{|V|-1}, \mathbb{C})$
@@ -4069,12 +4081,12 @@ Wir können jetzt zeigen, dass sich die eichinvarianten Funktionen umkehrbar ein
 \begin{proof}
 Sei $\psi\in F(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G), \mathbb{C})$ f\"ur beliebiges $\xi\in\ker(\mathrm{grad})^\perp$ invariant, dann definieren wir $f\in F(\mathfrak{E}_\mathbb{C}(G)\times\mathbb{R}^{|f|-1}, \mathbb{C})$ durch 
 \begin{equation*}
-	f(x,y) = \psi(x,u^T(y))
+	f(x,y) = \psi(x,u^{\mathsf T}(y))
 \end{equation*}
 für alle $x\in \mathfrak{E}_\mathbb{C}(G)$ und $y \in \mathbb{R}^{|f|-1}$.
 Unter Ausnutzung der Eichinvarianz von $\psi$ gilt dann:
 \begin{align*}
-	\psi(\Phi, a) &= \psi(\Phi e^{-iQa}, a-r\text{grad}Qa)=\psi(\Phi e^{-iQa}, P_{\text{kern}(\text{div r})}a)\\&=\psi(\Phi e^{-iQa}, u^Tu(a))
+	\psi(\Phi, a) &= \psi(\Phi e^{-iQa}, a-r\text{grad}Qa)=\psi(\Phi e^{-iQa}, P_{\text{kern}(\text{div r})}a)\\&=\psi(\Phi e^{-iQa}, u^{\mathsf T}u(a))
 	=f(\Phi e^{-iQa}, u(a))
 \end{align*}
 Bedenke die Bildmenge von $Q$ ist $\ker(\mathrm{grad})^\perp$ oder equivalent jene Teilmenge von $\mathfrak{E}(G)$ mit $\sum_{x\in V}\xi(x)=0$.\\
@@ -4197,7 +4209,7 @@ Es handelt sich bei $\mathfrak{H}_{\text{sym}}$ also um genau den Teilraum der Z
 	\int_{\mathfrak{E}_{\mathbb{C}}\times(\mathfrak{T}+\ker(\text{div r}))}\Gamma(f) d\lambda&= 
 	\int_{\mathfrak{E}_{\mathbb{C}}\times\mathfrak{K}}f(\Phi e^{-iQa}, u(a),v(a)) 1_{\mathfrak{E}_{\mathbb{C}}\times(\mathfrak{T}+\ker(\text{div r}))}(a) d\lambda(\Phi)d\lambda(a) \\ &=
 	 \int_{\mathfrak{E}_{\mathbb{C}}\times\mathfrak{K}}f(\Phi e^{-iQ\xi}, u(a),v(\xi)) 1_{\mathfrak{E}_{\mathbb{C}}\times(\mathfrak{T}+\ker(\text{div r}))}(a) d\lambda(\Phi)d\lambda(a) \\ &= 
-	 \int_{\mathfrak{E}_{\mathbb{C}}\times\mathbb{R}^{|f|-1}}f(\Phi e^{-iQ\xi}, x,v(\xi))d\lambda(\Phi)\\& \int_{\mathbb{R}^{|V|-1}}1_{\mathfrak{E}_{\mathbb{C}}\times(\mathfrak{T}+\ker(\text{div r}))}(v^Ty) d\lambda(x)d\lambda(y) \\ &= 
+	 \int_{\mathfrak{E}_{\mathbb{C}}\times\mathbb{R}^{|f|-1}}f(\Phi e^{-iQ\xi}, x,v(\xi))d\lambda(\Phi)\\& \int_{\mathbb{R}^{|V|-1}}1_{\mathfrak{E}_{\mathbb{C}}\times(\mathfrak{T}+\ker(\text{div r}))}(v^{\mathsf T}y) d\lambda(x)d\lambda(y) \\ &= 
 	 \lambda(\mathfrak{T})\int_{\mathfrak{E}_{\mathbb{C}}\times\mathbb{R}^{|f|-1}}f(\Phi e^{-iQ\xi}, x,v(\xi)) d\lambda(\Phi)d\lambda(x) \\ &= \lambda(\mathfrak{T})\int_{\mathfrak{E}_{\mathbb{C}}\times(\xi + \ker(\text{div r}))}\Gamma(f) d\lambda
 \end{align*}
 Wir verwenden hier dieselben Argumente wie im Satz~\ref{thm: integral_invar} und das $f$ laut Satz~\ref{prop:eich_darstell} entlang $y$ konstant ist.
@@ -4236,13 +4248,13 @@ Integration über $\mathfrak{E}_{\mathbb{C}}\times\ker(\text{div r})$ liefert ei
 	Sei $\psi\in \mathfrak{V}$, $x\in V$ und berechnen die Ableitung nach $\phi$ und $a$. Um die partiellen Ableitungen von $\psi$ und $\tilde{\psi}$ zu unterscheiden, schreiben wir die Variablen als $\tilde{\psi}(\tilde{\rho},\tilde{\phi},\tilde{a})$
 	\begin{align*}
 		\frac{\partial}{\partial \phi(x)}\psi(\rho,\phi,a)&=\frac{\partial}{\partial \tilde{\phi}(x)}\tilde{\psi}(\rho, \phi-Q(a), u(a))\\
-	\frac{\partial}{\partial a}\psi(\rho,\phi,a)&=-Q^T\frac{\partial}{\partial \tilde{\phi}}\tilde{\psi}(\rho, \phi-Q(a),  u(a))\\
-	&+u^T\frac{\partial}{\partial \tilde{a}}\tilde{\psi}(\rho, \phi-Q(a), u(a))
+	\frac{\partial}{\partial a}\psi(\rho,\phi,a)&=-Q^{\mathsf T}\frac{\partial}{\partial \tilde{\phi}}\tilde{\psi}(\rho, \phi-Q(a),  u(a))\\
+	&+u^{\mathsf T}\frac{\partial}{\partial \tilde{a}}\tilde{\psi}(\rho, \phi-Q(a), u(a))
 	\end{align*}
 Es gilt somit nach \eqref{eq:QED-Eichgenerator}
 \begin{align*}
 	\hat{h}(x)\psi(\rho,\phi,a) &= i(\text{div}(r\frac{\partial}{\partial a})(x)-\frac{\partial}{\partial\phi(x)})\psi(\rho,\phi,a)
-	\\&=i(\text{div}(r(-Q^T\frac{\partial}{\partial \tilde{\phi}}\tilde{\psi}+u^T\frac{\partial}{\partial \tilde{a}}\tilde{\psi}))(x)-\frac{\partial}{\partial\tilde{\phi}(x)}\tilde{\psi})(\rho, \phi-Q(a), u(a))\\
+	\\&=i(\text{div}(r(-Q^{\mathsf T}\frac{\partial}{\partial \tilde{\phi}}\tilde{\psi}+u^{\mathsf T}\frac{\partial}{\partial \tilde{a}}\tilde{\psi}))(x)-\frac{\partial}{\partial\tilde{\phi}(x)}\tilde{\psi})(\rho, \phi-Q(a), u(a))\\
 	&=i(P_{\text{Bild}(\text{div r})}\frac{\partial}{\partial \tilde{\phi}})(x)\tilde{\psi}-\frac{\partial}{\partial\tilde{\phi}(x)}\tilde{\psi})(\rho, \phi-Q(a), u(a))\\
 	&=-i(P_{\text{kern}(r\text{grad})}\frac{\partial}{\partial\phi}\psi(\rho,\phi,a))(x)
 \end{align*}
