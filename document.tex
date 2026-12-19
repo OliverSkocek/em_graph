@@ -1113,291 +1113,319 @@ Man prüft daran leicht Proposition~\ref{prop:metr_adj} nach, etwa
 =\frac{4}{3a}\,\mathrm{grad}^{\mathsf T}=-\mathrm{div}_\lambda\).
 
 \chapter{Das Poisson Problem}
-Ein klassisches Problem der Theorie elektrischer Netzwerke sowie der Elektrostatik ist das \emph{(verallgemeinerte) Poisson-Problem}. 
-Dieses Problem wird hier in einigen seiner Facetten vorgestellt und basierend auf den bisher entwickelten graphentheoretischen Methoden formuliert und gelöst.
+Ein klassisches Problem der Theorie elektrischer Netzwerke sowie der
+Elektrostatik ist das \emph{(verallgemeinerte) Poisson-Problem}. Dieses
+Problem wird hier in einigen seiner Facetten vorgestellt und mit den bisher
+entwickelten graphentheoretischen Methoden formuliert und gelöst.
 
 \paragraph{Das verallgemeinerte Poisson-Problem}
-Sei $G=(V,E)$ ein Graph, $\partial \subseteq V$ eine Teilmenge der Ecken, 
-$r:E \to (0,\infty)$ eine positive Kantenfunktion 
-sowie $f,g\in \mathfrak{E}(G)$ Eckfunktionen. 
-Eine Funktion $u\in \mathfrak{E}(G)$ heißt \textbf{Lösung des verallgemeinerten Poisson-Problems}, falls gilt:
+Für Gradient und Divergenz benötigen wir nur die Struktur eines Digraphen.
+Sei also $g=(V,E,p,q)$ ein Digraph, $\partial V \subseteq V$ eine
+Teilmenge der Ecken, $\kappa:E \to (0,\infty)$ eine positive
+Kantenfunktion sowie $f,g\in \mathfrak{E}(g)$ Eckfunktionen. Eine Funktion
+$u\in \mathfrak{E}(g)$ heißt \textbf{Lösung des verallgemeinerten
+	Poisson-Problems}, falls gilt:
 \begin{equation}
-	-\mathrm{div}\!\bigl(r \cdot \mathrm{grad}(u)\bigr)(x) = f(x), \quad x \in V\setminus\partial,
+	-\mathrm{div}\bigl(\kappa\,\mathrm{grad}(u)\bigr)(x) = f(x),
+	\quad x \in V\setminus\partial V,
 \end{equation}
 \begin{equation}
-	u(x) = g(x), \quad x \in \partial.
+	u(x) = g(x), \quad x \in \partial V.
 \end{equation}
-
-Die obige Bedingung ist motiviert durch klassische Randwertprobleme 
-aus der Theorie der partiellen Differentialgleichungen. 
-Um diesen Zusammenhang im diskreten Rahmen präzise auszudrücken, 
-führen wir nun einen gewichteten Laplace-Operator auf Graphen ein.
-\begin{definition}[$r$-gewichteter Laplace-Operator]
-	Sei $G=(V,E)$ ein orientierter Graph und 
-	$r:E \to (0,\infty)$ eine positive Kantenfunktion. 
-	Dann definiert man den \textbf{$r$-gewichteten Laplace-Operator}
+Die obige Bedingung ist motiviert durch klassische Randwertprobleme aus der
+Theorie der partiellen Differentialgleichungen. Um diesen Zusammenhang im
+diskreten Rahmen präzise auszudrücken, führen wir einen gewichteten
+Laplace-Operator ein.
+\\
+\begin{definition}[$\kappa$-gewichteter Laplace-Operator]
+	Sei $g=(V,E,p,q)$ ein Digraph und $\kappa:E \to (0,\infty)$ eine
+	positive Kantenfunktion. Der \textbf{$\kappa$-gewichtete
+		Laplace-Operator} ist
 	\[
-	\Delta_r : \mathfrak{E}(G) \longrightarrow \mathfrak{E}(G), 
-	\quad 
-	\Delta_r(u) := -\,\mathrm{div}\!\bigl(r \cdot \mathrm{grad}(u)\bigr).
+	\Delta_\kappa : \mathfrak{E}(g) \longrightarrow \mathfrak{E}(g),
+	\qquad
+	\Delta_\kappa(u) := \mathrm{div}\bigl(\kappa\,\mathrm{grad}(u)\bigr).
 	\]
 \end{definition}
+\noindent
+Das Poisson-Problem lautet damit $-\Delta_\kappa u = f$ auf
+$V\setminus\partial V$ und $u=g$ auf $\partial V$, in Übereinstimmung mit
+der klassischen Form $-\Delta u = f$. Wegen
+$\mathrm{div}=-\mathrm{grad}^{\mathsf T}$ ist
+$\langle u, -\Delta_\kappa u\rangle_{\mathfrak{E}}
+=\langle \mathrm{grad}\,u, \kappa\,\mathrm{grad}\,u\rangle_{\mathfrak{K}}\ge 0$,
+also ist $-\Delta_\kappa$ wie $-\Delta$ positiv semidefinit.
+
 \paragraph{Die Formulierung für elektrische Netzwerke}
-Ein elektrisches Netzwerk lässt sich als Graph $G=(V,E)$ modellieren. 
-Die Ecken $V$ entsprechen den Knoten (Verteilerpunkten) und die Kanten $E$ 
-den Leitern des Netzwerks. Jeder Leiter besitze einen elektrischen Widerstand 
-$R(e)>0$, dessen Kehrwert $r(e)=1/R(e)$ als Leitwert der Kante aufgefasst wird. \\ 
+Ein elektrisches Netzwerk lässt sich als Digraph $g=(V,E,p,q)$
+modellieren. Die Ecken entsprechen den Knoten (Verteilerpunkten), die
+Kanten den Leitern des Netzwerks. Jeder Leiter besitze einen elektrischen
+Widerstand $R(e)>0$, dessen Kehrwert $\kappa(e)=1/R(e)$ der Leitwert der
+Kante ist. Die Ausrichtung der Kanten legt nur fest, in welche Richtung ein
+Strom positiv gezählt wird.
 \\
-Das \emph{Poisson-Problem} auf $G$ beschreibt dann die Bestimmung
-\begin{itemize}
-	\item der elektrischen Spannung $u(v)$ an jedem Knoten $v\in V$, 
-	\item sowie der durch jede Kante $e\in E$ fließenden Stromstärke $I(e)$.
-\end{itemize}
+\\
+Gesucht sind das elektrische Potential $u(x)$ an jedem Knoten $x\in V$ und
+die Stromstärke $I(e)$ durch jede Kante $e\in E$, gezählt in
+Pfeilrichtung. Nach dem Ohmschen Gesetz fließt der Strom vom höheren zum
+niedrigeren Potential, also
+\[
+I(e) = -\kappa(e)\,\mathrm{grad}(u)(e).
+\]
+Nach der Kirchhoffschen Knotenregel ist an jedem Knoten der abfließende
+Strom gleich dem von außen eingespeisten Strom $f(x)$, also
+$\mathrm{div}(I)(x)=f(x)$. Zusammen ergibt das
+$-\mathrm{div}\bigl(\kappa\,\mathrm{grad}(u)\bigr)=f$. An den Knoten in
+$\partial V$, etwa den Polen einer Spannungsquelle, ist das Potential
+durch $g$ vorgegeben.
 
 \begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.6]{Abbildungen/stromkreis_1.pdf}
 	\caption{Beispiel eines elektrischen Netzwerks.}
 \end{figure}
+
 \paragraph{Die Formulierung in der Elektrostatik}
-Sei $\Omega \subseteq \mathbb{R}^3$ eine offene Menge mit glattem Rand $\partial\Omega$, 
-und sei $\rho:\Omega \to \mathbb{R}$ eine elektrische Ladungsdichte. 
-Gesucht ist ein Potential $\phi:\Omega \to \mathbb{R}$, das die Poisson-Gleichung erfüllt:
+Sei $\Omega \subseteq \mathbb{R}^3$ eine beschränkte offene Menge mit
+glattem Rand $\partial\Omega$, und sei $\rho:\Omega \to \mathbb{R}$ eine
+elektrische Ladungsdichte. Gesucht ist ein Potential
+$\phi:\Omega \to \mathbb{R}$, das die Poisson-Gleichung erfüllt, in
+Einheiten mit $\varepsilon_0=1$:
 \begin{equation}
-	\Delta \phi(x) = \rho(x), \quad x \in \Omega,
+	-\Delta \phi(x) = \rho(x), \quad x \in \Omega,
 \end{equation}
 \begin{equation}
 	\phi(x) = 0, \quad x \in \partial\Omega.
 \end{equation}
 \noindent
-Physikalisch lässt sich dies wie folgt interpretieren: 
-Liegt $\Omega$ als Hohlraum im Inneren eines guten elektrischen Leiters (z.\,B. in einem Metall), 
-dann erzwingt die Leitfähigkeit, dass das Potential am Rand konstant ist. \\
+Physikalisch lässt sich dies wie folgt interpretieren: Liegt $\Omega$ als
+Hohlraum im Inneren eines guten elektrischen Leiters, etwa eines Metalls,
+dann erzwingt die Leitfähigkeit, dass das Potential am Rand konstant ist.
+Da das Potential nur bis auf eine Konstante bestimmt ist, dürfen wir diese
+Konstante gleich Null wählen.
 \\
-Die klassische Elektrostatik wird im drei\-dimensionalen Raum $\mathbb{R}^3$ formuliert. 
-Die hier entwickelte diskrete Theorie ist daher streng genommen nur in Grenzfällen anwendbar. 
-Ein solcher Sonderfall tritt auf, wenn $\rho$ und $\Omega$ entlang der $z$-Achse konstant sind 
-und das Problem sich effektiv auf zwei Dimensionen reduziert. 
-Genau für diesen Fall – eine zweidimensionale Formulierung der Maxwell-Gleichungen – 
-wird im folgenden Kapitel eine Theorie entwickelt. 
+\\
+Die klassische Elektrostatik wird im dreidimensionalen Raum formuliert.
+Die hier entwickelte diskrete Theorie ist daher nur in Sonderfällen direkt
+anwendbar. Ein solcher Sonderfall tritt auf, wenn $\rho$ und $\Omega$
+entlang der $z$-Achse konstant sind und sich das Problem effektiv auf zwei
+Dimensionen reduziert. Genau für diesen Fall, eine zweidimensionale
+Formulierung der Maxwell-Gleichungen, wird im folgenden Kapitel eine
+Theorie entwickelt.
+\\
 \begin{proposition}[Eigenschaften des gewichteten Laplace-Operators]\label{prop:gew_lap}
-	Sei $G=(V,E)$ ein zusammenhängender Graph, $r:E\to (0,\infty)$ eine positive Kantenfunktion 
-	und $\Delta_r$ der $r$-gewichtete Laplace-Operator. Dann gilt:
+	Sei $g=(V,E,p,q)$ ein zusammenhängender Digraph,
+	$\kappa:E\to (0,\infty)$ eine positive Kantenfunktion und
+	$\Delta_\kappa$ der $\kappa$-gewichtete Laplace-Operator. Dann gilt:
 	\begin{enumerate}
-		\item Die Form der Matrix $\Delta_r$ ist unabhängig von der gewählten Orientierung auf $G$.
-		\item $\Delta_r$ ist symmetrisch.
-		\item $\Delta_r$ ist positiv semidefinit.
-		\item Der Kern von $\Delta_r$ ist der Raum der konstanten Eckfunktionen.
+		\item Für $u\in\mathfrak{E}(g)$ und $x\in V$ ist
+		\[
+		\Delta_\kappa(u)(x) = \sum_{e\ni x}\kappa(e)\,\bigl(u(y_e)-u(x)\bigr),
+		\]
+		wobei $y_e$ die andere Ecke der Kante $e$ bezeichnet. Insbesondere
+		hängt $\Delta_\kappa$ nicht von der Ausrichtung der Kanten ab.
+		\item $\Delta_\kappa$ ist symmetrisch.
+		\item $-\Delta_\kappa$ ist positiv semidefinit.
+		\item Der Kern von $\Delta_\kappa$ ist der Raum der konstanten
+		Eckfunktionen.
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
-	Seien $p_0$ und $p_1$ zwei Orientierungen auf $G$, 
-	und $\mathrm{grad}_0$, $\mathrm{grad}_1$ die jeweiligen Gradienten. 
-	Dann gilt
-	\[
-	\mathrm{grad}_0 = D \cdot \mathrm{grad}_1,
-	\]
-	wobei $D$ eine Diagonalmatrix mit Einträgen $\pm 1$ ist. 
-	Nach Satz~\ref{prop:adj_div_grad} folgt somit die Orientierungunabhängigkeit.\\
+	Sei $w=\kappa\,\mathrm{grad}(u)$. Nach Definition der Divergenz ist
+	\(\mathrm{div}(w)(x)=\sum_{q(e)=x}w(e)-\sum_{p(e)=x}w(e)\). Ist
+	\(q(e)=x\), so ist \(w(e)=\kappa(e)\bigl(u(y_e)-u(x)\bigr)\). Ist
+	\(p(e)=x\), so ist
+	\(-w(e)=-\kappa(e)\bigl(u(x)-u(y_e)\bigr)=\kappa(e)\bigl(u(y_e)-u(x)\bigr)\).
+	In beiden Fällen trägt \(e\) also denselben Summanden bei, und es folgt
+	die Formel in 1. In ihr kommen \(p\) und \(q\) nicht mehr vor.
 	\\
-	Für die Symmetrie sei $u,v \in \mathfrak{E}(G)$. Dann gilt:
-	\[
-	\langle u, \Delta_r(v)\rangle_{\mathfrak{E}}
-	= \langle \sqrt{r}\cdot \mathrm{grad}(u),\, \sqrt{r}\cdot \mathrm{grad}(v)\rangle_{\mathfrak{K}}.
-	\]
-	Dies zeigt die Selbstadjungiertheit und damit die Symmetrie von $\Delta_r$. \\
 	\\
-	Setzt man $u=v$, so erhält man
+	Für \(u,v \in \mathfrak{E}(g)\) gilt nach
+	Satz~\ref{prop:adj_div_grad}
 	\[
-	\langle u, \Delta_r(u)\rangle_{\mathfrak{E}}
-	= \langle \sqrt{r}\cdot \mathrm{grad}(u),\, \sqrt{r}\cdot \mathrm{grad}(u)\rangle_{\mathfrak{K}}
-	\;\geq\;0,
+	\langle u, -\Delta_\kappa(v)\rangle_{\mathfrak{E}}
+	= \langle \mathrm{grad}(u),\, \kappa\,\mathrm{grad}(v)\rangle_{\mathfrak{K}}.
 	\]
-	woraus die positive Semidefinitheit folgt.\\
+	Die rechte Seite ist symmetrisch in \(u\) und \(v\), denn \(\kappa\)
+	ist reell. Das zeigt 2. Für \(u=v\) erhält man
+	\[
+	\langle u, -\Delta_\kappa(u)\rangle_{\mathfrak{E}}
+	= \sum_{e\in E}\kappa(e)\,\bigl|\mathrm{grad}(u)(e)\bigr|^2 \;\geq\; 0,
+	\]
+	also 3.
 	\\
-	Schließlich: $u \in \ker(\Delta_r)$ genau dann, wenn für alle $v \in \mathfrak{E}(G)$
-	\[
-	\langle v, \Delta_r(u)\rangle_{\mathfrak{E}} = 0,
-	\]
-	also
-	\[
-	\langle \sqrt{r}\cdot \mathrm{grad}(u), \, \sqrt{r}\cdot \mathrm{grad}(v)\rangle_{\mathfrak{K}} = 0.
-	\]
-	Dies impliziert $\mathrm{grad}(u)=0$, weil $r>0$. Da der Graph $G$ zusammenhängend ist, folgt, 
-	dass $u$ konstant sein muss. Somit ist der Kern von $\Delta_r$ genau der Raum der konstanten Eckfunktionen.
+	\\
+	Ist \(\Delta_\kappa(u)=0\), so verschwindet diese Summe. Da \(\kappa>0\)
+	ist, folgt \(\mathrm{grad}(u)=0\), und da \(g\) zusammenhängend ist, ist
+	\(u\) konstant. Umgekehrt ist \(\Delta_\kappa\) auf Konstanten Null. Das
+	zeigt 4.
 \end{proof}
 \noindent
-In der kontinuierlichen Theorie des Poisson-Problems spielt die 
-\emph{Poincaré-Ungleichung} eine zentrale Rolle. 
-Im Folgenden formulieren wir ein diskretes Analogon 
-innerhalb der hier entwickelten Graphentheorie:
+In der kontinuierlichen Theorie des Poisson-Problems spielt die
+\emph{Poincaré-Ungleichung} eine zentrale Rolle. Im Folgenden formulieren
+wir ein diskretes Analogon.
 \begin{proposition}[Diskrete Poincaré-Ungleichung]\label{prop:poincare}
-	Sei $G=(V,E)$ ein Graph, $\partial \subseteq V$ eine nichtleere Teilmenge 
-	der Ecken, $r:E\to (0,\infty)$ eine Kantenfunktion und $u \in \mathfrak{E}(G)$ 
-	eine Eckfunktion mit $u|_\partial = 0$. Dann gilt:
+	Sei $g=(V,E,p,q)$ ein zusammenhängender Digraph, $\partial V \subseteq V$
+	eine nichtleere Teilmenge der Ecken, $\kappa:E\to (0,\infty)$ eine
+	positive Kantenfunktion und $u \in \mathfrak{E}(g)$ eine Eckfunktion
+	mit $u|_{\partial V} = 0$. Dann gilt
 	\[
-	\langle u, u \rangle_{\mathfrak{E}} 
-	\;\leq\; \frac{|V|(|V|-1)}{\min_{e\in E} r(e)} \;
-	\langle u, \Delta_r(u) \rangle_{\mathfrak{E}} .
+	\langle u, u \rangle_{\mathfrak{E}}
+	\;\leq\; \frac{|V|\,(|V|-1)}{\min_{e\in E} \kappa(e)} \;
+	\langle u, -\Delta_\kappa(u) \rangle_{\mathfrak{E}} .
 	\]
 \end{proposition}
 \begin{proof}
-	Sei $x \in V \setminus \partial$. Da $G$ zusammenhängend und $\partial \neq \emptyset$ ist,
-	gibt es einen Pfad ohne Schleifen $(x_1, \dots, x_n)$ mit $x_1 \in \partial$, $x_n = x$
-	und Kanten $(e_1,\dots,e_{n-1})$. Insbesondere gilt $n-1 \le |V|-1$.
-	Wegen $u(x_1)=0$ gilt für die Pfadsumme
+	Sei $x \in V \setminus \partial V$. Da $g$ zusammenhängend und
+	$\partial V \neq \emptyset$ ist, gibt es einen Pfad
+	$\gamma=(x_1, \dots, x_n)$ mit paarweise verschiedenen Ecken,
+	$x_1 \in \partial V$ und $x_n = x$. Seine Kanten
+	$e_1,\dots,e_{n-1}$ sind ebenfalls paarweise verschieden, und es ist
+	$n-1 \le |V|-1$. Wegen $u(x_1)=0$ ist nach der Teleskopformel für
+	Pfadsummen
 	\[
-	u(x) \;=\; \sum_{i=1}^{n-1} \sigma_i \, \mathrm{grad}(u)(e_i),
+	u(x) \;=\; S_g(\gamma)\bigl(\mathrm{grad}(u)\bigr)
+	\;=\; \sum_{i=1}^{n-1} \sigma_i \, \mathrm{grad}(u)(e_i)
 	\]
-	wobei die Vorzeichen $\sigma_i \in \{\pm 1\}$ durch die Orientierung bestimmt sind.
-	Mit der Cauchy-Schwarzschen Ungleichung folgt
+	mit den Vorzeichen $\sigma_i \in \{\pm 1\}$ aus
+	Definition~\ref{def:pfadsumme}. Mit der Cauchy-Schwarzschen
+	Ungleichung folgt
 	\begin{align*}
-		u(x)^2
-		&=\Bigl(\sum_{i=1}^{n-1} \frac{1}{\sqrt{r(e_i)}}\cdot\sqrt{r(e_i)}\,\sigma_i \,\mathrm{grad}(u)(e_i)\Bigr)^2 \\
+		|u(x)|^2
+		&=\Bigl|\sum_{i=1}^{n-1} \frac{1}{\sqrt{\kappa(e_i)}}\cdot
+		\sqrt{\kappa(e_i)}\,\sigma_i \,\mathrm{grad}(u)(e_i)\Bigr|^2 \\
 		&\leq
-		\Bigl(\sum_{i=1}^{n-1} \frac{1}{r(e_i)}\Bigr)
-		\Bigl(\sum_{i=1}^{n-1} r(e_i) \,\mathrm{grad}(u)(e_i)^2\Bigr)\\
+		\Bigl(\sum_{i=1}^{n-1} \frac{1}{\kappa(e_i)}\Bigr)
+		\Bigl(\sum_{i=1}^{n-1} \kappa(e_i)\,|\mathrm{grad}(u)(e_i)|^2\Bigr)\\
 		&\leq
-		\frac{|V|-1}{\min_{e\in E}r(e)}
-		\sum_{e\in E} r(e) \,\mathrm{grad}(u)(e)^2
-		= \frac{|V|-1}{\min_{e\in E}r(e)}\,\langle u, \Delta_r u\rangle_{\mathfrak{E}}.
+		\frac{|V|-1}{\min_{e\in E}\kappa(e)}
+		\sum_{e\in E} \kappa(e)\,|\mathrm{grad}(u)(e)|^2
+		= \frac{|V|-1}{\min_{e\in E}\kappa(e)}\,
+		\langle u, -\Delta_\kappa u\rangle_{\mathfrak{E}}.
 	\end{align*}
-	Für $x\in\partial$ gilt $u(x)^2=0$, die Abschätzung ist dort trivial.
-	Summation über alle $x\in V$ liefert
-	\[
-	\langle u, u \rangle_{\mathfrak{E}} = \sum_{x\in V} u(x)^2
-	\;\leq\; \frac{|V|\,(|V|-1)}{\min_{e\in E}r(e)}\,\langle u, \Delta_r u\rangle_{\mathfrak{E}}.
-	\]
+	Im letzten Schritt haben wir Proposition~\ref{prop:gew_lap} benutzt.
+	Für $x\in\partial V$ ist $u(x)=0$, und die Abschätzung gilt trivial.
+	Summation über alle $x\in V$ liefert die Behauptung.
 \end{proof}
 \noindent
-Wir haben nun genügend Vorarbeit geleistet, 
-um das zentrale Existenz- und Eindeutigkeitsergebnis 
-für das Poisson-Problem im diskreten Rahmen zu formulieren:
-\begin{theorem}[Existenz und Eindeutigkeit der Lösung]
-	Sei $G=(V,E)$ ein zusammenhängender Graph, $r:E\to(0,\infty)$ eine Kantenfunktion, 
-	$\partial \subseteq V$ eine Teilmenge der Ecken sowie 
-	$f,g \in \mathfrak{E}(G)$ Eckfunktionen. 
-	Dann gilt:
+Wir haben nun genügend Vorarbeit geleistet, um das zentrale Existenz- und
+Eindeutigkeitsergebnis für das Poisson-Problem zu formulieren.
+\\
+\begin{theorem}[Existenz und Eindeutigkeit der Lösung]\label{thm:poisson}
+	Sei $g=(V,E,p,q)$ ein zusammenhängender Digraph,
+	$\kappa:E\to(0,\infty)$ eine positive Kantenfunktion,
+	$\partial V \subseteq V$ eine Teilmenge der Ecken sowie
+	$f,g \in \mathfrak{E}(g)$ Eckfunktionen. Dann gilt:
 	\begin{enumerate}
-		\item Ist $\partial \neq \emptyset$, so besitzt das Poisson-Problem 
-		eine eindeutig bestimmte Lösung $u \in \mathfrak{E}(G)$. 
-		\item Ist $\partial = \emptyset$, so existiert eine Lösung genau dann, 
-		wenn $f$ orthogonal zu allen konstanten Funktionen ist. 
-		In diesem Fall ist die Lösung nur bis auf eine additive Konstante bestimmt.
+		\item Ist $\partial V \neq \emptyset$, so besitzt das
+		Poisson-Problem genau eine Lösung $u \in \mathfrak{E}(g)$.
+		\item Ist $\partial V = \emptyset$, so existiert eine Lösung genau
+		dann, wenn $f$ orthogonal zu den konstanten Funktionen ist, also
+		$\sum_{x\in V} f(x)=0$ gilt. In diesem Fall ist die Lösung bis auf
+		eine additive Konstante eindeutig bestimmt.
 	\end{enumerate}
 \end{theorem}
 \begin{proof}
-	\emph{Fall 1: $\partial = \emptyset$.}  
-	In diesem Fall genügt es, den Lösungsraum von $\Delta_r u = f$ zu analysieren. 
-	Da der Kern von $\Delta_r$ (vgl. Satz~\ref{prop:gew_lap}) durch die konstanten Funktionen beschrieben wird 
-	und $\Delta_r$ symmetrisch ist, ist der Bildraum genau das orthogonale Komplement 
-	der konstanten Funktionen. 
-	Somit existiert eine Lösung genau dann, wenn $f \perp \mathbf{1}$ gilt. 
-	Ist dies erfüllt, so ist die Lösung nur bis auf eine additive Konstante eindeutig.\\
+	\emph{Fall $\partial V \neq \emptyset$.} Sei $I = V\setminus\partial V$
+	die Menge der inneren Ecken. Ist $I=\emptyset$, so stellt die
+	Poisson-Gleichung keine Bedingung, und $u=g$ ist die einzige Lösung.
+	Sei also $I\neq\emptyset$.
 	\\
-	\medskip
-	\emph{Fall 2: $\partial \neq \emptyset$ und $\partial \neq V$.}  
-	Sei $A$ die Untermatrix von $\Delta_r$, die durch Streichen der Zeilen und Spalten 
-	zu den Knoten in $\partial$ entsteht. 
-	Wir zeigen, dass $\ker(A)=\{0\}$.  \\
 	\\
-	\quad\; 1. Möglichkeit:  
-	Die Poincaré-Ungleichung (Satz~\ref{prop:poincare}) garantiert unmittelbar, 
-	dass der Kern trivial ist.  \\
-	\\
-	\quad\; 2. Möglichkeit:  
-	Sei $x \in \ker(A)$. 
-	Definiere eine Erweiterung $\hat{x}\in \mathfrak{E}(G)$, 
-	indem $\hat{x}(v)=0$ für $v\in\partial$ und $\hat{x}(v)=x(v)$ sonst. 
-	Dann gilt 
+	Sei $\tilde g\in\mathfrak{E}(g)$ gleich $g$ auf $\partial V$ und $0$ auf
+	$I$. Jede Funktion $u$ mit $u|_{\partial V}=g$ schreibt sich eindeutig
+	als $u=\tilde g+\hat w$, wobei $\hat w$ auf $\partial V$ verschwindet
+	und auf $I$ mit $w=u|_I$ übereinstimmt. Sei $L$ die Matrix, die aus
+	$-\Delta_\kappa$ durch Streichen der Zeilen und Spalten zu den Ecken in
+	$\partial V$ entsteht. Dann ist $(-\Delta_\kappa \hat w)|_I = Lw$, und
+	$u$ löst das Poisson-Problem genau dann, wenn
 	\[
-	\Delta_r(\hat{x})|_{V\setminus \partial} = 0,
+	L w = f|_I + (\Delta_\kappa \tilde g)|_I .
 	\]
-	und somit
+	Es genügt also zu zeigen, dass $L$ invertierbar ist. Da $\hat w$ auf
+	$\partial V$ verschwindet, gilt nach der Poincaré-Ungleichung
+	(Proposition~\ref{prop:poincare})
 	\[
-	\langle \sqrt{r}\,\mathrm{grad}(\hat{x}), \sqrt{r}\,\mathrm{grad}(\hat{x})\rangle_{\mathfrak{K}}
-	= \langle \hat{x}, \Delta_r(\hat{x})\rangle_{\mathfrak{E}}
-	= 0.
+	\langle w, L w\rangle
+	= \langle \hat w, -\Delta_\kappa \hat w\rangle_{\mathfrak{E}}
+	\;\ge\; c\,\langle \hat w, \hat w\rangle_{\mathfrak{E}}
+	= c\,\langle w, w\rangle,
+	\qquad
+	c=\frac{\min_{e\in E}\kappa(e)}{(|V|-|\partial V|)^2}>0 .
 	\]
-	Also ist $\hat{x}$ im Kern von $\Delta_r$. 
-	Da dieser ausschließlich aus konstanten Funktionen besteht, 
-	muss $\hat{x}$ konstant und wegen $\hat{x}|_\partial = 0$ sogar $\hat{x}\equiv 0$ sein. 
-	Dies impliziert $x=0$, also $\ker(A)=\{0\}$.  
-	Deshalb ist $A$ invertierbar und das Problem eindeutig lösbar.\\
+	Also ist $L$ positiv definit und damit invertierbar.
 	\\
-	\medskip
-	\emph{Fall 3: $\partial=V$.}  
-	Dann sind alle Werte von $u$ durch die Randbedingung $u=g$ vorgegeben, 
-	und das Problem ist trivial lösbar.
+	\\
+	\emph{Fall $\partial V = \emptyset$.} Die Gleichung lautet
+	$-\Delta_\kappa u = f$ auf ganz $V$. Nach
+	Proposition~\ref{prop:gew_lap} ist $\Delta_\kappa$ symmetrisch, also
+	ist $\operatorname{Bild}(\Delta_\kappa)=\ker(\Delta_\kappa)^\perp$, und
+	der Kern besteht aus den konstanten Funktionen. Eine Lösung existiert
+	also genau dann, wenn $f$ orthogonal zu den Konstanten ist, und zwei
+	Lösungen unterscheiden sich um ein Element des Kerns, also um eine
+	Konstante.
 \end{proof}
 \noindent
-Zur Veranschaulichung des zuvor bewiesenen Theorems 
-wandeln wir nun den elektrischen Stromkreis aus Abbildung~3.1 
-in ein Graphmodell gemäß unserem Formalismus um:
+Für ein elektrisches Netzwerk ohne vorgegebene Potentiale besagt Teil 2,
+dass der insgesamt eingespeiste Strom verschwinden muss. Der Beweis von
+Teil 1 liefert zudem die Abschätzung $\|L^{-1}\|\le 1/c$. Die Lösung hängt
+also stetig von $f$ und $g$ ab, und die Konstante ist explizit.
+\noindent
+Zur Veranschaulichung des Theorems übersetzen wir den Stromkreis aus
+Abbildung~\ref{fig:stromkreis} in unseren Formalismus, siehe
+Abbildung~\ref{fig:elektro}.
 \begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.6]{Abbildungen/elektro.pdf}
-	\caption{Beispiel: elektrischer Stromkreis als Graph.}
+	\caption{Der Stromkreis aus Abbildung~\ref{fig:stromkreis} als Graph.}
+	\label{fig:elektro}
 \end{figure}
 \noindent
-Die Widerstände jeder Kante definieren die Kantenfunktion $R:E\to (0,\infty)$, 
-deren Kehrwerte $r(e)=1/R(e)$ die Leitwerte darstellen. 
-Wir wählen die Randknoten $\partial=\{2,3\}$ mit $g(2)=5$, $g(3)=0$ 
-und Inhomogenität $f\equiv 0$. 
-Das Symbol $V$ steht für die Spannungsquelle bzw. die vorgegebene Randbedingung.
+Die Ecken sind die Knoten \(1,2,3,4\), die Kanten die fünf Widerstände.
+Wir messen Widerstände in Ohm, Potentiale in Volt und Ströme in Ampere.
+Die Spannungsquelle ist kein Leiter und daher keine Kante. Sie wird
+allein durch die Randbedingung dargestellt: \(\partial V=\{2,3\}\) mit
+\(g(2)=5\) und \(g(3)=0\). Da kein Strom von außen eingespeist wird, ist
+\(f\equiv 0\).
 \\
 \\
-Die Laplace-Matrix wird als
+Wir ordnen die Kanten als \(\{1,2\}\), \(\{1,3\}\), \(\{1,4\}\),
+\(\{3,4\}\), \(\{2,4\}\) mit den Widerständen \(500\), \(1000\), \(2000\),
+\(4700\) und \(400\) und wählen eine beliebige Ausrichtung. Nach
+Proposition~\ref{prop:gew_lap} hängt das Ergebnis davon nicht ab. Mit
+dieser Ausrichtung ist
 \[
-\Delta_r = \mathrm{grad}^{\mathsf T} \, \mathrm{diag}(r) \, \mathrm{grad}
-\]
-berechnet. In unserem Beispiel ergibt dies:
-\[
-\Delta_r = 
+\mathrm{grad}=
 \begin{pmatrix}
 	1 & -1 & 0 & 0\\
 	1 & 0 & -1 & 0\\
 	1 & 0 & 0 & -1\\
-	0 & -1 & 1 & 0\\
 	0 & 0 & 1 & -1\\
 	0 & -1 & 0 & 1
-\end{pmatrix}^{\!\top}
+\end{pmatrix},
+\qquad
+\kappa=\frac{1}{94000}\,(188,\;94,\;47,\;20,\;235),
+\]
+und \(-\Delta_\kappa=\mathrm{grad}^{\mathsf T}\,\mathrm{diag}(\kappa)\,\mathrm{grad}\)
+ergibt
+\[
+-\Delta_\kappa = \frac{1}{94000}
 \begin{pmatrix}
-	\frac{1}{500} & 0 & 0 & 0 & 0 & 0\\
-	0 & \frac{1}{1000} & 0 & 0 & 0 & 0\\
-	0 & 0 & \frac{1}{2000} & 0 & 0 & 0\\
-	0 & 0 & 0 & V & 0 & 0\\
-	0 & 0 & 0 & 0 & \frac{1}{4700} & 0\\
-	0 & 0 & 0 & 0 & 0 & \frac{1}{400}
-\end{pmatrix}
-\begin{pmatrix}
-	1 & -1 & 0 & 0\\
-	1 & 0 & -1 & 0\\
-	1 & 0 & 0 & -1\\
-	0 & -1 & 1 & 0\\
-	0 & 0 & 1 & -1\\
-	0 & -1 & 0 & 1
+	329 & -188 & -94 & -47\\
+	-188 & 423 & 0 & -235\\
+	-94 & 0 & 114 & -20\\
+	-47 & -235 & -20 & 302
 \end{pmatrix}.
 \]
-Dies vereinfacht sich zu
-\[
-\Delta_r =
-\begin{pmatrix}
-	\frac{1}{500}+\frac{1}{1000}+\frac{1}{2000} & -\tfrac{1}{500} & -\tfrac{1}{1000} & -\tfrac{1}{2000}\\[6pt]
-	-\tfrac{1}{500} & \frac{1}{500}+V+\tfrac{1}{400} & -V & -\tfrac{1}{400}\\[6pt]
-	-\tfrac{1}{1000} & -V & \frac{1}{1000}+V+\tfrac{1}{4700} & -\tfrac{1}{4700}\\[6pt]
-	-\tfrac{1}{2000} & -\tfrac{1}{400} & -\tfrac{1}{4700} & \tfrac{1}{400}+\tfrac{1}{4700}+\tfrac{1}{2000}
-\end{pmatrix}.
-\]
-Um die Randbedingungen zu berücksichtigen, 
-setzen wir $u(2)=5$ und $u(3)=0$. 
-Dies entspricht dem Streichen der zweiten und dritten Zeilen und Spalten 
-sowie der Bildung einer zugehörigen Inhomogenität. 
-Die reduzierte Gleichung für die verbleibenden Unbekannten lautet also
+Jede Zeilensumme ist Null, wie es nach Proposition~\ref{prop:gew_lap}
+sein muss. Wie im Beweis von Theorem~\ref{thm:poisson} streichen wir die
+Zeilen und Spalten zu den Randknoten \(2\) und \(3\). Die rechte Seite ist
+\(f|_I+(\Delta_\kappa\tilde g)|_I\), und nach Multiplikation mit
+\(94000\) erhalten wir das System
 \[
 \begin{pmatrix}
-	\frac{1}{500}+\frac{1}{1000}+\frac{1}{2000} & -\tfrac{1}{2000}\\[6pt]
-	-\tfrac{1}{2000} & \tfrac{1}{400}+\tfrac{1}{4700}+\tfrac{1}{2000}
+	329 & -47\\
+	-47 & 302
 \end{pmatrix}
 \begin{pmatrix}
 	u(1)\\
@@ -1405,14 +1433,27 @@ Die reduzierte Gleichung für die verbleibenden Unbekannten lautet also
 \end{pmatrix}
 =
 \begin{pmatrix}
-	\tfrac{5}{500}\\[4pt]
-	\tfrac{5}{400}
-\end{pmatrix}.
+	940\\
+	1175
+\end{pmatrix}
 \]
-Dies ist exakt die Matrixgleichung, die man auch 
-mit den üblichen Methoden der Netzwerktheorie in der Physik erhält.
-Ab diesem Punkt sei, sofern nicht anders angegeben, jedes planares Netz stillschweigend als orientiertes planares Netz verstanden.
-
+mit der Lösung
+\[
+u(1)=\tfrac{185}{53}\approx 3{,}49, \qquad u(4)=\tfrac{235}{53}\approx 4{,}43 .
+\]
+Das ist genau das Gleichungssystem des Knotenpotentialverfahrens der
+Netzwerktheorie. Nach dem Ohmschen Gesetz fließen durch die Widerstände
+die Ströme
+\begin{align*}
+	I_{2\to1}&\approx 3{,}02\,\mathrm{mA}, &
+	I_{1\to3}&\approx 3{,}49\,\mathrm{mA}, &
+	I_{4\to1}&\approx 0{,}47\,\mathrm{mA},\\
+	I_{2\to4}&\approx 1{,}42\,\mathrm{mA}, &
+	I_{4\to3}&\approx 0{,}94\,\mathrm{mA}.
+\end{align*}
+An den Knoten \(1\) und \(4\) ist die Kirchhoffsche Knotenregel erfüllt,
+und die Quelle liefert insgesamt \(\tfrac{235}{53}\,\mathrm{mA}\approx
+4{,}43\,\mathrm{mA}\).
 \chapter{Die Maxwell-Gleichungen}
 \section{Grundlagen}
 Die Elektrodynamik beschreibt elektromagnetische Phänomene als durch Felder vermittelte Wechselwirkung von Materie. 
