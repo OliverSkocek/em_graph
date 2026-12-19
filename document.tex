@@ -11,6 +11,7 @@
 \usepackage[linesnumbered,ruled,vlined]{algorithm2e}
 \usepackage{hyperref}
 \usepackage{lmodern}
+\usepackage{parskip}
 %\usepackage{makeidx}
 %\usepackage{graphicx}
 %\graphicspath{{pics/}}
@@ -26,6 +27,7 @@
 \newcommand{\eps}{\varepsilon}
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
+\newcommand{\Tl}{^{\mathsf T_\lambda}}
 
 %%%%%%%%%%% REST %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -123,49 +125,105 @@ Im abschließenden Kapitel 6 werden das elektromagnetische Feld und das komplexe
 
 \chapter{Diskrete Theorie der Fläche}
 \section{Grundlagen Netze}
-In diesem Kapitel werden die grundlegenden Begriffe einer diskreten Theorie von Flächen eingeführt, die für die Ziele dieser Arbeit benötigt werden. Unter Flächen verstehen wir zweidimensionale Mannigfaltigkeiten; Kenntnisse der Differentialgeometrie werden dabei nicht vorausgesetzt. Für das Verständnis des Kapitels genügen elementare geometrische Vorstellungen einer Fläche und etwas Kombinatorik.
+In diesem Kapitel führen wir die Grundbegriffe einer diskreten Theorie von
+Flächen ein, die wir für den Rest des Buches benötigen. Unter einer Fläche
+verstehen wir eine zweidimensionale Mannigfaltigkeit. Kenntnisse der
+Differentialgeometrie setzen wir nicht voraus: Für dieses Kapitel genügen
+eine elementare geometrische Vorstellung von Flächen und etwas Kombinatorik.
 \\
 \\
-Eine hinreichend reguläre Fläche lässt sich beliebig genau durch Gitter aus Polygonen annähern:
+Eine hinreichend reguläre Fläche lässt sich beliebig genau durch Gitter aus
+Polygonen annähern:
 \begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.4]{Abbildungen/sphere_torus.pdf}
-	\caption{Gitter der Sphäre und des Torus.}
+	\caption{Gitter auf der Sphäre und auf dem Torus.}
 \end{figure}
 \noindent
-Im Folgenden betrachten wir einige Eigenschaften solcher Gitter und verwenden diese anschließend, um eine abstrakte Klasse genannt Netze zu definieren. Für diese Netze entwickeln wir dann Resultate, die den klassischen Resultaten der Analysis von Flächen entsprechen. Diese bilden die Grundlage für die Konstruktion einer diskreten Feldtheorie in den folgenden Kapiteln.
+Wir untersuchen zunächst einige Eigenschaften solcher Gitter und abstrahieren
+daraus eine Klasse kombinatorischer Objekte, die wir \textbf{Netze} nennen.
+Für Netze beweisen wir anschließend diskrete Gegenstücke klassischer Sätze
+der Vektoranalysis auf Flächen, insbesondere der Sätze von Stokes, de Rham
+und Helmholtz. Sie bilden die Grundlage der diskreten Feldtheorien in den
+folgenden Kapiteln.\\
 \\
-\\
-Ein Gitter besitzt eine duale Graphenstruktur: Zum einen besteht es aus Punkten oder Ecken, die durch Kanten verbunden sind; zum anderen bilden Polygone die Bausteine, die entlang der Kanten zu einem Gitter zusammengesetzt werden. Ein Polygon als Teil eines Gitters nennt man auch ein \textbf{Element}.
-Ein Element kann kombinatorisch durch seinen Rand, einen Kreisgraphen, beschrieben werden.
+Ein Gitter trägt zwei Graphenstrukturen, die zueinander dual sind. Einerseits
+besteht es aus Ecken, die durch Kanten verbunden sind. Andererseits ist es aus
+Polygonen zusammengesetzt, die entlang ihrer Kanten aneinandergefügt werden;
+zwei Polygone mit einer gemeinsamen Kante nennen wir benachbart, und so bilden
+auch die Polygone einen Graphen. Ein Polygon eines Gitters nennen wir ein
+\textbf{Element}. Kombinatorisch ist ein Element durch seinen Rand bestimmt,
+einen Kreisgraphen.
 \begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.3]{Abbildungen/area.pdf}
-	\caption{Element als Kreisgraph.}
+	\caption{Ein Element als Kreisgraph.}
 \end{figure}
 \noindent
-Kanten verbinden zwei Ecken und sind somit der natürliche Träger für Felder, die einen Fluss von einer Ecke \(A\) zu einer Ecke \(B\) repräsentieren. Solche Felder besitzen daher eine Richtung, und um dies darstellen zu können, muss auch jede Kante eine Richtung aufweisen. Anschaulich stellt man eine Kante im Graphen durch einen Pfeil dar.\\
+Kanten verbinden je zwei Ecken und sind daher der natürliche Träger von
+Feldern, die einen Fluss von einer Ecke \(x\) zu einer Ecke \(y\) beschreiben.
+Ein solcher Fluss hat eine Richtung; um sie darstellen zu können, versehen wir
+jede Kante mit einer Richtung und zeichnen sie als Pfeil.\\
 \\
-Eine Abbildung \(p\), die jeder Kante \(e\) die Ecke \(x\) zuordnet, auf die der Pfeil von \(e\) zeigt, nennen wir die \textbf{Spitzefunktion}. Zusammen mit der \textbf{Schaftfunktion} \(q\), die jeder Kante \(e\) den Punkt zuordnet, von dem der Pfeil ausgeht, kodiert sie die \textbf{Ausrichtung} des Graphen. Da die Spitzefunktion \(p\) und die Schaftfunktion \(q\) gemeinsam die gerichtete Struktur des Graphen vollständig beschreiben, verwenden wir abstrakte Kanten und definieren gerichtete Graphen folgendermaßen:
-
+Die Abbildung \(p\), die jeder Kante \(e\) die Ecke zuordnet, auf die ihr Pfeil
+zeigt, nennen wir die \textbf{Spitzenfunktion}; die Abbildung \(q\), die jeder
+Kante die Ecke zuordnet, von der ihr Pfeil ausgeht, die
+\textbf{Schaftfunktion}. Zusammen bilden sie die \textbf{Ausrichtung} des
+Graphen. Da \(p\) und \(q\) die gerichtete Struktur vollständig beschreiben,
+brauchen Kanten keine Eckenpaare zu sein: Es genügt eine abstrakte Menge von
+Kanten zusammen mit \(p\) und \(q\). Wir definieren daher:
 \begin{definition}[Digraph]\label{def:digraph}
 	Ein \textbf{Digraph} ist ein Tupel \(g=(V,E,p,q)\), wobei
 	\begin{itemize}
-		\item \(V\) eine Menge von Ecken,
-		\item \(E\) eine Menge von Kanten,
-		\item \(p,q\colon E\to V\) Abbildungen sind,
+		\item \(V\) eine endliche Menge von \textbf{Ecken},
+		\item \(E\) eine endliche Menge von \textbf{Kanten} und
+		\item \(p,q\colon E\to V\) Abbildungen
 	\end{itemize}
-	und für jede Kante \(e\in E\) interpretieren wir \(q(e)\) als Schaft (Anfangspunkt) und \(p(e)\) als Spitze (Endpunkt) von \(e\).
+	sind. Für eine Kante \(e\in E\) heißt \(q(e)\) ihr \textbf{Schaft}
+	(Anfangsecke) und \(p(e)\) ihre \textbf{Spitze} (Endecke).
 \end{definition}
 \noindent
-Genauso wie Kanten eine Ausrichtung haben, besitzen Elemente eine Orientierung. Eine \textbf{Orientierung} eines Kreisgraphen erhalten wir durch eine Ausrichtung desselben, bei der jede Pfeilspitze auf den Schaft der nächsten Kante zeigt. Für jedes Element gibt es genau zwei solche Orientierungen: im Uhrzeigersinn und gegen den Uhrzeigersinn. Dies führt zur ersten Abstraktion einer Komponente der Gitter: Ein \textbf{Element eines Netzes} $(A,o)$ ist ein Kreisgraph $A$ zusammen mit einer Orientierung $o$. Wenn wir vom Umlauf eines Elements im \textbf{Uhrzeigersinn} sprechen, bedeutet dies, dass das Element im Sinn der Orientierung durchlaufen wird.
+Ein Digraph \(g\) heißt
+\begin{itemize}
+	\item \textbf{schleifenfrei}, wenn \(p(e)\neq q(e)\) für alle \(e\in E\) gilt,
+	\item \textbf{einfach}, wenn er schleifenfrei ist und je zwei Ecken durch
+	höchstens eine Kante verbunden sind, d.\,h. aus
+	\(\{p(e),q(e)\}=\{p(e'),q(e')\}\) folgt \(e=e'\),
+	\item \textbf{zusammenhängend}, wenn es zu je zwei Ecken \(x,y\in V\) eine
+	Folge \(x=x_0,x_1,\dots,x_n=y\) gibt, in der aufeinanderfolgende Ecken
+	durch eine Kante verbunden sind, unabhängig von deren Richtung.
+\end{itemize}
+\noindent
+So wie Kanten eine Ausrichtung haben, besitzen Elemente eine Orientierung.
+Eine \textbf{Orientierung} eines Kreisgraphen ist eine Ausrichtung seiner
+Kanten, bei der jede Pfeilspitze auf den Schaft der nächsten Kante zeigt, so
+dass man den Kreis in Pfeilrichtung einmal ganz umläuft. Jeder Kreisgraph
+besitzt genau zwei Orientierungen, eine für jeden Umlaufsinn. Ein
+\textbf{Element} ist ein Kreisgraph \(A\) zusammen mit einer Orientierung
+\(o\); wir schreiben dafür kurz \(A\). Den durch \(o\) festgelegten
+Umlaufsinn nennen wir den \textbf{Umlaufsinn} von \(A\).
+\\
+\\
+Die Orientierung \(o\) ist unabhängig von der Ausrichtung \((p,q)\) des
+Digraphen: Ein Element kann eine Kante \(e\) in Pfeilrichtung, also von
+\(q(e)\) nach \(p(e)\), oder gegen die Pfeilrichtung durchlaufen.
 \begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.3]{Abbildungen/Orientierung.pdf}
-	\caption{Die zwei Orientierungen des Pentagrams.}
+	\caption{Die zwei Orientierungen eines Fünfecks.}
 \end{figure}
 \noindent
- Wir sagen, dass zwei Elemente eines Gitters (oder Netzes) \(A_1\) und \(A_2\) mit einer gemeinsamen Kante \(e\) bezüglich dieser Kante \textbf{verträglich} sind, wenn die Ausrichtung der Kante bezüglich der Orientierung von \(A_1\) derjenigen entgegengesetzt ist, die sie bezüglich der Orientierung von \(A_2\) besitzt. Ein Gitter heißt \textbf{orientierbar}, wenn jedes Paar von Elementen bezüglich jeder gemeinsamen Kante verträglich ist.
+Zwei Elemente \(A_1\) und \(A_2\) mit einer gemeinsamen Kante \(e\) heißen
+bezüglich \(e\) \textbf{verträglich}, wenn sie \(e\) in entgegengesetzten
+Richtungen durchlaufen. Ein Gitter, dessen Elemente so orientiert sind, dass
+je zwei Elemente bezüglich jeder gemeinsamen Kante verträglich sind, heißt
+\textbf{orientiert}. Ein Gitter heißt \textbf{orientierbar}, wenn sich seine
+Elemente so orientieren lassen. 
+\\
+\\
+In Zeichnungen betrachten wir die Fläche stets von außen und versehen alle
+Elemente mit dem mathematisch positiven Umlaufsinn, also gegen den
+Uhrzeigersinn.
 \begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.3]{Abbildungen/vertraglichkeit.pdf}
@@ -179,40 +237,58 @@ UHU
 \fi
 \\
 \\
-Kommen wir zurück zur dualen Struktur der Gitter. Wir wollen Gitter mit \textbf{primaler dualer Orthogonalität} betrachten, bei denen wir jedes Element $A$ mit einem Punkt $p(A)$ im Inneren dieses Elements identifizieren können, sodass falls $A_1$ und $A_2$ Elemente sind, die durch eine Kante $e$ verbunden sind die Verbindungslinie $e^*$ zwischen $p(A_1)$ und $p(A_2)$, die Kante $e$ in einem rechten Winkel schneidet. Die mit der Kante $e$ assozierte Verbindungslinie $e^*$ nennen wir die \textbf{duale Kante}.\\
+Wir kehren zur dualen Struktur der Gitter zurück. Wir betrachten Gitter mit 
+\textbf{primal-dualer Orthogonalität}: Jedem
+Element \(A\) ist ein Punkt \(m_A\) in seinem Inneren zugeordnet. Haben zwei
+Elemente \(A_1\) und \(A_2\) eine gemeinsame Kante \(e\), so treffen die Lote
+von \(m_{A_1}\) und \(m_{A_2}\) auf \(e\) die Kante im selben Punkt.
+Der Streckenzug von \(m_{A_1}\) über diesen Punkt nach \(m_{A_2}\) heißt die
+zu \(e\) \textbf{duale Kante} \(e^*\).
+Liegen \(A_1\) und \(A_2\) in einer Ebene, so ist \(e^*\) eine gerade
+Strecke; auf einer gekrümmten Fläche hat \(e^*\) an \(e\) einen Knick.
 \\
-Die Ausrichtung $p$ des dem Gitter zugrunde liegenden Graphen induziert, wenn das Gitter eine Orientierung hat, eine duale Ausrichtung $p_D$ auf dem dualen Graphen. Seien $A_1$ und $A_2$ Elemente eines orientierten Gitters (oder Netzes) und $e$ die Kante, die sie verbindet, dann setzen wir die \textbf{duale Ausrichtung} $p_D(e) = A_1$, wenn die Richtung der Kante $e$ im Uhrzeigersinn des Elements $A_1$ zeigt und andernfalls $p_D(e)=A_2$.
+\\
+Ist das Gitter orientiert, so induziert die Ausrichtung \((p,q)\) eine
+Ausrichtung \((p_D,q_D)\) des dualen Graphen. Seien \(A_1\), \(A_2\) die beiden
+Elemente mit der gemeinsamen Kante \(e\), wobei \(A_1\) die Kante \(e\) in
+Pfeilrichtung durchläuft und folglich \(A_2\) gegen die Pfeilrichtung. Dann
+setzen wir
+\[
+q_D(e) := A_1, \qquad p_D(e) := A_2,
+\]
+und nennen \((p_D,q_D)\) die \textbf{duale Ausrichtung}.
 \begin{figure}[H]
 	\centering
 	\includegraphics[scale=0.3]{Abbildungen/dual_orientation.pdf}
 	\caption{Duale Ausrichtung.}
 \end{figure}
 \noindent
-Nachdem wir die topologischen Aspekte eines Gitters beschrieben haben, betrachten wir nun dessen metrische Eigenschaften. Sei \(r\colon E\to\mathbb{R}_{> 0}\) und \(h\colon  E\to\mathbb{R}_{> 0}\times\mathbb{R}_{> 0}\). 
+Nachdem wir die kombinatorische Struktur eines Gitters beschrieben haben,
+betrachten wir nun seine metrischen Eigenschaften. Dazu ordnen wir jeder
+Kante drei positive Längen zu.
 \\
 \\
-Die Abbildung \(r\) ordnet jeder Kante \(e\) ihre Länge zu. 
-Die Abbildung \(h\) ordnet jeder Kante \(e\) zwei positive Längen zu.
-Beide Längen sind Teile der dualen Kante \(e^*\). Die erste Länge ist der Teil von \(e^*\), der im
-Element \(A_2\) liegt, das rechts von \(e\) liegt (d.h.\ die Kante
-\(e\) zeigt in Richtung des Uhrzeigersinns von \(A_2\)). Die zweite
-Länge ist der Anteil von \(e^*\), der im Element \(A_1\) liegt, das
-links von \(e\) liegt (d.h.\ die Kante \(e\) zeigt entgegen der
-Richtung des Uhrzeigersinns von \(A_1\)).
-\\
-\\
-Wir nennen $r$ die \textbf{Metrik} und $h$ die \textbf{Höhenfunktion} des Gitters. Aufbauend auf der Höhenfunktion können wir die \textbf{duale Metrik} \(r_D\colon E\to \mathbb{R}_{>0}\) definieren durch $r_D(e) := h(e)_0 + h(e)_1$. Sei weiters $A$ ein Element, dann definieren wir die \textbf{Flächenfunktion} \(\mathbb{A}\colon F\to \mathbb{R}_{>0}\) durch \(\mathbb{A}(A) := \sum_{e \in A}\frac{r(e)h(e)_{in(e, A)}}{2}\), wobei 
+Die \textbf{Metrik} \(r\colon E\to\mathbb{R}_{>0}\) ordnet jeder Kante \(e\)
+ihre Länge zu. Die duale Kante \(e^*\) verläuft durch die beiden Elemente
+\(q_D(e)\) und \(p_D(e)\), die an \(e\) grenzen, und wird von \(e\) in zwei
+Teilstrecken zerlegt. Für \(A\in\{q_D(e),p_D(e)\}\) bezeichnen wir mit
 \[
-in(e,A):=\begin{cases}
-	0 , & A \text{ steht rechts zu } e\\
-	1 , & A \text{ steht links zu } e\\
-\end{cases}
+h(e,A)>0
 \]
-Aus der Konstruktion der Abbildungen \(r\) und \(h\) folgt unmittelbar, dass für jede Kante \(e\)  und Fläche $A$ das Produkt
+die Länge des Teils von \(e^*\), der in \(A\) liegt; das ist der Abstand des
+Punktes \(m_A\) von der Geraden durch \(e\). Die Abbildung \(h\) heißt
+\textbf{Höhenfunktion} des Gitters, und
 \[
-\frac{r(e)\,h(e)_{in(e, A)}}{2}
+r_D(e) := h\bigl(e,q_D(e)\bigr) + h\bigl(e,p_D(e)\bigr)
 \]
-der mit \(e\) assoziierten Fläche im Element $A$ entspricht. Das zugehörige Kantenflächenelement ist in Abbildung~\ref{fig:dualarea} dargestellt.
+die \textbf{duale Metrik}; \(r_D(e)\) ist die Länge von \(e^*\).
+\\
+\\
+Wegen der primal-dualen Orthogonalität ist \(h(e,A)\) die Höhe des Dreiecks
+mit der Grundseite \(e\) und der Spitze \(m_A\). Dieses Dreieck hat daher den
+Flächeninhalt \(\tfrac12\,r(e)\,h(e,A)\); wir nennen es das
+\textbf{Kantenflächenelement} von \(e\) in \(A\)
+(Abbildung~\ref{fig:dualarea}).
 
 \begin{figure}[H]
 	\centering
@@ -222,498 +298,819 @@ der mit \(e\) assoziierten Fläche im Element $A$ entspricht. Das zugehörige Ka
 \end{figure}
 
 \noindent
-Die Summe über alle Kantenflächenelemente liefert die Gesamtfläche des Gitters.
+Die Kantenflächenelemente der Kanten von \(A\) setzen das Element \(A\)
+zusammen. Bezeichnet \(F\) die Menge der Elemente, so definieren wir die
+\textbf{Flächenfunktion} \(\mathbb{A}\colon F\to\mathbb{R}_{>0}\) durch
+\[
+\mathbb{A}(A) := \sum_{e\in A}\frac{r(e)\,h(e,A)}{2}.
+\]
+Summiert man über alle Elemente, so trägt jede Kante mit beiden
+Kantenflächenelementen bei, und man erhält die Gesamtfläche
+\[
+\sum_{A\in F}\mathbb{A}(A) = \sum_{e\in E}\frac{r(e)\,r_D(e)}{2}.
+\]
 \\
 \\
-Wir fassen die bisher beschriebenen Eigenschaften von Gittern nun in einer Definition abstrakter Netze zusammen. Diese Definition bildet die Grundlage für die weiteren Ausführungen dieser Arbeit.
+Wir fassen die beschriebenen Eigenschaften von Gittern nun in der Definition
+eines abstrakten Netzes zusammen. Sie bildet die Grundlage für den Rest des
+Buches.
 \begin{definition}[Netz]\label{def:netz}
-	Sei \(g=(V,E,p,q)\) ein zusammenhängender einfacher Digraph und
-	\(F=\{A_1,A_2,\dots,A_n\}\) eine Menge von Elementen, die jeweils induzierte Teilgraphen von \(g\) sind.
-	\\
-	\\
-	Dann nennt man \(G=(V,E,F,p,q)\) ein \textbf{Netz}, wenn die folgenden Bedingungen erfüllt sind:
+	Sei \(g=(V,E,p,q)\) ein zusammenhängender einfacher Digraph mit
+	\(|V|\ge 3\) und \(F\) eine endliche Menge von Elementen, deren
+	Kreisgraphen Teilgraphen von \(g\) sind. Dann heißt
+	\(G=(V,E,F,p,q)\) ein \textbf{Netz}, wenn gilt:
 	\begin{enumerate}
 		\item Für jede Ecke \(x\in V\) lassen sich die Elemente, die \(x\)
-		enthalten, zyklisch als \(A_1,\ldots,A_k\) anordnen, sodass
-		\(A_i\) und \(A_{i+1}\) für \(i=1,\ldots,k\), mit \(A_{k+1}=A_1\),
-		eine gemeinsame Kante besitzen, deren Endpunkte \(x\) und eine von
-		\(x\) verschiedene Ecke sind.
-		\item Jede Kante \(e\in E\) liegt in genau zwei Elementen.
-		\item Je zwei Elemente \(A,A'\in F\) haben höchstens eine gemeinsame Kante. Falls sie eine gemeinsame Kante haben, sind sie bezüglich dieser verträglich.
+		enthalten, als paarweise verschiedene \(A_1,\ldots,A_k\) zyklisch
+		so anordnen, dass \(A_i\) und \(A_{i+1}\) (mit \(A_{k+1}=A_1\))
+		eine gemeinsame Kante mit Endpunkt \(x\) besitzen.
+		\item Jede Kante \(e\in E\) liegt in genau zwei Elementen, und diese
+		sind bezüglich \(e\) verträglich.
+		\item Je zwei verschiedene Elemente haben höchstens eine gemeinsame
+		Kante.
 	\end{enumerate}
-	Falls es eine Einbettung von \(g\) in die Ebene gibt, deren abgeschlossenene Gebiete, einschließlich des unbeschränkten Gebiets mit \(F\) übereinstimmen, nennt man \(G\) ein \textbf{planares Netz}.
 \end{definition}
 \noindent
-\begin{proposition}
-	Sei \(G=(V,E,F,p,q)\) ein Netz und $p_D,q_D:E\to F$ die Spitze- und Schaftfunktion der dualen Ausrichtung. Dann ist \(G^D=(F,E,V,p_D,q_D)\) ebenfalls ein Netz, das \textbf{duale Netz}, und es gilt
+Bedingung~1 besagt, dass die Elemente um jede Ecke einen einzigen Fächer
+bilden, Bedingung~2, dass sie entlang jeder Kante verträglich aneinandergefügt
+sind, und Bedingung~3 ist das Gegenstück dazu, dass \(g\) einfach ist: So wie
+zwei Ecken höchstens eine Kante verbindet, grenzen zwei Elemente an höchstens
+einer Kante aneinander. Ein Netz beschreibt damit eine zusammenhängende,
+geschlossene, orientierte Fläche.
+\noindent
+\\
+\\
+\begin{proposition}\label{satz: 1.1}
+	Sei \(G=(V,E,F,p,q)\) ein Netz und seien \(p_D,q_D\colon E\to F\) die
+	Spitzen- und die Schaftfunktion der dualen Ausrichtung. Für jede Ecke
+	\(x\in V\) sei \(\mathbb{F}(x)\) das unten konstruierte Element um \(x\).
+	Dann ist
 	\[
-	(G^D)^D = (V,E,F,q,p)
+	G^D := \bigl(F,\,E,\,\{\mathbb{F}(x):x\in V\},\,p_D,\,q_D\bigr)
 	\]
-
+	ein Netz, das \textbf{duale Netz} von \(G\), und unter der
+	Identifikation \(\mathbb{F}(x)\leftrightarrow x\) gilt
+	\[
+	(G^D)^D = (V,E,F,q,p).
+	\]
 \end{proposition}
 \begin{proof}
-	Zunächst zeigen wir, dass $G^D$  ein Netz ist.
-\\
-\\
-	\emph{1. Konstruktion der Elemente von $G^D$.}  
-	Sei $x \in V$ eine Ecke von $G$. Die Menge 
-	$$
-	\{A \in F : x \in A\}
-	$$ 
-	der Elemente von $G$, die $x$ enthalten, bildet in $G^D$ einen induzierten Teilgraph, der nach Definition~\ref{def:netz} (Punkt 1) ein Kreis ist. Diesen nennen wir $\mathbb{F}(x)$.  
-	Jedem $x \in V(G)$ können wir also eindeutig einen Kreis $\mathbb{F}(x)$ in $G^D$ zuordnen. Wir setzen daher
-	$$
-	F(G^D) := \{\mathbb{F}(x) : x \in V(G)\}.
-	$$
-	Jeder Kreisgraph $\mathbb{F}(x)$ kann mit einer Orientierung ausgestattet werden, indem man jede Kante $e$ des Kreisgraphs auf jenes der zwei Elemente in der sie liegt zeigen lässt, dessen Orientierung $e$ eine Richtung gibt die von $x$ wegzeigt.\\
-	\\
-	Seien $x,y$ Ecken und $A_1, A_2$ Elemente  von $G$, dann gibt uns die Konstruktion der dualen Orientierung folgendes Bild:
-	\begin{figure}[H]
-		\centering
-		\includegraphics[scale=0.3]{Abbildungen/proof_orientation.pdf}
-		\caption{Orientierung (schwarz) und duale Orientierung(rot).}
-		\label{fig:proof_orienation}
-	\end{figure}
-	\noindent
-	Wegen der Verträglichkeit von $G$, zeigt jede Kante in $\mathbb{F}(x)$ auf den Schaft der nächsten Kante und auch die Verträglichkeitsbedingung der dualen Orientierung ist automatisch erfüllt. Siehe Abbildung ~\ref{fig:proof_orienation}.
+	\emph{Vorbemerkung.} Sei \(x\in V\) und \(A\) ein Element mit \(x\in A\).
+	Da der Kreisgraph von \(A\) durch \(x\) läuft, enthält \(A\) genau zwei
+	Kanten mit Endpunkt \(x\): Über eine \textbf{verlässt} \(A\) die Ecke \(x\)
+	in seinem Umlaufsinn, über die andere \textbf{betritt} \(A\) sie. Ist
+	\(e\) die Kante, über die \(A\) die Ecke \(x\) betritt, so liegt \(e\)
+	nach Bedingung~2 in genau einem weiteren Element \(A'\), und wegen der
+	Verträglichkeit verlässt \(A'\) die Ecke \(x\) über \(e\). Wir nennen
+	\(A'\) den \textbf{Nachfolger} von \(A\) um \(x\) und schreiben
+	\(s_x(A):=A'\).
 	\\
 	\\
-	\smallskip
-	\emph{2. $G^D$ ist ein zusammenhängender einfacher Digraph.}  \\
-	Nach Definition~\ref{def:netz} (Punkt 2 und 3) ist $(F,E, p_D,q_D)$ ein einfacher Graph und wegen der Verträglichkeit aus Punkt 3 hat dieser Graph auch eine wohldefinierte Ausrichtung.\\
+	\emph{1. Die Elemente \(\mathbb{F}(x)\).}
+	Seien \(A_1,\dots,A_k\) die Elemente um \(x\) in der zyklischen Anordnung
+	aus Bedingung~1, und sei \(e_i\) eine gemeinsame Kante von \(A_i\) und
+	\(A_{i+1}\) mit Endpunkt \(x\). Jede Kante mit Endpunkt \(x\) liegt nach
+	Bedingung~2 in genau zwei der \(A_i\), und jedes \(A_i\) enthält genau
+	zwei solche Kanten. Daher gibt es genau \(k\) Kanten mit Endpunkt \(x\).
+	Es ist \(k\ge 3\): Wegen des Zusammenhangs und \(|V|\ge 3\) hat \(x\)
+	mindestens eine Kante, und diese liegt in zwei verschiedenen \(A_i\);
+	also ist \(k\ge 2\). Für \(k=2\) enthielten \(A_1\) und \(A_2\) beide
+	die zwei Kanten an \(x\), im Widerspruch zu Bedingung~3. Für \(k\ge 3\) sind die \(e_i\) paarweise
+	verschieden, denn sonst läge eine Kante in drei Elementen. Also sind
+	\(e_1,\dots,e_k\) genau die Kanten an \(x\), und \(A_i\) enthält genau
+	\(e_{i-1}\) und \(e_i\).
 	\\
-	Seien $A, B \in F$, dann gibt es nach Definition~\ref{def:netz} (Punkt 1) ein $x,y\in V$ sodass $x\in A$ und $y\in B$ gilt. Nachdem $(V,E,p,q)$ ein zusammenhängender Graph ist, gibt es einen Pfad $(x, x_1, \dots, y)$	in $G$.\\
 	\\
-	Nach Definition~\ref{def:netz} (Punkt 1) finden wir zu jeder Ecke im Pfad ein Element, dass die Ecke enthält $\gamma=(A, A_1, \dots, B)$. Dies ist noch kein Pfad in $G^D$, aber wir können ja jede der Ecken \(x_i\) von $G$ mit einem Kreisgraph in $G^D$ identifizieren. Somit lassen sich die Lücken in $\gamma$ zu einem Pfad in $G^D$ vervollständigen.
+	Betritt \(A_1\) die Ecke \(x\) über \(e_1\), so verlässt \(A_2\) sie über
+	\(e_1\) und betritt sie folglich über \(e_2\); induktiv betritt jedes
+	\(A_i\) die Ecke \(x\) über \(e_i\), und es ist \(s_x(A_i)=A_{i+1}\).
+	(Andernfalls nummerieren wir in umgekehrter Reihenfolge.) Wir definieren
+	\(\mathbb{F}(x)\) als den Kreis \((A_1,\dots,A_k)\) mit dem Umlaufsinn
+	\(A_i\to A_{i+1}\). Kurz: \(\mathbb{F}(x)\) durchläuft eine Kante \(e\)
+	an \(x\) von dem Element, das \(x\) über \(e\) betritt, zu dem, das \(x\)
+	über \(e\) verlässt.
 	\\
 	\\
-	\smallskip	
-	\smallskip
-	\emph{3. Überprüfung der Bedingungen aus Definition~\ref{def:netz}.}  
+	\emph{2. \((F,E,p_D,q_D)\) ist ein zusammenhängender einfacher Digraph.}
+	Nach Bedingung~2 liegt jede Kante in zwei verschiedenen Elementen, also
+	ist \(p_D(e)\neq q_D(e)\); nach Bedingung~3 verbindet höchstens eine
+	Kante zwei Elemente. Seien \(A,B\in F\), \(x\in A\), \(y\in B\) und
+	\((x=x_0,\dots,x_m=y)\) ein Pfad in \(g\). Aufeinanderfolgende Ecken
+	\(x_j,x_{j+1}\) liegen auf einer gemeinsamen Kante und damit in einem
+	gemeinsamen Element, und alle Elemente um \(x_j\) sind längs
+	\(\mathbb{F}(x_j)\) verbunden. Daraus erhält man einen Pfad von \(A\)
+	nach \(B\).
+	\\
+	\\
+	\emph{3. Die Bedingungen aus Definition~\ref{def:netz} für \(G^D\).}
+		Sei \(e\) eine Kante, \(x=q(e)\), \(y=p(e)\), \(A=q_D(e)\) und
+	\(A'=p_D(e)\). Dann durchläuft \(A\) die Kante \(e\) von \(x\) nach
+	\(y\), verlässt also \(x\) und betritt \(y\) über \(e\); für \(A'\) ist
+	es umgekehrt. Nach Schritt~1 durchläuft daher \(\mathbb{F}(x)\) die Kante
+	\(e\) von \(A'\) nach \(A\) und \(\mathbb{F}(y)\) von \(A\) nach \(A'\).
+	\hfill \((\ast)\)
 	\begin{enumerate}
-		\item Jede Ecke $A \in V(G^D)$ ist ein Element von $G$. Da jedes Element in $G$ zumindest eine Ecke des Graphen $G$ enthält, liegt $A$ in mindestens einem Element $\mathbb{F}(x) \in F(G^D)$.
-		\item Jede Kante $e \in E(G^D)$ entspricht einer gemeinsamen Kante zweier Elemente und zweier Ecken in $G$. Diese Kante verbindet damit genau zwei Elemente in $G^D$, also ist die Bedingung erfüllt.
-		\item Zwei Elemente $\mathbb{F}(x), \mathbb{F}(y) \in F(G^D)$ teilen genau dann eine Kante, wenn $x$ und $y$ im Ausgangsgraphen durch eine Kante verbunden sind. Da es im ursprünglichen Graphen zwischen zwei Ecken höchstens eine Kante gibt, gilt dieselbe Einschränkung für $G^D$.
+		\item Sei \(A\in F\) mit den Ecken \(x_1,\dots,x_m\) im Umlaufsinn.
+		Die Elemente von \(G^D\), die \(A\) enthalten, sind die paarweise
+		verschiedenen \(\mathbb{F}(x_1),\dots,\mathbb{F}(x_m)\), und
+		\(\mathbb{F}(x_i)\), \(\mathbb{F}(x_{i+1})\) haben die Kante
+		zwischen \(x_i\) und \(x_{i+1}\) gemeinsam, die \(A\) als Endpunkt
+		hat.
+		\item Eine Kante \(e\) liegt genau in \(\mathbb{F}(q(e))\) und
+		\(\mathbb{F}(p(e))\), und nach \((\ast)\) durchlaufen diese sie in
+		entgegengesetzten Richtungen; sie sind also verträglich.
+		\item Gemeinsame Kanten von \(\mathbb{F}(x)\) und \(\mathbb{F}(y)\)
+		sind Kanten zwischen \(x\) und \(y\); da \(g\) einfach ist, gibt es
+		höchstens eine.
 	\end{enumerate}
-	Damit sind alle Bedingungen für $G^D$ als Netz erfüllt.
+	Außerdem hat \(G^D\) mindestens drei Ecken, da nach Schritt~1 jede Ecke
+	von \(G\) in mindestens drei Elementen liegt. Also ist \(G^D\) ein Netz.
 	\\
 	\\
-	\smallskip
-	\emph{4. Rückkehr zum Ausgangsgraphen.}  
-	Die Ecken von $G$ stimmen über die Abbildung $x \mapsto \mathbb{F}(x)$ eindeutig mit den Flächen von $(G^D)^D$ überein.
+	\emph{4. Bidualität.}
+	Die duale Ausrichtung von \(G^D\) ordnet \(e\) als Schaft das Element
+	von \(G^D\) zu, das \(e\) in Pfeilrichtung von \(G^D\), also von
+	\(q_D(e)\) nach \(p_D(e)\), durchläuft. Nach \((\ast)\) ist das
+	\(\mathbb{F}(p(e))\); entsprechend ist die Spitze \(\mathbb{F}(q(e))\).
+	Die Kanten von \((G^D)^D\) sind also gegenüber \(G\) umgekehrt.
 	\\
 	\\
-	Die Definition der dualen Orientierung~\ref{fig:proof_orienation} der Elemente führt bei der zweiten Anwendung wieder zurück zur ursprünglichen Orientierung. Wenn die primäre Orientierung von $A_1$ die Kante $e$ von $x$ nach $y$ durchläuft, dann zeigt die duale Orientierung von $\mathbb{F}(x)$ von $A_2$ nach $A_1$. Weiters zeigt die biduale Orientierung von $A_1$  dann wieder von $x$ nach $y$.
-	\\
-	\\
-	Folgen wir aber analog der Definition der dualen Ausrichtung der Kanten so liefert die zweifache Anwendung die entgegengesetzte Richtung der Kanten. Die ungerichtete Kantenbeziehung bleibt aber erhalten womit der Satz bewiesen ist.
-	
+	Für die Elemente von \((G^D)^D\) sei \(A\in F\) mit den Ecken
+	\(x_1,\dots,x_m\) im Umlaufsinn, und \(e_i\) die Kante zwischen \(x_i\)
+	und \(x_{i+1}\). \(A\) verlässt \(x_i\) über \(e_i\); nach Schritt~1
+	durchläuft \(\mathbb{F}(x_i)\) die Kante \(e_i\) daher auf \(A\) zu,
+	betritt also die Ecke \(A\) von \(G^D\) über \(e_i\). Das andere Element
+	von \(G^D\) an \(e_i\) ist \(\mathbb{F}(x_{i+1})\); es verlässt \(A\)
+	über \(e_i\). Also ist \(\mathbb{F}(x_{i+1})\) der Nachfolger von
+	\(\mathbb{F}(x_i)\) um \(A\), und das Element von \((G^D)^D\) um \(A\)
+	ist \((\mathbb{F}(x_1),\dots,\mathbb{F}(x_m))\), unter der
+	Identifikation also \(A\) mit demselben Umlaufsinn.
 \end{proof}
-\begin{definition}[Metrisches Netz]
-	Sei \(G=(V,E,F, p,q)\) ein Netz,
-	\(h \colon E \to \mathbb{R}_{>0} \times \mathbb{R}_{>0}\) die
-	Höhenfunktion von \(G\) und \(h_D \colon E \to \mathbb{R}_{>0} \times \mathbb{R}_{>0}\) die
-	Höhenfunktion des dualen Netzes \(G^D\).\\
-	\\
-	Dann nennen wir das Tupel
-	\[
-	(V, E, F, p, q, h, h_D)
-	\]
-	ein \textbf{metrisches Netz}.
-	 Dabei bezeichnen wir \(h\) als die
-	\textbf{Höhenfunktion} und \(h_D\) als die \textbf{duale Höhenfunktion} des Netzes.\\
-	\\
-	Die \textbf{Metrik} \(r \colon E \to \mathbb{R}_{>0}\) und die
-	\textbf{dual Metrik} \(r_D \colon E \to \mathbb{R}_{>0}\) werden
-	definiert durch
-	\[
-	r(e) := h_{D1}(e) + h_{D2}(e), \qquad
-	r_D(e) := h_{1}(e) + h_{2}(e).
-	\]
-	Die \textbf{Flächenfunktion} \(\mathbb{A} \colon F \to \mathbb{R}_{>0}\) und
-	die \textbf{duale Flächenfunktion} \(\mathbb{A}_D \colon V \to
-	\mathbb{R}_{>0}\) werden definiert durch
-	\[
-	\mathbb{A}(A) := \sum_{e \in  A} \frac{r(e) \cdot h_{\mathrm{in}(A)}(e)}{2},
-	\qquad
-	\mathbb{A}_D(x) := \sum_{e \in  \mathbb{F}(x)} \frac{r_D(e) \cdot
-		h_{D\mathrm{in}(\mathbb{F}(x))}(e)}{2},
-	\]
-	wobei \(\mathbb{F}(x)\) das duale Element um die Ecke \(x\) ist und
-	\(h_{\mathrm{in}(A)}(e)\) bzw. \(h_{D,\mathrm{in}(\mathbb{F}(x))}(e)\) der
-	Anteil von \(h(e)\) bzw. \(h_D(e)\) ist, der im Element \(A\) bzw.
-	\(\mathbb{F}(x)\) liegt.
-\end{definition}
-\noindent
-Ein metrisches Netz ist sowohl als Netz als auch als duales Netz mit
-einem Längenbegriff für Kanten und einem Flächenbegriff für Elemente
-ausgestattet. Die duale Metrik \(r_D\) und die duale Höhenfunktion
-\(h_D\) ordnen den dualen Elementen (d.h. den primalen Ecken) einen
-Flächenbegriff zu, was insbesondere für die physikalische
-Interpretation von Ladung und Strom in den Maxwell-Gleichungen
-wesentlich ist.
-\begin{remark}[Bedeutung der Planarität]
-
-Abschließend sei auf die zentrale Bedeutung der Planarität für den Rest
-des Buches hingewiesen. Ein Netz ist planar, wenn der zugrundeliegende
-Graph sich in die Ebene (oder äquivalent in die 2-Sphäre) einbetten
-lässt und die durch die Einbettung entstehenden Flächen genau den
-Elementen des Netzes entsprechen. \\
+Ein Gitter auf der Sphäre lässt sich wie ein Puzzle Stück für Stück
+zusammensetzen: Man beginnt mit einem Element und fügt jedes weitere entlang
+eines zusammenhängenden Randstücks an, bis das letzte Element die Fläche
+schließt. Diese Eigenschaft nehmen wir als Definition.
 \\
-Alternativ lässt sich Planarität
-kombinatorisch charakterisieren: Ein Netz ist genau dann planar, wenn
-es eine Reihenfolge der Elemente gibt, sodass sich das Netz schrittweise
-durch Zusammenfügen entlang von Kanten konstruieren lässt und nach
-jedem Schritt der Rand der bereits zusammengefügten Teilmenge
-zusammenhängend ist.
-\begin{definition}[Netzteilung]
-	Sei \(G=(V,E,F,p,q)\) ein  Netz und
-	\(\gamma=(x_1,\dots,x_N)\) ein einfach geschlossener Pfad in \(G\).\\
-	\\
-	Eine \textbf{Netzteilung} bezüglich \(\gamma\) ist eine Zerlegung
-	\[
-	F = I(\gamma) \,\dot\cup\, U(\gamma)
-	\]
-	mit den folgenden Eigenschaften:
-	\begin{itemize}
-		\item Für jedes an \(\gamma\) angrenzende Element \(A\) (d.h.\ \(A\) teilt
-		eine Kante mit \(\gamma\)) gilt:
-		\(A\in U(\gamma)\), falls \(\gamma\) die gemeinsame Kante im Uhrzeigersinn
-		von \(A\) durchläuft, und \(A\in I(\gamma)\) sonst.
-		
-		\item Zwei Elemente, die eine Kante $e$ teilen, die nicht auf $\gamma$ liegt, gehören
-		zum selben Teilnetz.
-	\end{itemize}
-	Wenn eine Netzteilung bezüglich $\gamma$ existiert, dann nennen wir $\gamma$ \textbf{zerlegend}.\\
-	\\
-	Die Mengen \(I(\gamma)\) und \(U(\gamma)\) nennen wir das \textbf{innere}
-	beziehungsweise \textbf{äußere Teilnetz} von \(G\) bezüglich \(\gamma\).
+\begin{definition}[Planares Netz]\label{def:planar}
+	Ein Netz \(G=(V,E,F,p,q)\) heißt \textbf{planar}, wenn sich seine
+	Elemente so als \(A_1,\dots,A_n\) anordnen lassen, dass mit
+	\(K_j := A_1\cup\dots\cup A_j\) gilt:
+	\begin{enumerate}
+		\item Für \(2\le j\le n-1\) bilden die Kanten von \(A_j\), die in
+		\(K_{j-1}\) liegen, einen nichtleeren Pfad \(P_j\), der nicht
+		alle Kanten von \(A_j\) umfasst, und die Ecken von \(A_j\) in
+		\(K_{j-1}\) sind genau die Ecken von \(P_j\).
+		\item Alle Kanten von \(A_n\) liegen in \(K_{n-1}\).
+	\end{enumerate}
+	Eine solche Anordnung heißt ein \textbf{Aufbau} von \(G\).
 \end{definition}
-\begin{proposition}[Netzteilung]\label{prop: 13}
-	Sei $G=(V,E,F,p,q)$ ein planares Netz. Dann ist jeder einfach geschlossene Pfad $\gamma$
-	mit mindestens drei Kanten zerlegend.
-\end{proposition}
-\begin{proof}
-	Sei $\iota\colon G\hookrightarrow\mathbb{R}^2$ eine planare Einbettung, deren Gebiete die
-	Elemente von $F$ sind. Dann ist $\iota(\gamma)$ ein einfach geschlossener Polygonzug, und
-	nach dem Jordanschen Kurvensatz hat $\mathbb{R}^2\setminus\iota(\gamma)$ genau zwei
-	Zusammenhangskomponenten, die beide $\iota(\gamma)$ als Rand haben. Die Komponente links
-	von $\gamma$ (in Durchlaufrichtung) sei $U_\ell$, die rechts davon $U_r$; dies ist längs
-	ganz $\gamma$ dieselbe Komponente.
-	\\
-	\\
-	\emph{Orientierung.} Die Randorientierungen zweier an eine Kante grenzender Flächen sind
-	dort entgegengesetzt, ebenso die Elementorientierungen (Verträglichkeit). Da der duale
-	Graph zusammenhängend ist (Satz~\ref{def:netz}), stimmen die Elementorientierungen entweder
-	alle mit den von der Orientierung der Ebene induzierten überein oder alle nicht; im zweiten
-	Fall wählen wir die Gegenorientierung der Ebene. Dann durchläuft $\gamma$ eine Kante $e\in A$
-	genau dann gegen den Uhrzeigersinn von $A$, wenn $A$ links von $\gamma$ liegt.
-	\\
-	\\
-	\emph{Zuordnung.} Das Innere $\mathrm{int}(A)$ ist zusammenhängend und trifft $\iota(\gamma)$
-	nicht, liegt also in genau einer Komponente. Setze
-	\[
-	I(\gamma):=\{A\in F:\mathrm{int}(A)\subseteq U_\ell\},\qquad
-	U(\gamma):=\{A\in F:\mathrm{int}(A)\subseteq U_r\}.
-	\]
-	Ein an $\gamma$ angrenzendes Element $A$ liegt nach der Orientierungsüberlegung genau dann in
-	$I(\gamma)$, wenn $\gamma$ die gemeinsame Kante gegen den Uhrzeigersinn von $A$ durchläuft;
-	das ist für alle gemeinsamen Kanten dieselbe Aussage, da $\mathrm{int}(A)$ in einer
-	Komponente liegt.\\
-	\\
-	\emph{Kanten außerhalb $\gamma$.} Sei $e\notin\gamma$ und $z$ ein innerer Punkt von
-	$\iota(e)$. Da $\iota(\gamma)$ abgeschlossen ist und $z\notin\iota(\gamma)$ gilt, gibt es
-	eine Kreisscheibe $D$ um $z$ mit $D\cap\iota(\gamma)=\emptyset$. $D$ ist zusammenhängend und
-	trifft beide an $e$ grenzenden Flächen, daher liegen diese in derselben Komponente.
-\end{proof}
 \noindent
-Diese Zerlegungseigenschaft ist die
-Grundlage für den Stokes-Satz und damit für die gesamte nachfolgende
-Feldtheorie.
-\end{remark}
+Anschaulich ist jeder Zwischenstand \(K_j\) mit \(j<n\) eine Scheibe, deren
+Rand ein einfacher Kreis ist, und \(A_n\) schließt diese Scheibe zur Sphäre.
+Die Bedingung an die Ecken verhindert, dass ein neues Element den bisherigen
+Teil zusätzlich an einer einzelnen Ecke berührt.
+\\
+\begin{definition}[Metrisches Netz]\label{def:metrisch}
+	Sei \(G=(V,E,F,p,q)\) ein Netz mit dualem Netz \(G^D\). Eine
+	\textbf{Höhenfunktion} von \(G\) ist eine Abbildung, die jedem Paar
+	\((e,A)\) aus einer Kante \(e\) und einem Element \(A\ni e\) eine Zahl
+	\(h(e,A)>0\) zuordnet; entsprechend ordnet eine \textbf{duale
+		Höhenfunktion} jedem Paar \((e,x)\) aus einer Kante \(e\) und einem
+	ihrer Endpunkte \(x\) eine Zahl \(h_D(e,x)>0\) zu. Das Tupel
+	\[
+	(V,E,F,p,q,h,h_D)
+	\]
+	heißt ein \textbf{metrisches Netz}. Die \textbf{Metrik}
+	\(r\colon E\to\mathbb{R}_{>0}\) und die \textbf{duale Metrik}
+	\(r_D\colon E\to\mathbb{R}_{>0}\) sind
+	\[
+	r(e) := h_D\bigl(e,q(e)\bigr) + h_D\bigl(e,p(e)\bigr), \qquad
+	r_D(e) := h\bigl(e,q_D(e)\bigr) + h\bigl(e,p_D(e)\bigr),
+	\]
+	die \textbf{Flächenfunktion} \(\mathbb{A}\colon F\to\mathbb{R}_{>0}\)
+	und die \textbf{duale Flächenfunktion}
+	\(\mathbb{A}_D\colon V\to\mathbb{R}_{>0}\) sind
+	\[
+	\mathbb{A}(A) := \sum_{e\in A}\frac{r(e)\,h(e,A)}{2}, \qquad
+	\mathbb{A}_D(x) := \sum_{e\ni x}\frac{r_D(e)\,h_D(e,x)}{2},
+	\]
+	wobei die zweite Summe über alle Kanten mit Endpunkt \(x\) läuft.
+\end{definition}
+\noindent
+Geometrisch ist \(h_D(e,x)\) die Länge des Teils der Kante \(e\), der in der
+dualen Zelle um \(x\) liegt, also in dem Gebiet um \(x\), das von den
+dualen Kanten der Kanten an \(x\) begrenzt wird; die duale Kante \(e^*\)
+teilt \(e\) in diese beiden Stücke.
+Für die folgende Theorie gehen nur die positiven Zahlen \(h\) und
+\(h_D\) ein; Winkel, insbesondere die Orthogonalität von \(e\) und \(e^*\),
+werden nicht vorausgesetzt.
+\\
+\\
+Die Definition ist symmetrisch unter Dualisierung: \(h_D\) ist eine
+Höhenfunktion des dualen Netzes \(G^D\), und vertauscht man die Rollen von
+\(h\) und \(h_D\), so tauschen auch \(r\) und \(r_D\) sowie \(\mathbb{A}\)
+und \(\mathbb{A}_D\) die Rollen.
+\\
+\\
+Die Gesamtfläche lässt sich primal wie dual berechnen, denn in jeder der
+drei Summen tritt jede Kante \(e\) genau mit dem Beitrag
+\(\tfrac12\,r(e)\,r_D(e)\) auf:
+\[
+\sum_{A\in F}\mathbb{A}(A) \;=\; \sum_{e\in E}\frac{r(e)\,r_D(e)}{2}
+\;=\; \sum_{x\in V}\mathbb{A}_D(x).
+\]
+Die Definition ist symmetrisch unter Dualisierung: \(h_D\) ist eine
+Höhenfunktion des dualen Netzes \(G^D\), und vertauscht man die Rollen von
+\(h\) und \(h_D\), so tauschen auch \(r\) und \(r_D\) sowie \(\mathbb{A}\)
+und \(\mathbb{A}_D\) die Rollen. Ein metrisches Netz trägt also Längen und
+Flächen sowohl primal als auch dual; insbesondere ordnet \(\mathbb{A}_D\)
+jeder Ecke eine Fläche zu. Das wird bei der physikalischen Deutung der
+Maxwell-Gleichungen wesentlich: Ladungen sitzen auf Ecken und werden mit
+\(\mathbb{A}_D\) zu Dichten, Ströme fließen entlang Kanten und werden mit
+der dualen Länge \(r_D\) gewichtet.
+
 \newpage
 \section{Diskrete Funktionenräume und Operatoren}
-In diesem Kapitel betrachten wir Funktionen auf diesen Netzen sowie die Operatoren, die zwischen den verschiedenen Funktionenräumen wirken. 
-\begin{definition}[Funktionenräume]
-	Sei \(G=(V,E,F,p,q)\) ein Netz. Dann definieren wir drei reelle,
-	endlichdimensionale Funktionenräume:
+In diesem Abschnitt betrachten wir Funktionen auf Netzen und die Operatoren,
+die zwischen den verschiedenen Funktionenräumen wirken.
+\\
+\begin{definition}[Funktionenräume]\label{def:funktionenraeume}
+	Sei \(G=(V,E,F,p,q)\) ein Netz. Wir definieren die drei reellen
+	Funktionenräume
 	\[
-	\mathfrak{E}(G) := \{f \mid f: V \to \mathbb{R}\}, \qquad
-	\mathfrak{K}(G) := \{f \mid f: E \to \mathbb{R}\}, \qquad
-	\mathfrak{F}(G) := \{f \mid f: F \to \mathbb{R}\}.
+	\mathfrak{E}(G) := \{u \mid u\colon V \to \mathbb{R}\}, \qquad
+	\mathfrak{K}(G) := \{v \mid v\colon E \to \mathbb{R}\}, \qquad
+	\mathfrak{F}(G) := \{f \mid f\colon F \to \mathbb{R}\}
 	\]
-	Die analogen komplexwertigen Räume werden durch
+	der \textbf{Eckfunktionen}, \textbf{Kantenfunktionen} und
+	\textbf{Flächenfunktionen}. Sie haben die Dimensionen \(|V|\), \(|E|\)
+	und \(|F|\). Die entsprechenden komplexwertigen Räume bezeichnen wir mit
 	\(\mathfrak{E}_\mathbb{C}(G)\), \(\mathfrak{K}_\mathbb{C}(G)\) und
-	\(\mathfrak{F}_\mathbb{C}(G)\) bezeichnet.
+	\(\mathfrak{F}_\mathbb{C}(G)\).
 	\\
 	\\
-	Für diese Räume definieren wir folgende Standardskalarprodukte:
+	Auf diesen Räumen verwenden wir die \textbf{Standardskalarprodukte}
 	\[
-	\langle u, v \rangle_{\mathfrak{E}} := \sum_{x\in V} u(x)v(x)
-	\quad\text{für } u,v \in \mathfrak{E}(G),
+	\langle u, u' \rangle_{\mathfrak{E}} := \sum_{x\in V} \overline{u(x)}\,u'(x),
+	\qquad
+	\langle v, v' \rangle_{\mathfrak{K}} := \sum_{e\in E} \overline{v(e)}\,v'(e),
+	\qquad
+	\langle f, f' \rangle_{\mathfrak{F}} := \sum_{A\in F} \overline{f(A)}\,f'(A);
 	\]
-	\[
-	\langle \phi, \psi \rangle_{\mathfrak{K}} := \sum_{e\in E} \phi(e)\psi(e)
-	\quad\text{für } \phi,\psi \in \mathfrak{K}(G).
-	\]
+	für reelle Funktionen entfällt die Konjugation.
 \end{definition}
 \noindent
-Es gibt eine nat\"urliche Beziehung zwischen diesen drei R\"aumen:
+Die Ausrichtung verbindet Eck- und Kantenfunktionen auf natürliche Weise:
+\\
 \begin{definition}[Gradient und Divergenz]\label{def:grad_dev}
-	Sei $G=(V,E, p, q)$ ein Digraph, dann definieren wir für jedes $f \in \mathfrak{E}(G)$ den \textbf{Gradient}
+	Sei \(G=(V,E,p,q)\) ein Digraph. Der \textbf{Gradient}
+	\(\mathrm{grad}\colon\mathfrak{E}(G)\to\mathfrak{K}(G)\) und die
+	\textbf{Divergenz} \(\mathrm{div}\colon\mathfrak{K}(G)\to\mathfrak{E}(G)\)
+	sind definiert durch
 	\[
-	\mathrm{grad}:\mathfrak{E}(G) \to \mathfrak{K}(G), \qquad 
-	\mathrm{grad}(f)(e) = f(p(e)) - f(q(e)).
-	\]
-	und für jedes $v\in \mathfrak{K}(G)$ die \textbf{Divergenz}
-	\[
-	\mathrm{div}:\mathfrak{K}(G) \to \mathfrak{E}(G), \qquad 
-	\mathrm{div}(v)(x) = 
+	\mathrm{grad}(u)(e) := u(p(e)) - u(q(e)), \qquad
+	\mathrm{div}(v)(x) :=
 	\sum_{\substack{e\in E \\ q(e)=x}}v(e) \;-\!
-	\sum_{\substack{e\in E \\ p(e)=x}}v(e).
+	\sum_{\substack{e\in E \\ p(e)=x}}v(e)
 	\]
+	für \(u\in\mathfrak{E}(G)\), \(e\in E\), \(v\in\mathfrak{K}(G)\) und
+	\(x\in V\). Dieselben Formeln definieren \(\mathrm{grad}\) und
+	\(\mathrm{div}\) auf den komplexen Räumen.
 \end{definition}
 \noindent
-
 \begin{remark}
-	Sei $G=(V,E, p, q)$ ein Digraph und $x \in V$, dann misst die Divergenz an der Ecke $x$ den Nettofluss von $x$ weg.
+	Die Divergenz \(\mathrm{div}(v)(x)\) misst den Nettofluss von \(v\) aus
+	der Ecke \(x\) heraus: Abfluss über die Kanten, die bei \(x\) beginnen,
+	minus Zufluss über die Kanten, die bei \(x\) enden.
 	\\
 	\\
-	Sei $G=(V,E, F, p, q)$ ein Netz, dann gibt es das duale Netz $G_D$ und da $G$ und sein Dual $G^D$ dieselbe Kantenmenge besitzen, bilden die Kantenfunktionen die Brücke zwischen den Operatoren auf $G$ und jenen auf $G^D$. Wir schreiben $\mathrm{grad}_D$ und $\mathrm{div}_D$ für die entsprechenden Operatoren auf dem dualen Netz. 
-\end{remark}
-\begin{proposition}\label{prop:adj_div_grad}
-	Sei $G=(V,E, p, q)$ ein Digraph. Der Gradient und die Divergenz sind lineare Operatoren und es gilt
+	Ist \(G=(V,E,F,p,q)\) ein Netz, so haben \(G\) und sein duales Netz
+	\(G^D\) dieselbe Kantenmenge. Die Kantenfunktionen bilden daher die
+	Brücke zwischen den Operatoren auf \(G\) und jenen auf \(G^D\). Wir
+	schreiben
 	\[
-	\mathrm{div} = - \mathrm{grad}^{\mathsf T}
+	\mathrm{grad}_D\colon\mathfrak{F}(G)\to\mathfrak{K}(G), \qquad
+	\mathrm{div}_D\colon\mathfrak{K}(G)\to\mathfrak{F}(G)
 	\]
+	für Gradient und Divergenz des dualen Netzes.
+\end{remark}
+\noindent
+\begin{proposition}\label{prop:adj_div_grad}
+	Sei \(G=(V,E,p,q)\) ein Digraph. Gradient und Divergenz sind linear, und
+	bezüglich der Standardskalarprodukte gilt
+	\[
+	\mathrm{div} = -\,\mathrm{grad}^{\mathsf T},
+	\]
+	das heißt \(\langle v,\mathrm{grad}(u)\rangle_{\mathfrak{K}}
+	= -\langle \mathrm{div}(v),u\rangle_{\mathfrak{E}}\) für alle
+	\(u\in\mathfrak{E}(G)\), \(v\in\mathfrak{K}(G)\). Dasselbe gilt auf den
+	komplexen Räumen mit der Adjungierten an Stelle der Transponierten.
 \end{proposition}
 \begin{proof}
-	Seien $u \in \mathfrak{E}(G)$ und $v \in \mathfrak{K}(G)$. Dann gilt:
+	Die Linearität ist aus den Formeln unmittelbar ersichtlich. Seien
+	\(u \in \mathfrak{E}(G)\) und \(v \in \mathfrak{K}(G)\). Ordnet man die
+	Summe über die Kanten nach ihren Spitzen bzw. Schäften, so erhält man
 	\begin{align*}
 		\langle v, \mathrm{grad}(u)\rangle_{\mathfrak{K}}
 		&= \sum_{e\in E} v(e)\,\bigl(u(p(e)) - u(q(e))\bigr) \\
-		&= \sum_{e\in E} v(e) u(p(e)) - \sum_{e\in E} v(e) u(q(e))\\
-		&= \sum_{x\in V} u(x) \sum_{\substack{e\in E \\ p(e)=x}}v(e) - \sum_{x\in V} u(x) \sum_{\substack{e\in E \\ q(e)=x}}v(e)\\
-		&= \sum_{x\in V} u(x) \left( \sum_{\substack{e\in E \\ p(e)=x}} v(e) - \sum_{\substack{e\in E \\ q(e)=x}} v(e)\right) \\
+		&= \sum_{x\in V} u(x) \sum_{\substack{e\in E \\ p(e)=x}}v(e)
+		- \sum_{x\in V} u(x) \sum_{\substack{e\in E \\ q(e)=x}}v(e)\\
+		&= \sum_{x\in V} u(x) \Biggl( \sum_{\substack{e\in E \\ p(e)=x}} v(e)
+		- \sum_{\substack{e\in E \\ q(e)=x}} v(e)\Biggr) \\
 		&= - \langle \mathrm{div}(v), u\rangle_{\mathfrak{E}}.
 	\end{align*}
-	Damit folgt die Aussage.
+	Im komplexen Fall steht \(\overline{v(e)}\) statt \(v(e)\); die Rechnung
+	bleibt dieselbe, da \(\mathrm{grad}\) und \(\mathrm{div}\) reelle
+	Koeffizienten haben.
 \end{proof}
-\begin{definition}[Pfadsumme]
-	Sei $G=(V,E,p,q)$ ein Digraph, $f \in \mathfrak{K}(G)$, und sei
-	$\gamma=(x_1,\dots, x_n)$ ein Pfad in $G$. 
-	Für die dazugehörigen Kanten $(e_1,\dots, e_{n-1})$ definieren wir Vorzeichen
+\begin{definition}[Pfadsumme]\label{def:pfadsumme}
+	Sei \(G=(V,E,p,q)\) ein einfacher Digraph, \(v \in \mathfrak{K}(G)\) und
+	\(\gamma=(x_1,\dots, x_n)\) ein Pfad in \(G\). Für \(i=1,\dots,n-1\) sei
+	\(e_i\) die Kante zwischen \(x_i\) und \(x_{i+1}\) und
 	\[
-	\sigma_i = \begin{cases}
-		-1, & p(e_i)=x_i,\\
-		+1, & q(e_i)=x_i,
+	\sigma_i := \begin{cases}
+		+1, & \gamma \text{ durchläuft } e_i \text{ in Pfeilrichtung, d.\,h. } q(e_i)=x_i,\\
+		-1, & \gamma \text{ durchläuft } e_i \text{ gegen die Pfeilrichtung, d.\,h. } p(e_i)=x_i.
 	\end{cases}
 	\]
-	und setzen
+	Dann heißt
 	\[
-	S_G(\gamma)(f)=\sum_{i=1}^{n-1}\sigma_i f(e_i)
+	S_G(\gamma)(v) := \sum_{i=1}^{n-1}\sigma_i\, v(e_i)
 	\]
-	als die \textbf{Pfadsumme}.
+	die \textbf{Pfadsumme} von \(v\) längs \(\gamma\).
 \end{definition}
-\begin{remark}\label{bem: 1}
-	Sei $G=(V,E, F, p, q)$ ein Netz, dann ist der Operator $\mathrm{div}_D$ das Analogon der Rotation aus der Vektoranalyis, daher sein Wert für ein Element $A\in F$ stimmt mit der Pfadsumme des gegen den Uhrzeigersinn laufenden Pfades um $A$ überein. Von hier an schreiben wir anstelle von $\mathrm{div}_D$ deshalb $\mathrm{rot}$.
-\end{remark}
-\begin{lemma}[Stokes]
-	Sei $G = (V, E, F, p, q)$ ein Netz, \(\gamma=(x_1,\dots,x_N)\) ein zerlegender geschlossener Pfad und $f \in \mathfrak{K}(G)$. 
-	Dann gilt:
-	\begin{equation}
-		S_G(\gamma)(f) \;=\; \sum_{A \in I(\gamma)} \mathrm{rot}(f)(A).
-	\end{equation}
+\noindent
+Für einen Gradienten ist die Pfadsumme eine Teleskopsumme:
+\[
+S_G(\gamma)\bigl(\mathrm{grad}(u)\bigr) = u(x_n)-u(x_1)
+\qquad\text{für alle } u\in\mathfrak{E}(G).
+\]
+Insbesondere verschwindet sie für geschlossene Pfade.
+
+\begin{definition}[Rotation]\label{def:rot}
+	Sei \(G=(V,E,F,p,q)\) ein Netz. Die \textbf{Rotation} ist die Divergenz
+	des dualen Netzes,
+	\[
+	\mathrm{rot} := \mathrm{div}_D\colon \mathfrak{K}(G)\to\mathfrak{F}(G).
+	\]
+\end{definition}
+
+\begin{lemma}\label{lem:rot_pfadsumme}
+	Für \(A=(x_1,\dots,x_m)\in F\) im Umlaufsinn ist \(\mathrm{rot}(v)(A)\)
+	die Pfadsumme von \(v\) einmal um \(A\) herum,
+	\[
+	\mathrm{rot}(v)(A) = S_G\bigl((x_1,\dots,x_m,x_1)\bigr)(v).
+	\]
+	Insbesondere gilt \(\mathrm{rot}\circ\mathrm{grad}=0\) und nach
+	Satz~\ref{prop:adj_div_grad} für das duale Netz
+	\(\mathrm{rot} = -\,\mathrm{grad}_D^{\mathsf T}\).
 \end{lemma}
 \begin{proof}
-	Für $A\in F$ und $e\in A$ sei $\tau(e,A)=+1$, falls $e$ beim Umlauf gegen den
-	Uhrzeigersinn um $A$ in Pfeilrichtung durchlaufen wird, und $\tau(e,A)=-1$ sonst.
-	Nach Bemerkung~\ref{bem: 1} gilt $\mathrm{rot}(f)(A)=\sum_{e\in A}\tau(e,A)\,f(e)$, also
-	\[
-	\sum_{A\in I(\gamma)}\mathrm{rot}(f)(A)
-	=\sum_{e\in E} f(e)\sum_{\substack{A\in I(\gamma)\\ e\in A}}\tau(e,A).
-	\]
-	Wir unterscheiden für jede Kante $e$:
-	\begin{itemize}
-		\item Liegen beide Elemente von $e$ in $I(\gamma)$, so gilt wegen der Verträglichkeit
-		$\tau(e,A_1)=-\tau(e,A_2)$, der Beitrag ist $0$.
-		\item Liegt kein Element von $e$ in $I(\gamma)$, so ist der Beitrag $0$.
-		\item Liegt genau ein Element $A$ von $e$ in $I(\gamma)$, so ist $e$ nach
-		Definition 1.5 eine Kante von $\gamma$, und $\gamma$ durchläuft $e$ gegen den
-		Uhrzeigersinn von $A$. Daher ist $\tau(e,A)=\sigma_e$, das Vorzeichen
-		aus Definition 1.9. Da $\gamma$ einfach geschlossen ist, kommt jede
-		Kante von $\gamma$ genau einmal vor.
-	\end{itemize} 
-	Damit bleibt $\sum_{e\in\gamma}\sigma_e f(e)=S_G(\gamma)(f)$.
+	Nach Definition ist
+	\(\mathrm{div}_D(v)(A)=\sum_{q_D(e)=A}v(e)-\sum_{p_D(e)=A}v(e)\). Nach
+	Definition der dualen Ausrichtung ist \(q_D(e)=A\) genau dann, wenn \(A\)
+	die Kante \(e\) in Pfeilrichtung durchläuft, und \(p_D(e)=A\), wenn
+	\(A\) sie gegen die Pfeilrichtung durchläuft. Das sind genau die
+	Vorzeichen der Pfadsumme um \(A\). Die zweite Aussage folgt aus der
+	Teleskopsumme.
 \end{proof}
-\begin{proposition}\label{pfadunab}
-	Sei $G=(V,E,F,p,q)$ ein planares Netz und $f \in \mathfrak{K}(G)$ mit $\mathrm{rot}(f)=0$. 
-	Dann gilt: Jeder geschlossene Pfad in $G$ hat Pfadsumme Null.
+\noindent
+In Zeichnungen, in denen die Elemente gegen den Uhrzeigersinn umlaufen,
+ist \(\mathrm{rot}(v)(A)\) also die Zirkulation von \(v\) um \(A\) im
+mathematisch positiven Sinn und damit das diskrete Gegenstück der
+Rotation \(\partial_x v_y-\partial_y v_x\) aus der Vektoranalysis.
+\\
+\begin{proposition}[Stokes]\label{lem:stokes}
+	Sei \(G=(V,E,F,p,q)\) ein Netz, \(S\subseteq F\) eine Menge von Elementen
+	und \(\partial S\) die Menge der Kanten, die in genau einem Element von
+	\(S\) liegen. Für \(e\in\partial S\) sei \(A_e\) dieses Element und
+	\(\sigma(e,A_e)=+1\), wenn \(A_e\) die Kante \(e\) in Pfeilrichtung
+	durchläuft, und \(-1\) sonst. Dann gilt für alle \(v\in\mathfrak{K}(G)\)
+	\[
+	\sum_{A\in S}\mathrm{rot}(v)(A) \;=\; \sum_{e\in\partial S}\sigma(e,A_e)\,v(e).
+	\]
 \end{proposition}
 \begin{proof}
-	Es genügt, einfach geschlossene Pfade zu betrachten, da jeder komplexere geschlossene Pfad sich als Zusammensetzung solcher schreiben lässt. Die Aussage ist für geschlossene Pfade mit nur 2 Elementen trivial.
-	Sei also $\gamma$ ein einfach geschlossener Pfad in $G$, der gegen den Uhrzeigersinn durchlaufen wird.\\
-	\\
-	Dieser Pfad zerlegt $G$ laut Satz~\ref{prop: 13} in zwei Teilnetze, deren Schnitt genau $\gamma$ ist.
-	\\
-	\\
-	Daher können wir den Stokes-Hilfssatz anwenden und erhalten:
-	\begin{equation}
-		S_G(\gamma)(f) \;=\; \sum_{A \in I(\gamma))} \mathrm{rot}(f)(A) = 0.
-	\end{equation}
-	Somit verschwindet die Pfadsumme für jeden einfach geschlossenen Pfad und folglich auch für beliebige geschlossene Pfade.
+	Nach Lemma~\ref{lem:rot_pfadsumme} ist
+	\(\mathrm{rot}(v)(A)=\sum_{e\in A}\sigma(e,A)\,v(e)\), also
+	\[
+	\sum_{A\in S}\mathrm{rot}(v)(A)
+	=\sum_{e\in E} v(e)\sum_{\substack{A\in S\\ e\in A}}\sigma(e,A).
+	\]
+	Liegen beide Elemente an \(e\) in \(S\), so ist der Beitrag wegen der
+	Verträglichkeit \(0\); liegt keines in \(S\), ebenfalls. Es bleiben genau
+	die Kanten aus \(\partial S\) mit dem Vorzeichen \(\sigma(e,A_e)\).
 \end{proof}
 \noindent
+Ist \(S=K_j\) ein Zwischenstand eines Aufbaus, so ist \(\partial S\) der
+Rand der Scheibe \(K_j\), und die rechte Seite ist die Pfadsumme einmal um
+diesen Rand im Umlaufsinn der angrenzenden Elemente: die Zirkulation um
+eine Scheibe ist die Summe der Rotationen in ihrem Inneren.
+\\
+\begin{lemma}[Stammfunktion]\label{lem:stammfunktion}
+	Sei \(G\) ein planares Netz und \(v\in\mathfrak{K}(G)\) mit
+	\(\mathrm{rot}(v)=0\). Dann gibt es ein \(u\in\mathfrak{E}(G)\) mit
+	\(\mathrm{grad}(u)=v\).
+\end{lemma}
+\begin{proof}
+	Sei \(A_1,\dots,A_n\) ein Aufbau von \(G\). Wir konstruieren \(u\)
+	schrittweise auf den Ecken von \(K_j\), sodass \(\mathrm{grad}(u)=v\)
+	auf allen Kanten von \(K_j\) gilt. Wegen \(\mathrm{rot}(v)=0\)
+	verschwindet nach Lemma~\ref{lem:rot_pfadsumme} die Pfadsumme von \(v\)
+	einmal um jedes Element herum.
+	\\
+	\\
+	\emph{Anfang.} Sei \(A_1=(x_1,\dots,x_m)\) im Umlaufsinn. Setze
+	\(u(x_1):=0\) und \(u(x_{i+1}):=u(x_i)+S_G((x_i,x_{i+1}))(v)\) für
+	\(i=1,\dots,m-1\). Dann gilt \(\mathrm{grad}(u)=v\) auf den Kanten
+	zwischen \(x_i\) und \(x_{i+1}\), und auf der Kante zwischen \(x_m\) und
+	\(x_1\), weil die Pfadsumme um \(A_1\) verschwindet.
+	\begin{figure}[ht]
+		\centering
+		\includegraphics[width=0.6\textwidth]{Abbildungen/stammfunktion_schritt.pdf}
+		\caption{Induktionsschritt: Das neue Element \(A_j\) liegt längs
+			\(P_j\) an \(K_{j-1}\) an. Die Werte von \(u\) werden längs \(R\) von
+			\(b\) aus fortgesetzt.}
+		\label{fig:stammfunktion}
+	\end{figure}
+		\\
+	\emph{Induktionsschritt.} Sei \(2\le j\le n-1\) und \(u\) auf \(K_{j-1}\)
+	konstruiert. Der Pfad \(P_j\) habe die Endpunkte \(a\neq b\). Die übrigen
+	Kanten von \(A_j\) bilden einen Pfad \(R\) von \(b\) nach \(a\), dessen
+	innere Ecken nach Definition~\ref{def:planar} nicht in \(K_{j-1}\)
+	liegen. Wir setzen \(u\) entlang \(R\) von \(b\) aus durch Pfadsummen
+	fort. Auf der letzten Kante von \(R\), die in \(a\) endet, passt das zum
+	schon vorhandenen Wert \(u(a)\): Da \(\mathrm{grad}(u)=v\) auf \(P_j\)
+	gilt, ist die Pfadsumme längs \(P_j\) von \(a\) nach \(b\) gleich
+	\(u(b)-u(a)\), und da die Pfadsumme um \(A_j\) verschwindet, ist die
+	längs \(R\) gleich \(u(a)-u(b)\).
+	\\
+	\\
+	\emph{Abschluss.} Alle Kanten von \(A_n\) liegen schon in \(K_{n-1}\).
+	Da jede Kante und jede Ecke von \(G\) in einem Element liegt, ist \(u\)
+	auf ganz \(V\) definiert und erfüllt \(\mathrm{grad}(u)=v\).
+\end{proof}
+\begin{corollary}[Pfadunabhängigkeit]\label{fol:pfadunab}
+	Sei \(G\) ein planares Netz und \(v\in\mathfrak{K}(G)\) mit
+	\(\mathrm{rot}(v)=0\). Dann hat jeder geschlossene Pfad in \(G\) die
+	Pfadsumme Null, und die Pfadsumme zwischen zwei Ecken hängt nur von
+	ihren Endpunkten ab.
+\end{corollary}
+\begin{proof}
+	Nach Lemma~\ref{lem:stammfunktion} ist \(v=\mathrm{grad}(u)\), und die
+	Pfadsumme eines Gradienten ist die Teleskopsumme \(u(x_n)-u(x_1)\).
+\end{proof}
+
+\begin{corollary}[Eulersche Formel]\label{fol:euler}
+	Für ein planares Netz gilt \(|V|-|E|+|F|=2\).
+\end{corollary}
+\begin{proof}
+	Wir zählen entlang eines Aufbaus. \(K_1\) hat ebenso viele Ecken wie
+	Kanten und ein Element, also \(|V|-|E|+|F|=1\). Wird \(A_j\) mit \(m\)
+	Kanten längs eines Pfades \(P_j\) mit \(l\) Kanten angefügt, so kommen
+	\(m-l-1\) Ecken, \(m-l\) Kanten und ein Element hinzu; die Summe ändert
+	sich nicht. Das letzte Element bringt weder Ecken noch Kanten, erhöht
+	die Summe also auf \(2\).
+\end{proof}
+
 \begin{remark}
-	In nicht-planaren Situationen (etwa bei Gittern auf einem Torus) ist eine solche 
-	Flächen-Elimination im Allgemeinen nicht möglich: Dort existieren geschlossene 
-	Pfade, die kein aufgespanntes 
-	Inneres besitzen. In solchen Fällen kann die Pfadsumme auch bei 
-	$\mathrm{rot}(f)=0$ von Null verschieden sein.
+	Für ein Gitter auf dem Torus gilt \(|V|-|E|+|F|=0\); nach
+	Folgerung~\ref{fol:euler} besitzt es also keinen Aufbau. Dort gibt es
+	geschlossene Pfade, die kein Gebiet umranden, etwa einmal um den Torus
+	herum, und Kantenfunktionen mit \(\mathrm{rot}(v)=0\), deren Pfadsumme
+	längs eines solchen Pfades nicht verschwindet. Sie besitzen keine
+	Stammfunktion.
+	\\
+	\\
+	Umgekehrt sollte jedes Netz, das sich so auf die Sphäre zeichnen lässt,
+	dass seine Elemente genau die Gebiete sind, einen Aufbau besitzen; für
+	Triangulierungen ist das klassisch. Wir benötigen diese Umkehrung nicht.
 \end{remark}
 \noindent
-Die hier eingeführten Operatoren $\mathrm{grad}$, $\mathrm{div}$, 
-$\mathrm{grad}_D$ und $\mathrm{rot}$ besitzen direkte Analoga zu den klassischen Differentialoperatoren der Vektoranalysis. 
-Dies führt zur Formulierung eines diskreten Gegenstücks des de Rham-Komplexes.
-\begin{theorem}[Diskreter de Rham-Komplex]\label{thm:derham}
-	Sei $G$ ein planares Netz. 
-	Dann erfüllen die Operatoren die folgenden exakten Sequenzen:
+Die hier eingeführten Operatoren $\mathrm{grad}$, $\mathrm{div}$,
+$\mathrm{grad}_D$ und $\mathrm{rot}$ besitzen direkte Analoga zu den
+klassischen Differentialoperatoren der Vektoranalysis.
+Dies führt zur Formulierung eines diskreten Gegenstücks des de-Rham-Komplexes.
+\\
+\begin{theorem}[Diskreter de-Rham-Komplex]\label{thm:derham}
+	Sei $G$ ein planares Netz.
+	Dann sind die folgenden Sequenzen exakt:
 	\begin{equation} \label{eq:derham1}
-		\mathbb{R}\longrightarrow \mathfrak{E}(G) 
-		\overset{\mathrm{grad}}{\longrightarrow} \mathfrak{K}(G) 
-		\overset{\mathrm{rot}}{\longrightarrow} \mathfrak{F}(G)/\mathbb{R} 
+		\mathbb{R}\longrightarrow \mathfrak{E}(G)
+		\overset{\mathrm{grad}}{\longrightarrow} \mathfrak{K}(G)
+		\overset{\mathrm{rot}}{\longrightarrow} \mathfrak{F}(G)/\mathbb{R}
 		\longrightarrow 0,
 	\end{equation}
 	\begin{equation} \label{eq:derham2}
-		\mathbb{R}\longrightarrow \mathfrak{F}(G) 
-		\overset{\mathrm{grad}_D}{\longrightarrow} \mathfrak{K}(G) 
-		\overset{\mathrm{div}}{\longrightarrow} \mathfrak{E}(G)/\mathbb{R} 
+		\mathbb{R}\longrightarrow \mathfrak{F}(G)
+		\overset{\mathrm{grad}_D}{\longrightarrow} \mathfrak{K}(G)
+		\overset{\mathrm{div}}{\longrightarrow} \mathfrak{E}(G)/\mathbb{R}
 		\longrightarrow 0.
 	\end{equation}
-	Hierbei steht $\mathbb{R}$ jeweils für den eindimensionalen Raum der konstanten Funktionen des entsprechenden Typs.
+	Hierbei steht $\mathbb{R}$ jeweils für den eindimensionalen Raum der
+	konstanten Funktionen des entsprechenden Typs.
 \end{theorem}
 \begin{proof}[Beweis]
-	Es genügt, die Exaktheit der Sequenz \eqref{eq:derham1} zu zeigen, 
-	da \eqref{eq:derham2} durch Anwendung desselben Arguments auf den Dualgraphen folgt.\\
+	Wir zeigen zuerst die Exaktheit von \eqref{eq:derham1} und folgern
+	daraus die von \eqref{eq:derham2} über orthogonale Komplemente.\\
 	\\
-	\medskip\noindent
-	\textbf{1. Schritt:} $\ker(\mathrm{grad})$ besteht aus konstanten Funktionen.  
-	Angenommen $f\in\mathfrak{E}(G)$ mit $\mathrm{grad}(f)=0$. 
-	Dann gilt $f(p(e))=f(q(e))$ für alle Kanten $e\in E$. 
-	Da $G$ zusammenhängend ist, folgt, dass $f$ konstant ist.  \\
+	\textbf{1. Schritt:} $\ker(\mathrm{grad})$ besteht aus den konstanten
+	Funktionen.
+	Sei $u\in\mathfrak{E}(G)$ mit $\mathrm{grad}(u)=0$. Dann gilt
+	$u(p(e))=u(q(e))$ für alle $e\in E$. Da $G$ zusammenhängend ist, ist
+	$u$ konstant.\\
 	\\
-	\medskip\noindent
-	\textbf{2. Schritt:} $ \operatorname{Bild}(\mathrm{grad}) = \ker(\mathrm{rot})$.  
-	Zunächst: Für jedes $u \in \mathfrak{E}(G)$ gilt $\mathrm{rot}(\mathrm{grad}(u))=0$.  
-	Denn entlang jedes Umlaufs hebt sich die Pfadsumme auf, da jeder Wert von $u$ 
-	genau einmal mit positivem und einmal mit negativem Vorzeichen auftritt.  
-	Umgekehrt: Sei $f \in \ker(\mathrm{rot})$. 
-	Dann folgt wegen der Planarität aus Satz~\ref{pfadunab}, dass die Pfadsummen zwischen zwei Ecken nur vom Start- und Endpunkt abhängen, nicht von der Wahl des Pfades. 
-	Definiere nun $F\in \mathfrak{E}(G)$ durch 
+	\textbf{2. Schritt:} $\operatorname{Bild}(\mathrm{grad})=\ker(\mathrm{rot})$.
+	Nach Lemma~\ref{lem:rot_pfadsumme} ist $\mathrm{rot}\circ\mathrm{grad}=0$,
+	also $\operatorname{Bild}(\mathrm{grad})\subseteq\ker(\mathrm{rot})$.
+	Umgekehrt besitzt jedes $v\in\ker(\mathrm{rot})$ nach
+	Lemma~\ref{lem:stammfunktion} eine Stammfunktion $u$ mit
+	$\mathrm{grad}(u)=v$. Nur an dieser Stelle geht die Planarität ein.\\
+	\\
+	\textbf{3. Schritt:} $\operatorname{Bild}(\mathrm{rot})$ ist das
+	orthogonale Komplement der konstanten Flächenfunktionen.
+	Wegen $\mathrm{rot}=-\mathrm{grad}_D^{\mathsf T}$ ist
+	$\operatorname{Bild}(\mathrm{rot})=\ker(\mathrm{grad}_D)^{\perp}$.
+	Sei $f\in\ker(\mathrm{grad}_D)$. Dann gilt $f(p_D(e))=f(q_D(e))$ für
+	alle $e\in E$. Da $G^D$ nach Satz~\ref{satz: 1.1} zusammenhängend ist,
+	ist $f$ konstant. Also besteht $\ker(\mathrm{grad}_D)$ aus den
+	konstanten Flächenfunktionen.
+	Folglich ist $\mathrm{rot}$ als Abbildung nach
+	$\mathfrak{F}(G)/\mathbb{R}$ surjektiv. Ist $\mathrm{rot}(v)$
+	konstant, so ist $\mathrm{rot}(v)=0$, denn $\mathrm{rot}(v)$ ist
+	orthogonal zu den Konstanten. Mit dem 2. Schritt ist
+	\eqref{eq:derham1} daher auch bei $\mathfrak{K}(G)$ exakt.\\
+	\\
+	\textbf{4. Schritt:} Exaktheit von \eqref{eq:derham2}.
+	Nach dem 3. Schritt besteht $\ker(\mathrm{grad}_D)$ aus den
+	Konstanten. Wegen $\mathrm{div}=-\mathrm{grad}^{\mathsf T}$,
+	$\mathrm{rot}=-\mathrm{grad}_D^{\mathsf T}$ und dem 2. Schritt gilt
 	\[
-	F(x) = \text{Pfadsumme von einer fixen Ecke $x_0$ nach $x$},
+	\ker(\mathrm{div})
+	=\operatorname{Bild}(\mathrm{grad})^{\perp}
+	=\ker(\mathrm{rot})^{\perp}
+	=\operatorname{Bild}(\mathrm{rot}^{\mathsf T})
+	=\operatorname{Bild}(\mathrm{grad}_D).
 	\]
-	die wohldefiniert ist. Dann gilt $\mathrm{grad}(F)=f$.  \\
-	\\
-	\medskip\noindent
-	\textbf{3. Schritt:} $ \operatorname{Bild}(\mathrm{rot})$ ist das orthogonale Komplement der konstanten Flächenfunktionen.  
-	Dies folgt unmittelbar aus dem adjungierten Zusammenhang $\mathrm{div} = -\mathrm{grad}^{\mathsf T}$: 
-	das Bild von $\mathrm{rot}$ besteht genau aus den Flächenfunktionen mit verschwindendem Skalarprodukt 
-	gegenüber allen Konstanten, also aus dem Unterraum $\{g\in \mathfrak{F}(G): \langle g, \mathbf{1}_F\rangle_{\mathfrak{F}} =0\}$.\\
-	\\
-	\medskip
-	Damit ist die Exaktheit der Sequenz \eqref{eq:derham1} gezeigt,
-	und damit auch des gesamten diskreten de Rham-Komplexes.
+	Nach dem 1. Schritt ist
+	$\operatorname{Bild}(\mathrm{div})=\ker(\mathrm{grad})^{\perp}$ das
+	orthogonale Komplement der konstanten Eckenfunktionen. Wie im
+	3. Schritt folgen daraus die Surjektivität nach
+	$\mathfrak{E}(G)/\mathbb{R}$ und die Exaktheit bei $\mathfrak{K}(G)$.
 \end{proof}
-
 \begin{remark}
-	Die beiden Sequenzen \eqref{eq:derham1} und \eqref{eq:derham2} 
-	sind das diskrete Analogon zu den exakten Sequenzen
+	Die Sequenz \eqref{eq:derham1} ist das diskrete Analogon des
+	de-Rham-Komplexes der Sphäre
 	\[
-	\mathbb{R}\to C^\infty(M)\xrightarrow{d}\Omega^1(M)\xrightarrow{d}\Omega^2(M)\to 0
+	\mathbb{R}\to C^\infty(S^2)\xrightarrow{d}\Omega^1(S^2)
+	\xrightarrow{d}\Omega^2(S^2)\xrightarrow{\int}\mathbb{R}\to 0.
 	\]
-	für eine Fläche $M$.  
-	Im Diskreten nehmen die Räume $\mathfrak{E}(G)$, $\mathfrak{K}(G)$ und $\mathfrak{F}(G)$ 
-	die Rolle der 0‑, 1‑ und 2‑Formen ein, und die Operatoren 
-	$\mathrm{grad}$, $\mathrm{div}$, $\mathrm{grad}_D$ und $\mathrm{rot}$ 
-	entsprechen den äußeren Ableitungen im klassischen de Rham-Komplex.
+	Die Räume $\mathfrak{E}(G)$, $\mathfrak{K}(G)$ und $\mathfrak{F}(G)$
+	übernehmen die Rolle der 0-, 1- und 2-Formen, und $\mathrm{grad}$ und
+	$\mathrm{rot}$ entsprechen der äußeren Ableitung $d$. Der Quotient nach
+	$\mathbb{R}$ ersetzt das Integral, denn auf einer geschlossenen Fläche
+	verschwindet das Integral jeder exakten 2-Form. Die Sequenz
+	\eqref{eq:derham2} ist das Hodge-duale Gegenstück. Dort entsprechen
+	$\mathrm{grad}_D$ und $\mathrm{div}$ bis auf das Vorzeichen dem
+	Kodifferential $\delta=\pm{\star}d{\star}$.
 \end{remark}
 \noindent
-Ein weiteres zentrales Theorem der Vektoranalysis folgt unmittelbar aus dem diskreten de Rham-Komplex.
-\begin{corollary}[Helmholtz-Zerlegung]\label{eq:helmoltz}
-	Sei \(G\) ein planares Netz. Dann gilt:
+Ein weiteres zentrales Theorem der Vektoranalysis folgt unmittelbar aus
+dem diskreten de-Rham-Komplex.
+\\
+\begin{corollary}[Helmholtz-Zerlegung]\label{kor:helmholtz}
+	Sei \(G\) ein planares Netz. Dann ist \(\mathfrak{K}(G)\) die orthogonale
+	Summe
 	\[
-	\mathfrak{K}(G) =  \operatorname{Bild}(\mathrm{grad}) \oplus  \operatorname{Bild}(\mathrm{grad}_D).
+	\mathfrak{K}(G) = \operatorname{Bild}(\mathrm{grad}) \oplus
+	\operatorname{Bild}(\mathrm{grad}_D).
 	\]
 \end{corollary}
 \begin{proof}
-	Wegen dem diskreten de Rham-Komplex gilt:
+	Nach Theorem~\ref{thm:derham} ist
+	\(\ker(\mathrm{rot}) = \operatorname{Bild}(\mathrm{grad})\). Für jede
+	lineare Abbildung \(T\) gilt
+	\(\ker(T)^\perp = \operatorname{Bild}(T^{\mathsf T})\). Mit
+	\(\mathrm{rot}=-\mathrm{grad}_D^{\mathsf T}\) folgt
 	\[
-	\ker(\mathrm{rot}) =  \operatorname{Bild}(\mathrm{grad}).
+	\operatorname{Bild}(\mathrm{grad})^\perp
+	= \ker(\mathrm{rot})^\perp
+	= \operatorname{Bild}(\mathrm{rot}^{\mathsf T})
+	= \operatorname{Bild}(\mathrm{grad}_D),
 	\]
-	Mit der Hilbertraum-Zerlegung
-	\[
-	\mathfrak{K}(G) = \ker(\mathrm{rot}) \oplus \ker(\mathrm{rot})^\perp,
-	\]
-	und der linearen Algebra-Identität
-	\[
-	\ker(A)^\perp =  \operatorname{Bild}(A^{\mathsf T})
-	\]
-	folgt unmittelbar die Helmholtz-Zerlegung:
-	\[
-	\mathfrak{K}(G) =  \operatorname{Bild}(\mathrm{grad}) \oplus  \operatorname{Bild}(\mathrm{grad}_D).
-	\]
+	und damit
+	\(\mathfrak{K}(G) = \operatorname{Bild}(\mathrm{grad}) \oplus
+	\operatorname{Bild}(\mathrm{grad}_D)\).
 \end{proof}
 \noindent
-Bisher haben wir in diesem Kapitel nur kombinatorische Strukturen betrachtet, aber metrische Netze lassen sich mit Gradient, Divergenz und Rotation ausstatten, die mit der metrischen Struktur verträglich sind. 
+Bisher haben wir in diesem Abschnitt nur kombinatorische Strukturen
+betrachtet. Metrische Netze lassen sich aber mit Gradient, Divergenz und
+Rotation ausstatten, die mit der metrischen Struktur verträglich sind.
+\\
 \begin{definition}
-	Sei $G=(V,E,F,p,q,h,h_D)$ ein metrisches Netz, $\mathfrak{E}$ $\mathfrak{K}$ und $\mathfrak{F}$ die Eckfunktionen, Kantenfunktionen und Flächenfunktionen auf $G$, dann definieren wir die metrischen Skalarprodukte:
+	Sei $G=(V,E,F,p,q,h,h_D)$ ein metrisches Netz. Wir fassen $r$, $r_D$,
+	$\mathbb{A}$ und $\mathbb{A}_D$ als Multiplikationsoperatoren auf und
+	definieren die metrischen Skalarprodukte
 	\begin{align}
-		\langle g, h \rangle_{\lambda\mathfrak{E}} &= \langle u, \mathbb{A}_Dv \rangle_{\mathfrak{K}}\\
-		\langle u, v \rangle_{\lambda\mathfrak{K}} &= \langle u, r_D rv \rangle_{\mathfrak{K}}\\
-		\langle f, g \rangle_{\lambda\mathfrak{F}} &= \langle u, \mathbb{A}v \rangle_{\mathfrak{F}}
+		\langle u_1, u_2 \rangle_{\lambda\mathfrak{E}}
+		&= \langle u_1, \mathbb{A}_D u_2 \rangle_{\mathfrak{E}},\\
+		\langle v_1, v_2 \rangle_{\lambda\mathfrak{K}}
+		&= \langle v_1, r_D r\, v_2 \rangle_{\mathfrak{K}},\\
+		\langle f_1, f_2 \rangle_{\lambda\mathfrak{F}}
+		&= \langle f_1, \mathbb{A} f_2 \rangle_{\mathfrak{F}}
 	\end{align}
-	für alle $g,h\in\mathfrak{E}$, $u,v\in\mathfrak{K}$ und $f,g\in\mathfrak{F}$.
+	für $u_1,u_2\in\mathfrak{E}(G)$, $v_1,v_2\in\mathfrak{K}(G)$ und
+	$f_1,f_2\in\mathfrak{F}(G)$, sowie die metrischen Operatoren
+	\[
+	\mathrm{grad}_\lambda = r^{-1}\mathrm{grad},\qquad
+	\mathrm{div}_\lambda = \mathbb{A}_D^{-1}\,\mathrm{div}\, r_D,\qquad
+	\mathrm{grad}_{D,\lambda} = r_D^{-1}\mathrm{grad}_D,\qquad
+	\mathrm{rot}_\lambda = \mathbb{A}^{-1}\,\mathrm{rot}\, r.
+	\]
 \end{definition}
-\begin{proposition}\label{prop:metr_adj}
-	Sei $G=(V,E,F,p,q,h,h_D)$ ein metrisches Netz, dann gilt
+\noindent
+$\mathrm{grad}_\lambda(u)(e)$ ist der Differenzenquotient von $u$ längs
+der Kante $e$ der Länge $r(e)$. $\mathrm{div}_\lambda(v)(x)$ ist der Fluss
+von $v$ durch den Rand der dualen Zelle um $x$, wobei durch jede duale
+Kante der Fluss $r_D(e)\,v(e)$ tritt, geteilt durch deren Fläche
+$\mathbb{A}_D(x)$. Ebenso ist $\mathrm{rot}_\lambda(v)(A)$ die Zirkulation
+von $v$ um $A$, mit Kantenlängen gewichtet, geteilt durch die Fläche
+$\mathbb{A}(A)$. Das sind genau die Integraldefinitionen der klassischen
+Operatoren.
+\\
+\\
+Für eine lineare Abbildung \(T\) zwischen zwei der Räume
+\(\mathfrak{E}(G)\), \(\mathfrak{K}(G)\) und \(\mathfrak{F}(G)\) bezeichne
+\(T\Tl\) die Transponierte bezüglich der metrischen Skalarprodukte, also
+die Abbildung mit
 \[
-	\frac{\mathrm{div}r_D}{\mathbb{A}_D} = - r^{-1}\mathrm{grad}^{\mathsf T}
+\langle Tx, y\rangle_{\lambda} = \langle x, T\Tl y\rangle_{\lambda}
 \]
+für alle \(x\) und \(y\), wobei jeweils das metrische Skalarprodukt des
+passenden Raumes gemeint ist. Für \(T\colon\mathfrak{E}(G)\to\mathfrak{K}(G)\)
+ist zum Beispiel \(T\Tl = \mathbb{A}_D^{-1}\,T^{\mathsf T}\,r_D r\). Bei
+komplexen Räumen ist \(T\Tl\) die Adjungierte, und für reelle \(T\) stimmt
+das mit der Transponierten überein.
+\\
+\begin{proposition}\label{prop:metr_adj}
+	Sei $G$ ein metrisches Netz. Dann gilt
+	\[
+	\mathrm{grad}_\lambda\Tl = -\,\mathrm{div}_\lambda,
+	\qquad
+	\mathrm{grad}_{D,\lambda}\Tl = -\,\mathrm{rot}_\lambda.
+	\]
 \end{proposition}
 \begin{proof}
-	Sie $u\in (\mathfrak{E}, \langle ., . \rangle_{\lambda\mathfrak{E}})$ und $v\in (\mathfrak{K}, \langle ., . \rangle_{\lambda\mathfrak{K}})$
+	Seien $u\in\mathfrak{E}(G)$ und $v\in\mathfrak{K}(G)$. Da die
+	Multiplikationsoperatoren reell und diagonal sind, gilt mit
+	$\mathrm{div}=-\mathrm{grad}^{\mathsf T}$
 	\[
-	\langle r^{-1}\mathrm{grad}u, v \rangle_{\lambda\mathfrak{K}} = \langle r_D\mathrm{grad}u, v \rangle_{\mathfrak{K}}= -\langle u, \mathbb{A}_D\frac{\mathrm{div}r_D}{\mathbb{A}_D}v \rangle_{\mathfrak{E}}
+	\langle \mathrm{grad}_\lambda u, v \rangle_{\lambda\mathfrak{K}}
+	= \langle \mathrm{grad}\,u, r_D v \rangle_{\mathfrak{K}}
+	= -\langle u, \mathrm{div}\, r_D v \rangle_{\mathfrak{E}}
+	= -\langle u, \mathrm{div}_\lambda v \rangle_{\lambda\mathfrak{E}}.
+	\]
+	Ebenso folgt für $f\in\mathfrak{F}(G)$ mit
+	$\mathrm{rot}=-\mathrm{grad}_D^{\mathsf T}$
+	\[
+	\langle \mathrm{grad}_{D,\lambda} f, v \rangle_{\lambda\mathfrak{K}}
+	= \langle \mathrm{grad}_D f, r v \rangle_{\mathfrak{K}}
+	= -\langle f, \mathrm{rot}\, r v \rangle_{\mathfrak{F}}
+	= -\langle f, \mathrm{rot}_\lambda v \rangle_{\lambda\mathfrak{F}}.
+	\qedhere
 	\]
 \end{proof}
 \begin{remark}
-	Das de Rham-Komplex-Theorem und der Stokes-Satz für metrische Netze sind ähnlich einfache Übungen. 
-	Zum Abschluss zeigen wir noch das metrische Helmholtz-Theorem.
+	Der de-Rham-Satz und der Satz von Stokes übertragen sich ebenso einfach
+	auf metrische Netze. Zum Abschluss zeigen wir noch die metrische
+	Helmholtz-Zerlegung.
 \end{remark}
-
-\begin{corollary}[Metrische Helmholtz-Zerlegung]\label{cor:metrisch_helmholtz}
-	Sei \(G\) ein planares metrisches Netz. Dann gilt die orthogonale Zerlegung:
+\begin{corollary}[Metrische Helmholtz-Zerlegung]\label{kor:metrisch_helmholtz}
+	Sei \(G\) ein planares metrisches Netz. Dann ist \(\mathfrak{K}(G)\)
+	bezüglich \(\langle\cdot,\cdot\rangle_{\lambda\mathfrak{K}}\) die
+	orthogonale Summe
 	\[
-	\mathfrak{K}(G) = \operatorname{Bild}\!\left(\frac{1}{r}\operatorname{grad}\right) 
-	\oplus \operatorname{Bild}\!\left(\frac{1}{r_D}\operatorname{grad}_D\right),
+	\mathfrak{K}(G) = \operatorname{Bild}(\mathrm{grad}_\lambda)
+	\oplus \operatorname{Bild}(\mathrm{grad}_{D,\lambda}).
 	\]
-	wobei die Orthogonalität bezüglich des metrischen Skalarprodukts 
-	\(\langle\cdot,\cdot\rangle_{\lambda\mathfrak{K}}\) zu verstehen ist.
 \end{corollary}
-
 \begin{proof}
-	Seien \(u \in \mathfrak{E}\) und \(v \in \mathfrak{F}\). Dann gilt:
+	Für \(u \in \mathfrak{E}(G)\) und \(f \in \mathfrak{F}(G)\) gilt
 	\[
-	\left\langle \frac{1}{r}\operatorname{grad}u, \frac{1}{r_D}\operatorname{grad}_D v\right\rangle_{\lambda\mathfrak{K}}
-	= \bigl\langle\operatorname{grad}u, \operatorname{grad}_D v\bigr\rangle_{\mathfrak{K}} = 0,
+	\langle \mathrm{grad}_\lambda u, \mathrm{grad}_{D,\lambda} f
+	\rangle_{\lambda\mathfrak{K}}
+	= \langle \mathrm{grad}\,u, \mathrm{grad}_D f \rangle_{\mathfrak{K}}
+	= 0
 	\]
-	wegen der Helmholtz-Zerlegung~\ref{eq:helmoltz} für das ungewichtete Netz. 
-	Da \(r\) und \(r_D\) strikt positiv und damit invertierbar sind, bleiben die 
-	Dimensionen der Bildräume erhalten. Die Orthogonalität bezüglich 
-	\(\langle\cdot,\cdot\rangle_{\lambda\mathfrak{K}}\) folgt aus der Rechnung oben, 
-	und das Resultat ist gezeigt.
+	nach Korollar~\ref{kor:helmholtz}. Da \(r\) und \(r_D\) strikt positiv
+	und damit invertierbar sind, haben
+	\(\operatorname{Bild}(\mathrm{grad}_\lambda)\) und
+	\(\operatorname{Bild}(\mathrm{grad})\) dieselbe Dimension, ebenso
+	\(\operatorname{Bild}(\mathrm{grad}_{D,\lambda})\) und
+	\(\operatorname{Bild}(\mathrm{grad}_D)\). Nach
+	Korollar~\ref{kor:helmholtz} addieren sich diese Dimensionen zu
+	\(\dim\mathfrak{K}(G)\). Zwei orthogonale Unterräume, deren Dimensionen
+	sich zu \(\dim\mathfrak{K}(G)\) addieren, zerlegen \(\mathfrak{K}(G)\).
 \end{proof}
+\section{Beispiel: Das Tetraeder}\label{sec:tetraeder}
+Zum Abschluss des Kapitels betrachten wir ein Beispiel, das uns durch das
+ganze Buch begleiten wird: die Oberfläche eines Tetraeders.
+\\
+\\
+Die Ecken seien \(V=\{1,2,3,4\}\). Jedes Paar von Ecken ist durch eine
+Kante verbunden, und wir richten jede Kante von der kleineren zur größeren
+Nummer aus. Die Kante \(e_{ij}\) mit \(i<j\) hat also den Schaft
+\(q(e_{ij})=i\) und die Spitze \(p(e_{ij})=j\). Das Element \(A_k\) sei
+das Dreieck gegenüber der Ecke \(k\). Mit dem Umlaufsinn von außen
+betrachtet sind die Elemente die Kreisgraphen
+\[
+A_1=(2,4,3),\qquad A_2=(1,3,4),\qquad A_3=(1,4,2),\qquad A_4=(1,2,3).
+\]
+Abbildung~\ref{fig:tetraeder} zeigt die Abwicklung. Man prüft leicht nach,
+dass ein Netz vorliegt. Es ist auch planar: \(A_1,A_2,A_3,A_4\) ist ein
+Aufbau. \(A_2\) wird längs der Kante \(e_{34}\) angefügt, \(A_3\) längs des
+Pfades \((1,4,2)\), und \(A_4\) schließt die Fläche. In Übereinstimmung mit
+Folgerung~\ref{fol:euler} ist \(|V|-|E|+|F|=4-6+4=2\).
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=0.6\textwidth]{Abbildungen/tetraeder.pdf}
+	\caption{Abwicklung des Tetraeders, von außen betrachtet. Die Ecke
+		\(4\) erscheint dreimal, die Kanten \(e_{14}\), \(e_{24}\) und
+		\(e_{34}\) je zweimal. Beim Zusammenfalten werden sie verklebt.}
+	\label{fig:tetraeder}
+\end{figure}
+\\
+\\
+\textbf{Die Operatoren.} Wir ordnen die Kanten als
+\(e_{12},e_{13},e_{14},e_{23},e_{24},e_{34}\). Dann sind
+\[
+\mathrm{grad}=
+\begin{pmatrix}
+	-1 & 1 & 0 & 0\\
+	-1 & 0 & 1 & 0\\
+	-1 & 0 & 0 & 1\\
+	0 & -1 & 1 & 0\\
+	0 & -1 & 0 & 1\\
+	0 & 0 & -1 & 1
+\end{pmatrix},
+\qquad
+\mathrm{rot}=
+\begin{pmatrix}
+	0 & 0 & 0 & -1 & 1 & -1\\
+	0 & 1 & -1 & 0 & 0 & 1\\
+	-1 & 0 & 1 & 0 & -1 & 0\\
+	1 & -1 & 0 & 1 & 0 & 0
+\end{pmatrix},
+\]
+wobei die Zeilen von \(\mathrm{rot}\) zu \(A_1,\dots,A_4\) gehören. Die
+Zeile von \(A_4\) etwa liest man am Umlauf \(1\to2\to3\to1\) ab:
+\(e_{12}\) und \(e_{23}\) werden in Pfeilrichtung durchlaufen, \(e_{13}\)
+dagegen. Ferner ist \(\mathrm{div}=-\mathrm{grad}^{\mathsf T}\) und
+\(\mathrm{grad}_D=-\mathrm{rot}^{\mathsf T}\). Das duale Netz ist wieder
+ein Tetraeder, denn je zwei Elemente haben genau eine gemeinsame Kante.
+\\
+\\
+Man rechnet \(\mathrm{rot}\circ\mathrm{grad}=0\) direkt nach. Für \(A_4\)
+etwa ist
+\[
+\bigl(u(2)-u(1)\bigr)-\bigl(u(3)-u(1)\bigr)+\bigl(u(3)-u(2)\bigr)=0.
+\]
+Beide Matrizen haben Rang \(3\). Also ist
+\(\dim\operatorname{Bild}(\mathrm{grad})=3=6-3=\dim\ker(\mathrm{rot})\),
+der Kern von \(\mathrm{grad}\) besteht aus den Konstanten, und das Bild von
+\(\mathrm{rot}\) ist der dreidimensionale Raum der Flächenfunktionen mit
+Summe Null. Das ist der de-Rham-Satz für das Tetraeder. Die
+Helmholtz-Zerlegung zerlegt die sechs Dimensionen von \(\mathfrak{K}\) in
+\(3+3\).
+\\
+\\
+\textbf{Die Metrik.} Sei das Tetraeder regulär mit Kantenlänge \(a\), und
+sei \(m_A\) der Schwerpunkt des Dreiecks \(A\). Die Lote von \(m_A\) auf
+die Kanten treffen diese in ihren Mittelpunkten. Also ist
+\[
+h(e,A)=\frac{a}{2\sqrt3},\qquad h_D(e,x)=\frac a2,\qquad
+r(e)=a,\qquad r_D(e)=\frac{a}{\sqrt3},\qquad
+\mathbb{A}(A)=\frac{\sqrt3}{4}a^2
+\]
+für alle Kanten, Ecken und Elemente. Aus Symmetriegründen sind alle
+\(\mathbb{A}_D(x)\) gleich, und da die Gesamtflächen übereinstimmen, ist
+auch \(\mathbb{A}_D(x)=\frac{\sqrt3}{4}a^2\). Die duale Kante \(e^*\) läuft
+vom Schwerpunkt des einen Dreiecks zum Mittelpunkt von \(e\) und weiter zum
+Schwerpunkt des anderen. In der Kante hat sie einen Knick, und das ist
+genau der Fall, den die primal-duale Orthogonalität zulässt.
+\\
+\\
+Die metrischen Operatoren sind hier Vielfache der kombinatorischen:
+\[
+\mathrm{grad}_\lambda=\frac1a\,\mathrm{grad},\qquad
+\mathrm{div}_\lambda=\frac{4}{3a}\,\mathrm{div},\qquad
+\mathrm{grad}_{D,\lambda}=\frac{\sqrt3}{a}\,\mathrm{grad}_D,\qquad
+\mathrm{rot}_\lambda=\frac{4}{\sqrt3\,a}\,\mathrm{rot}.
+\]
+Man prüft daran leicht Proposition~\ref{prop:metr_adj} nach, etwa
+\(\mathrm{grad}_\lambda\Tl
+=\mathbb{A}_D^{-1}\,\mathrm{grad}_\lambda^{\mathsf T}\,r_D r
+=\frac{4}{3a}\,\mathrm{grad}^{\mathsf T}=-\mathrm{div}_\lambda\).
 
 \chapter{Das Poisson Problem}
 Ein klassisches Problem der Theorie elektrischer Netzwerke sowie der Elektrostatik ist das \emph{(verallgemeinerte) Poisson-Problem}. 
@@ -2171,11 +2568,61 @@ Um diese Interpretation zu untermauern untersuchen wir den Teilchenzahloperator 
 \end{proof} 
 \noindent
 Nach Hilfssatz~\ref{lem:hamilton_sum} haben wir hiermit gezeigt, dass der Hamiltonoperator des freien elektromagnetischen Feldes ein reines Punktspektrum hat
-\begin{equation}
-	\sigma(\hat{H}_{\mathrm{frei}}) = \left\{\sum_{j=1}^{|F|-1} \omega_j\left(n_j + \frac{1}{2}\right) : n \in \mathbb{N}_0^{|F|-1}\right\},
-\end{equation}
-wobei \(\{\omega_1^2, \omega_2^2, \dots, \omega_{|F|-1}^2\} = \sigma\bigl(-r\operatorname{grad}_D(\mu^{-1}\frac{\operatorname{rot}}{\mathbb{A}}r)\bigr) \setminus \{0\}\) 
-die positiven Eigenwerte von \(Q\) sind. Somit haben wir die Existenz und Eindeutigkeit 
+\begin{corollary}\label{fol:Hfrei-spektrum}
+	Sei $N=|F|-1$, seien $\omega_1,\dots,\omega_N>0$, und sei $\hat H_{\mathrm{frei}}$ mit
+	Definitionsbereich $\mathfrak D_{\mathrm{frei}}=\bigotimes_{j}\Omega_{\omega_j}$ wie in
+	Definition~\ref{def:Hfrei}. Dann ist $\hat H_{\mathrm{frei}}$ wesentlich selbstadjungiert,
+	und für den Abschluss gilt
+	\begin{equation}\label{eq:spektrum-frei}
+		\sigma(\hat H_{\mathrm{frei}})=\sigma_p(\hat H_{\mathrm{frei}})
+		=\Bigl\{\sum_{j=1}^{N}\omega_j\bigl(n_j+\tfrac12\bigr):\ n\in\mathbb N_0^{N}\Bigr\}.
+	\end{equation}
+	Die Eigenräume sind endlichdimensional, die Resolvente ist kompakt. Für
+	$\psi_0\in\mathfrak D_{\mathrm{frei}}$ besitzt die Schrödingergleichung
+	\eqref{eq:KG-Schroedinger}-artig, d.\,h. $i\psi'=\hat H_{\mathrm{frei}}\psi$, $\psi(0)=\psi_0$,
+	genau eine Lösung $\psi\in C^1(\mathbb R,\mathfrak D_{\mathrm{frei}})$.
+\end{corollary}
+\begin{proof}
+	Sei $(\varphi^{(j)}_k)_{k\in\mathbb N_0}$ die Orthonormalbasis aus Satz~\ref{thm:tz-spec} zur
+	Frequenz $\omega_j$ und $\Phi_n(q):=\prod_{j}\varphi^{(j)}_{n_j}(q_j)$.\\
+	\\
+	\emph{Basis.} Die $\Phi_n$ sind nach Fubini orthonormal und bilden eine Orthonormalbasis von
+	$L^2(\mathbb R^N,\mathbb C)=\bigotimes_jL^2(\mathbb R,\mathbb C)$ (Reed--Simon~I, Thm.~II.10).\\
+	\\
+	\emph{Eigenvektoren.} Nach Schritt~4 von Satz~\ref{thm:tz-spec} ist $\operatorname{span}\{\varphi^{(j)}_k\}_k=\Omega_{\omega_j}$,
+	also $\operatorname{span}\{\Phi_n\}=\mathfrak D_{\mathrm{frei}}$. Da $\hat h_j$ nur auf die
+	$j$-te Variable wirkt, gilt $\hat H_{\mathrm{frei}}\Phi_n=E_n\Phi_n$ mit
+	$E_n=\sum_j\omega_j(n_j+\frac12)$.\\
+	\\
+	\emph{Symmetrie.} Jedes $\hat h_j$ ist auf $\mathfrak D_{\mathrm{frei}}$ symmetrisch
+	(Satz~\ref{thm:tz-spec} in der Variablen $q_j$, die übrigen Variablen sind nach Fubini Parameter),
+	also auch die Summe.\\
+	\\
+	\emph{Wesentliche Selbstadjungiertheit.}
+	$\hat H_{\mathrm{frei}}$ ist auf $\mathfrak D_{\mathrm{frei}}$ symmetrisch, und nach dem
+	vorigen Schritt ist $\mathfrak D_{\mathrm{frei}}=\operatorname{span}\{\Phi_n:n\in\mathbb N_0^N\}$
+	für eine Orthonormalbasis $(\Phi_n)_n$ von $L^2(\mathbb R^N,\mathbb C)$ aus Eigenvektoren.
+	Ein symmetrischer Operator, dessen Definitionsbereich von einer Orthonormalbasis aus
+	Eigenvektoren aufgespannt wird, ist wesentlich selbstadjungiert
+	(Reed--Simon~I, Thm.~VIII.3: $\operatorname{Bild}(\hat H_{\mathrm{frei}}\pm i)$ enthält alle $\Phi_n$ und ist daher dicht).
+	Der Abschluss ist
+	\[
+	D=\Bigl\{\textstyle\sum_nc_n\Phi_n:\ \sum_nE_n^2|c_n|^2<\infty\Bigr\},\qquad
+	\hat H_{\mathrm{frei}}\sum_nc_n\Phi_n=\sum_nE_nc_n\Phi_n .
+	\]
+	\emph{Spektrum.} Wegen $\omega_j>0$ gilt $E_n\to\infty$ für $|n|\to\infty$, jedes Intervall
+	$[0,E]$ enthält also nur endlich viele $E_n$. Daher ist $\{E_n\}$ abgeschlossen,
+	$\sigma(\hat H_{\mathrm{frei}})=\sigma_p(\hat H_{\mathrm{frei}})=\{E_n\}$, alle Eigenräume sind
+	endlichdimensional und die Resolvente ist kompakt.\\
+	\\
+	\emph{Dynamik.} Für $\psi_0\in\mathfrak D_{\mathrm{frei}}$ ist
+	$\psi(t)=\sum_ne^{-iE_nt}\langle\Phi_n,\psi_0\rangle\Phi_n$ eine endliche Summe und löst
+	$i\psi'=\hat H_{\mathrm{frei}}\psi$. Ist $\psi$ eine beliebige Lösung, so folgt aus der Symmetrie
+	$\langle\Phi_n,\psi(t)\rangle=e^{-iE_nt}\langle\Phi_n,\psi_0\rangle$ für alle $n$, und wegen der
+	Vollständigkeit von $(\Phi_n)$ stimmt $\psi$ mit dieser Lösung überein.
+\end{proof}
+\noindent
+Somit haben wir die Existenz und Eindeutigkeit 
 von Lösungen der zugehörigen Schrödingergleichung zu beliebigen Anfangsbedingungen gezeigt.
 \\
 \\
