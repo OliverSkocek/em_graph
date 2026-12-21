@@ -28,7 +28,11 @@
 \newcommand{\R}{\mathbb{R}}
 \newcommand{\C}{\mathbb{C}}
 \newcommand{\Tl}{^{\mathsf T_\lambda}}
-
+\newcommand{\Ef}{\mathbf{e}}
+\newcommand{\Bf}{\mathbf{b}}
+\newcommand{\Jf}{\mathbf{j}}
+\newcommand{\Af}{\mathbf{a}}
+\newcommand{\Pf}{\boldsymbol\pi}
 %%%%%%%%%%% REST %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
 \usepackage[ruled,vlined]{algorithm2e}
@@ -107,23 +111,95 @@
 
 \markboth{Contents}{Contents}
 
-\vfill
 \chapter*{Einführung}
-Zu Beginn (Kapitel 1) werden zentrale Begriffe aus der Graphentheorie und der diskreten Geometrie eingeführt – insbesondere die Definitionen von planaren Graphen, Netzen und der dualen Graphstruktur. Diese baulichen Grundlagen ermöglichen es, in Kapitel 2 Funktionenräume auf Graphen ($\mathfrak{E}, \mathfrak{K}, \mathfrak{F}$) zu definieren und die diskreten Äquivalente von Gradient, Divergenz und Rotor zu konstruieren. Die algebraische Struktur dieser Operatoren wird anschließend in einem diskreten de Rham-Komplex geklärt.
+Dieses Buch entwickelt klassische und quantisierte Feldtheorien auf
+endlichen Netzen, von den Maxwell-Gleichungen bis zur skalaren
+Quantenelektrodynamik. Ein Netz ist eine Abstraktion eines Gitters: ein
+Graph, dessen Kanten sich zu Flächenelementen zusammensetzen, die eine
+geschlossene Fläche überdecken. Auf einem solchen Netz werden Felder zu
+Funktionen auf Ecken, Kanten und Elementen, Differentialoperatoren werden
+zu Matrizen, und alle Räume sind endlichdimensional. Damit lassen sich die
+Strukturen der Feldtheorie, Eichinvarianz, Erhaltungssätze, Quantisierung
+und Teilcheninterpretation, ohne analytische Hilfsmittel aus der Theorie
+der Distributionen und ohne Divergenzen streng formulieren und beweisen.
 \\
 \\
-Kapitel 3 behandelt das verallgemeinerte Poisson-Problem auf Graphen. Der hier entwickelte Netzwerkansatz mit gewichteten Laplace-Operatoren schlägt die Brücke zwischen der klassischen Theorie der Widerstandsnetzwerke und der Elektrostatik.
-\\
-\\
-In Kapitel 4 werden die diskreten Maxwell-Gleichungen auf Netzen formuliert, Energie- und Ladungserhaltungssätze hergeleitet sowie die Potentialformulierung und die zugrundeliegenden Eichtransformationen erarbeitet. Aufbauend darauf wird in der zweiten Hälfte des Kapitels die Operatorstruktur der quantisierten elektromagnetischen Felder aufgebaut, die Schrödinger-Gleichung formuliert und der Hilbertraum definiert. Zudem werden Erzeugungs- und Vernichtungsoperatoren sowie die Photoneninterpretation der Feldquanten hergeleitet.
-\\
-\\
-Kapitel 5 widmet sich der diskreten Klein-Gordon-Theorie und ihrer Quantisierung. Wir entwickeln explizit die Teilchen- bzw. Antiteilcheninterpretation des Feldes als massive Bosonen in Wechselwirkung mit dem elektromagnetischen Feld, diskutieren die Konstruktion des Ortsoperators und arbeiten die charakteristischen Unterschiede zu den Photonen heraus.
-\\
-\\
-Im abschließenden Kapitel 6 werden das elektromagnetische Feld und das komplexe Materiefeld zur skalaren Quantenelektrodynamik auf Netzen zusammengeführt. Hierbei wird der entsprechende Hilbertraum konstruiert, die Eichstruktur detailliert analysiert und die Selbstadjungiertheit des Hamiltonoperators sichergestellt.
+Das Buch richtet sich an Studierende der Mathematik und der Physik ab dem
+mittleren Studienabschnitt sowie an alle, die die mathematische Struktur
+von Eichtheorien an einem überschaubaren Modell verstehen möchten.
+Vorausgesetzt werden lineare Algebra, Grundbegriffe der Analysis und für
+die späteren Kapitel elementare Funktionalanalysis endlichdimensionaler
+und separabler Hilberträume. Physikalische Vorkenntnisse in
+Elektrodynamik und Quantenmechanik sind hilfreich, aber nicht
+erforderlich.
 
-\chapter{Diskrete Theorie der Fläche}
+\paragraph{Einordnung}
+Feldtheorien auf Gittern haben eine lange Tradition. In der
+Elementarteilchenphysik ist die Gitter-Eichtheorie seit
+Wilson~\cite{Wilson1974} und in ihrer Hamiltonschen Form seit Kogut und
+Susskind~\cite{KogutSusskind1975} ein Standardwerkzeug. In der numerischen
+Elektrodynamik verwendet man seit Yee~\cite{Yee1966} zueinander versetzte
+primale und duale Gitter, und Bossavit~\cite{Bossavit1998} hat die
+geometrische Struktur dieser Verfahren herausgearbeitet. Der diskrete
+äußere Kalkül~\cite{Hirani2003,DesbrunHiraniLeokMarsden2005} überträgt
+Differentialformen, äußere Ableitung und Hodge-Stern systematisch auf
+Zellzerlegungen. Das vorliegende Buch teilt mit diesen Ansätzen die
+Grundidee, Felder auf Ecken, Kanten und Flächen eines primalen und eines
+dualen Netzes zu verteilen. Es unterscheidet sich von ihnen in drei
+Punkten: Es arbeitet auf beliebigen, auch unregelmäßigen planaren Netzen
+mit einer frei wählbaren Metrik. Es verfolgt eine einzige Konstruktion
+von der Kombinatorik bis zur Quantenfeldtheorie. Und es führt die
+Quantisierung vollständig in endlicher Dimension durch, einschließlich der
+Selbstadjungiertheit der Hamiltonoperatoren.
+
+\paragraph{Überblick}
+Kapitel~\ref{kap:netze} führt Netze, duale Netze und metrische Netze ein.
+Planarität wird über einen schrittweisen Aufbau aus Flächenelementen
+definiert. Auf dieser Grundlage werden die Räume
+$\mathfrak{E}$, $\mathfrak{K}$ und $\mathfrak{F}$ der Ecken-, Kanten- und
+Flächenfunktionen eingeführt und die diskreten Gegenstücke von Gradient,
+Divergenz und Rotation konstruiert. Ihre algebraische Struktur wird durch
+den Satz von Stokes, einen diskreten de-Rham-Komplex und die
+Helmholtz-Zerlegung geklärt.
+\\
+\\
+Kapitel~\ref{kap:poisson} behandelt das verallgemeinerte Poisson-Problem.
+Der gewichtete Laplace-Operator verbindet die Theorie der
+Widerstandsnetzwerke mit der Elektrostatik: Auf einem metrischen Netz ist
+die zweidimensionale Elektrostatik selbst ein elektrisches Netzwerk.
+\\
+\\
+In Kapitel~\ref{kap:maxwell} werden die Maxwell-Gleichungen auf Netzen
+formuliert, Energie- und Ladungserhaltung hergeleitet sowie die
+Potentialformulierung und die Eichtransformationen erarbeitet. Darauf
+aufbauend werden die quantisierten elektromagnetischen Felder konstruiert,
+der Hilbertraum definiert und die Schrödinger-Gleichung formuliert.
+Erzeugungs- und Vernichtungsoperatoren führen zur Interpretation der
+Feldquanten als Photonen.
+\\
+\\
+Kapitel~\ref{kap:kleingordon} widmet sich der Klein-Gordon-Theorie und
+ihrer Quantisierung. Wir entwickeln die Interpretation des Feldes durch
+massive Bosonen und ihre Antiteilchen in Wechselwirkung mit dem
+elektromagnetischen Feld, diskutieren die Konstruktion eines
+Ortsoperators und arbeiten die Unterschiede zu den Photonen heraus.
+\\
+\\
+In Kapitel~\ref{kap:qed} werden das elektromagnetische Feld und das
+komplexe Materiefeld zur skalaren Quantenelektrodynamik auf Netzen
+zusammengeführt. Wir konstruieren den zugehörigen Hilbertraum, analysieren
+die Eichstruktur einschließlich des Coulomb-Terms und zeigen die
+Selbstadjungiertheit des Hamiltonoperators.
+
+\paragraph{Zum Stil}
+Ein durchgehendes Beispiel begleitet das Buch: die Oberfläche eines
+Tetraeders. An ihr lassen sich alle Konstruktionen mit kleinen Matrizen
+von Hand nachrechnen. Die Beweise sind, wo immer möglich, konstruktiv im
+Sinne von Bishop~\cite{Bishop1967,BishopBridges1985}: Existenzaussagen
+werden durch Angabe des Objekts bewiesen, und wo ein Argument nicht
+konstruktiv ist, wird darauf hingewiesen. Da alle Räume endlichdimensional
+sind, ist das meist ohne Mehraufwand möglich.
+\chapter{Diskrete Theorie der Fläche}\label{kap:netze}
 \section{Grundlagen Netze}
 In diesem Kapitel führen wir die Grundbegriffe einer diskreten Theorie von
 Flächen ein, die wir für den Rest des Buches benötigen. Unter einer Fläche
@@ -172,6 +248,7 @@ Kante die Ecke zuordnet, von der ihr Pfeil ausgeht, die
 Graphen. Da \(p\) und \(q\) die gerichtete Struktur vollständig beschreiben,
 brauchen Kanten keine Eckenpaare zu sein: Es genügt eine abstrakte Menge von
 Kanten zusammen mit \(p\) und \(q\). Wir definieren daher:
+\\
 \begin{definition}[Digraph]\label{def:digraph}
 	Ein \textbf{Digraph} ist ein Tupel \(g=(V,E,p,q)\), wobei
 	\begin{itemize}
@@ -314,6 +391,7 @@ Kantenflächenelementen bei, und man erhält die Gesamtfläche
 Wir fassen die beschriebenen Eigenschaften von Gittern nun in der Definition
 eines abstrakten Netzes zusammen. Sie bildet die Grundlage für den Rest des
 Buches.
+\\
 \begin{definition}[Netz]\label{def:netz}
 	Sei \(g=(V,E,p,q)\) ein zusammenhängender einfacher Digraph mit
 	\(|V|\ge 3\) und \(F\) eine endliche Menge von Elementen, deren
@@ -338,7 +416,6 @@ zwei Ecken höchstens eine Kante verbindet, grenzen zwei Elemente an höchstens
 einer Kante aneinander. Ein Netz beschreibt damit eine zusammenhängende,
 geschlossene, orientierte Fläche.
 \noindent
-\\
 \\
 \begin{proposition}\label{satz: 1.1}
 	Sei \(G=(V,E,F,p,q)\) ein Netz und seien \(p_D,q_D\colon E\to F\) die
@@ -1112,7 +1189,7 @@ Man prüft daran leicht Proposition~\ref{prop:metr_adj} nach, etwa
 =\mathbb{A}_D^{-1}\,\mathrm{grad}_\lambda^{\mathsf T}\,r_D r
 =\frac{4}{3a}\,\mathrm{grad}^{\mathsf T}=-\mathrm{div}_\lambda\).
 
-\chapter{Das Poisson Problem}
+\chapter{Das Poisson Problem}\label{kap:poisson}
 Ein klassisches Problem der Theorie elektrischer Netzwerke sowie der
 Elektrostatik ist das \emph{(verallgemeinerte) Poisson-Problem}. Dieses
 Problem wird hier in einigen seiner Facetten vorgestellt und mit den bisher
@@ -1454,467 +1531,937 @@ die Ströme
 An den Knoten \(1\) und \(4\) ist die Kirchhoffsche Knotenregel erfüllt,
 und die Quelle liefert insgesamt \(\tfrac{235}{53}\,\mathrm{mA}\approx
 4{,}43\,\mathrm{mA}\).
-\chapter{Die Maxwell-Gleichungen}
-\section{Grundlagen}
-Die Elektrodynamik beschreibt elektromagnetische Phänomene als durch Felder vermittelte Wechselwirkung von Materie. 
-Diese Felder gehorchen den Maxwell-Gleichungen, die im 19.~Jahrhundert von James Clerk Maxwell formuliert wurden. 
-Es handelt sich dabei um partielle Differentialgleichungen, welche die zeitliche Entwicklung elektromagnetischer Felder in Abhängigkeit von Strömen und Ladungen beschreiben. \\
 \\
-In diesem Kapitel formulieren wir ein diskretes Analogon der Maxwell-Gleichungen auf planaren metrischen Netzen. Diese Formulierung dient als Grundlage für die folgenden Kapitel, in denen wir die Quantisierung des elektromagnetischen Feldes entwickeln.  
-Wir orientieren uns dabei an einer Diskretisierung der klassischen Maxwell-Gleichungen, 
-nehmen jedoch folgende Vereinfachung vor: Anstelle der konkreten geometrischen Einbettung 
-eines Netzes verwenden wir ausschließlich die kombinatorische Struktur zusammen mit den 
+\\
+\section{Das Poisson-Problem auf metrischen Netzen}\label{sec:metr_poisson}
+Bisher haben wir das Poisson-Problem auf Digraphen mit beliebigen
+Leitwerten betrachtet. Die Elektrostatik aus der Einleitung dieses
+Kapitels verlangt dagegen eine Geometrie. Auf einem metrischen Netz liegt
+sie mit den Operatoren aus Kapitel~1 bereits vor, und es zeigt sich, dass
+beide Formulierungen zusammenfallen.
+\begin{proposition}\label{prop:metr_poisson}
+	Sei $G=(V,E,F,p,q,h,h_D)$ ein metrisches Netz, $\partial V\subseteq V$
+	und $\rho,g\in\mathfrak{E}(G)$. Eine Eckfunktion $u$ erfüllt
+	\begin{equation}\label{eq:metr_poisson}
+		-\mathrm{div}_\lambda\,\mathrm{grad}_\lambda(u)(x) = \rho(x),
+		\quad x\in V\setminus\partial V,
+		\qquad
+		u(x)=g(x), \quad x\in\partial V,
+	\end{equation}
+	genau dann, wenn $u$ das verallgemeinerte Poisson-Problem auf dem
+	Digraphen $(V,E,p,q)$ mit dem Leitwert $\kappa=r_D/r$ und der
+	Inhomogenität $f=\mathbb{A}_D\,\rho$ löst. Insbesondere gilt:
+	\begin{enumerate}
+		\item Ist $\partial V\neq\emptyset$, so besitzt
+		\eqref{eq:metr_poisson} genau eine Lösung.
+		\item Ist $\partial V=\emptyset$, so existiert eine Lösung genau
+		dann, wenn $\sum_{x\in V}\mathbb{A}_D(x)\,\rho(x)=0$ ist, und sie
+		ist bis auf eine additive Konstante eindeutig.
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	Nach Definition der metrischen Operatoren ist
+	\[
+	-\mathrm{div}_\lambda\,\mathrm{grad}_\lambda(u)
+	= -\mathbb{A}_D^{-1}\,\mathrm{div}\bigl(r_D\,r^{-1}\,\mathrm{grad}(u)\bigr)
+	= \mathbb{A}_D^{-1}\bigl(-\Delta_\kappa u\bigr)
+	\quad\text{mit } \kappa=r_D/r .
+	\]
+	Da $\mathbb{A}_D(x)>0$ ist, ist die Gleichung an der Ecke $x$
+	äquivalent zu $-\Delta_\kappa(u)(x)=\mathbb{A}_D(x)\rho(x)$. Der
+	Digraph eines Netzes ist zusammenhängend, und $\kappa$ ist positiv.
+	Also folgen 1 und 2 aus Theorem~\ref{thm:poisson}, wobei die
+	Bedingung $f\perp\mathbf 1$ dort hier
+	$\sum_{x}\mathbb{A}_D(x)\rho(x)=0$ lautet.
+\end{proof}
+\noindent
+Die Proposition hat eine anschauliche Deutung. $\mathbb{A}_D(x)\rho(x)$
+ist die Ladung in der dualen Zelle um $x$. Eine Kante $e$ verhält sich wie
+ein leitender Streifen der Länge $r(e)$ und der Breite $r_D(e)$, und ein
+solcher Streifen hat bei Flächenleitfähigkeit $1$ den Leitwert
+$r_D(e)/r(e)$. Die zweidimensionale Elektrostatik auf einem metrischen
+Netz ist also ein elektrisches Netzwerk. Teil~2 besagt, dass auf einer
+geschlossenen Fläche ohne geerdete Ecken die Gesamtladung verschwinden
+muss.
+\\
+\\
+Nach Proposition~\ref{prop:metr_adj} ist
+$-\mathrm{div}_\lambda\,\mathrm{grad}_\lambda
+=\mathrm{grad}_\lambda\Tl\,\mathrm{grad}_\lambda$. Der metrische
+Laplace-Operator ist daher symmetrisch und positiv semidefinit bezüglich
+$\langle\cdot,\cdot\rangle_{\lambda\mathfrak{E}}$, als gewöhnliche Matrix
+im Allgemeinen aber nicht symmetrisch.
+
+\paragraph{Beispiel: das Tetraeder}
+Wir setzen das Beispiel aus Abschnitt~\ref{sec:tetraeder} fort. Für das
+reguläre Tetraeder mit Kantenlänge $a$ ist $\kappa=r_D/r=1/\sqrt3$ auf
+allen Kanten. Da jede Ecke mit jeder anderen verbunden ist, folgt aus
+Proposition~\ref{prop:gew_lap}
+\[
+-\Delta_\kappa=\frac{1}{\sqrt3}\,(4I-J),
+\]
+wobei $J$ die Matrix aus lauter Einsen ist. Wir erden die Ecke $4$, also
+$\partial V=\{4\}$ und $g=0$, und bringen an der Ecke $1$ die Ladung $Q$
+an, also $\mathbb{A}_D\rho=Q\,\delta_1$. Wegen der Symmetrie ist
+$u(2)=u(3)$, und das reduzierte System für $u(1)$ und $u(2)$ lautet
+\[
+\frac{1}{\sqrt3}\bigl(3u(1)-2u(2)\bigr)=Q,
+\qquad
+\frac{1}{\sqrt3}\bigl(2u(2)-u(1)\bigr)=0 .
+\]
+Also ist
+\[
+u(1)=\frac{\sqrt3}{2}\,Q,\qquad u(2)=u(3)=\frac{\sqrt3}{4}\,Q,\qquad u(4)=0 .
+\]
+Das Ergebnis hängt nicht von der Kantenlänge $a$ ab. Das ist kein Zufall,
+denn in zwei Dimensionen sind Potentialdifferenzen unter Streckungen
+invariant.
+\\
+\\
+Ohne geerdete Ecke verlangt Teil~2 der Proposition eine Gesamtladung Null.
+Bringen wir etwa $Q$ an der Ecke $1$ und $-Q$ an der Ecke $4$ an, so ist
+$(4I-J)(\delta_1-\delta_4)=4(\delta_1-\delta_4)$, und die Lösungen sind
+\[
+u=\frac{\sqrt3}{4}\,Q\,(\delta_1-\delta_4)+c,\qquad c\in\mathbb{R}.
+\]
+Die Potentialdifferenz $u(1)-u(4)=\frac{\sqrt3}{2}Q$ ist dieselbe wie im
+geerdeten Fall, denn dort nimmt die Erde an der Ecke $4$ genau die Ladung
+$-Q$ auf.
+
+\paragraph{Ausblick}
+Bisher war alles statisch. Bewegen sich die Ladungen, so entstehen Ströme,
+diese erzeugen ein Magnetfeld, und die Felder entwickeln sich in der Zeit.
+Dafür brauchen wir die Rotation und das duale Netz, die in diesem Kapitel
+noch keine Rolle gespielt haben. Im nächsten Kapitel formulieren wir
+damit die Maxwell-Gleichungen auf metrischen Netzen.
+\chapter{Die Maxwell-Gleichungen}\label{kap:maxwell}
+\section{Grundlagen}
+Die Elektrodynamik beschreibt elektromagnetische Phänomene als durch
+Felder vermittelte Wechselwirkung von Materie. Diese Felder gehorchen den
+Maxwell-Gleichungen, die James Clerk Maxwell im 19.~Jahrhundert
+formuliert hat. Es handelt sich um partielle Differentialgleichungen, die
+die zeitliche Entwicklung elektromagnetischer Felder in Abhängigkeit von
+Strömen und Ladungen beschreiben.
+\\
+\\
+In diesem Kapitel formulieren wir ein diskretes Analogon der
+Maxwell-Gleichungen auf metrischen Netzen. Es dient als Grundlage für die
+folgenden Kapitel, in denen wir das elektromagnetische Feld quantisieren.
+Wie in Kapitel~\ref{kap:netze} verwenden wir keine Einbettung des Netzes
+in einen Raum, sondern nur seine kombinatorische Struktur und die
 metrischen Daten \(r\), \(r_D\), \(\mathbb{A}\) und \(\mathbb{A}_D\).
+Die Gleichungen schreiben sich am einfachsten mit den metrischen
+Operatoren aus Kapitel~\ref{kap:netze}. Felder bezeichnen wir mit fetten
+Buchstaben.
+\\
 \begin{definition}[Diskrete Maxwell-Gleichungen]\label{def:diskrete_maxwell}
-	Sei $G=(V,E,F,p,q,h,h_D)$ ein planares metrisches Netz.  
-	Wir wählen feste Parameter $ \epsilon: E \to \mathbb{R}_{>0}$ sowie $ \mu: F \to \mathbb{R}_{>0}$ und Anfangsdaten
+	Sei $G=(V,E,F,p,q,h,h_D)$ ein planares metrisches Netz. Wir wählen
+	feste Parameter $\epsilon: E \to \mathbb{R}_{>0}$ und
+	$\mu: F \to \mathbb{R}_{>0}$, Anfangsdaten
 	\[
-	e_0 \in \mathfrak{K}(G), 
-	\quad b_0 \in \{\mathbb{A}\}^\perp, 
-	\quad q_0 \in \mathfrak{E}(G).
+	\Ef_0 \in \mathfrak{K}(G),
+	\qquad \Bf_0 \in \mathfrak{F}(G) \text{ mit }
+	\sum_{A\in F}\mathbb{A}(A)\,\Bf_0(A)=0,
+	\qquad \rho_0 \in \mathfrak{E}(G)
 	\]
-	Weiter sei $j \in C^1(\mathbb{R}, \mathfrak{K}(G))$ eine zeitabhängige Stromfunktion.\\  
-	\\
-	Dann heißt ein Tripel
+	mit $\mathrm{div}_\lambda(\epsilon \Ef_0)=\rho_0$ sowie eine
+	zeitabhängige Stromfunktion $\Jf \in C^1(\mathbb{R}, \mathfrak{K}(G))$.
+	Ein Tripel
 	\[
-	e \in C^1(\mathbb{R},\mathfrak{K}(G)), 
-	\quad b \in C^1(\mathbb{R},\mathfrak{F}(G)), 
-	\quad q \in C^1(\mathbb{R},\mathfrak{E}(G))
+	\Ef \in C^1(\mathbb{R},\mathfrak{K}(G)),
+	\qquad \Bf \in C^1(\mathbb{R},\mathfrak{F}(G)),
+	\qquad \rho \in C^1(\mathbb{R},\mathfrak{E}(G))
 	\]
-	eine \textbf{Lösung der Maxwell-Gleichungen}, falls für alle $t\in\mathbb{R}$ gilt:
+	heißt eine \textbf{Lösung der Maxwell-Gleichungen}, falls für alle
+	$t\in\mathbb{R}$ gilt:
 	\begin{align}
-		\frac{\mathrm{div}}{\mathbb{A}_D}(r_D\epsilon e(t)) &= q(t), \label{eq:disk-gauss}\\
-		\frac{\mathrm{rot}}{\mathbb{A}}(r e(t)) &= -\, b'(t), \label{eq:disk-faraday}\\
-		-\,r_D^{-1}\mathrm{grad}_D\!\left(\tfrac{1}{\mu} b(t)\right) &= \epsilon e'(t) + j(t), \label{eq:disk-ampere} \\
-		\sum_{A\in F} b(t)(A)\mathbb{A}(A) &= 0. \label{eq:disk-magnetgauss}
+		\mathrm{div}_\lambda\bigl(\epsilon\, \Ef(t)\bigr) &= \rho(t),
+		\label{eq:disk-gauss}\\
+		\mathrm{rot}_\lambda\bigl(\Ef(t)\bigr) &= -\, \Bf'(t),
+		\label{eq:disk-faraday}\\
+		-\,\mathrm{grad}_{D,\lambda}\Bigl(\frac{1}{\mu}\, \Bf(t)\Bigr)
+		&= \epsilon\, \Ef'(t) + \Jf(t), \label{eq:disk-ampere} \\
+		\sum_{A\in F} \mathbb{A}(A)\, \Bf(t)(A) &= 0,
+		\label{eq:disk-magnetgauss}
 	\end{align}
-	sowie die Anfangsbedingungen
-	\begin{align}
-		e(0) &= e_0, &
-		b(0) &= b_0, &
-		q(0) &= q_0.
-	\end{align}
-	wobei \(e_0\) und \(q_0\) die Bedingung \(\frac{\mathrm{div}}{\mathbb{A}_D}(r_D\epsilon e_0) = q_0\) erfüllen.
+	sowie die Anfangsbedingungen $\Ef(0) = \Ef_0$, $\Bf(0) = \Bf_0$ und
+	$\rho(0) = \rho_0$.
 \end{definition}
-\begin{remark} Die Maxwellgleichunge lassen sich wie folgt zusammenfassen
+\noindent
+Ausgeschrieben ist zum Beispiel
+$\mathrm{div}_\lambda(\epsilon \Ef)=\mathbb{A}_D^{-1}\,\mathrm{div}(r_D\,\epsilon \Ef)$
+und $\mathrm{rot}_\lambda(\Ef)=\mathbb{A}^{-1}\,\mathrm{rot}(r \Ef)$. Nach
+Proposition~\ref{prop:metr_adj} ist
+$-\mathrm{grad}_{D,\lambda}=\mathrm{rot}_\lambda\Tl$. Das Ampèresche Gesetz
+lautet also
+$\mathrm{rot}_\lambda\Tl\bigl(\tfrac1\mu \Bf\bigr)=\epsilon \Ef'+\Jf$, das
+Gegenstück zu $\nabla\times H = \partial_t D + J$.
+\\
+\begin{remark}
+	Die Gleichungen haben folgende Bedeutung.
 	\begin{itemize}
-		\item \textbf{Gaußsches Gesetz} \eqref{eq:disk-gauss}: Das elektrische Feld \( e \) steht in Zusammenhang mit der elektrischen Ladungsdichte \( q \). Aus der Sicht der Flussbilanz stellt \( q \) den Nettofluss von Feldlinien aus einer Ecke dar.
-		
-		\item \textbf{Faradaysches Gesetz} \eqref{eq:disk-faraday}: Es beschreibt die zeitliche Änderung des magnetischen Feldes \( b \) in Abhängigkeit vom elektrischen Feld \( e \). Die Kantenfunktion \( r \) kann hierbei als eine Art "Länge" der Kante interpretiert werden. Die Parameter \( \epsilon \) und \( \mu \) sind der elektrische beziehungsweise der magnetische Leitwert und geben an, wie gut das Netz das Feld leitet.
-		
-		\item \textbf{Ampèresches Gesetz} \eqref{eq:disk-ampere}: Dieses Gesetz erklärt, wie sich das elektrische Feld im Zeitverlauf ändert, beeinflusst durch das magnetische Feld und den elektrischen Strom \( j \). Unter Annahme des Ohmschen Gesetzes \( j = \sigma e \) wirkt der Strom als Dämpfungsterm.
-		
-		\item \textbf{Magnetisches Gaußsches Gesetz} \eqref{eq:disk-magnetgauss}: Es besagt, dass es keine magnetischen Monopole gibt. Dieses Gesetz folgt direkt aus Faradays Gesetz, sobald die Anfangsbedingung \( b_0 \) die Bedingung \( \sum_{f \in F} b_0(f) = 0 \) bzw. äquivalent \( b_0 \in  \operatorname{Bild}(\mathrm{rot}) \) erfüllt.
+		\item \textbf{Gaußsches Gesetz} \eqref{eq:disk-gauss}: Die Ladung
+		$\mathbb{A}_D(x)\rho(x)$ in der dualen Zelle um $x$ ist gleich dem
+		Fluss von $\epsilon \Ef$ durch deren Rand. Dabei tritt durch die
+		duale Kante zu $e$ der Fluss $r_D(e)\,\epsilon(e)\,\Ef(e)$.
+		\item \textbf{Faradaysches Gesetz} \eqref{eq:disk-faraday}: Die
+		Zirkulation von $\Ef$ um ein Element $A$, also die Summe von
+		$r(e)\,\Ef(e)$ im Umlaufsinn, ist gleich der negativen zeitlichen
+		Änderung des magnetischen Flusses $\mathbb{A}(A)\,\Bf(A)$ durch
+		$A$.
+		\item \textbf{Ampèresches Gesetz} \eqref{eq:disk-ampere}: Das
+		elektrische Feld ändert sich unter dem Einfluss des magnetischen
+		Feldes und des Stromes $\Jf$. Die Parameter $\epsilon$ und $\mu$
+		sind die Permittivität und die Permeabilität. Gilt das Ohmsche
+		Gesetz $\Jf = \sigma \Ef$ mit einer Leitfähigkeit $\sigma\ge0$, so
+		wirkt der Strom als Dämpfung.
+		\item \textbf{Magnetisches Gaußsches Gesetz}
+		\eqref{eq:disk-magnetgauss}: Es gibt keine magnetischen Monopole.
+		Das Gesetz folgt aus dem Faradayschen Gesetz und der Bedingung an
+		$\Bf_0$, denn nach dem Satz von Stokes für $S=F$ ist
+		$\sum_{A\in F}\mathrm{rot}(v)(A)=0$ für jedes $v$, und daher
+		\[
+		\frac{d}{dt}\sum_{A\in F}\mathbb{A}(A)\,\Bf(t)(A)
+		= -\sum_{A\in F}\mathrm{rot}\bigl(r\,\Ef(t)\bigr)(A) = 0 .
+		\]
+		Nach dem de-Rham-Satz ist die Bedingung äquivalent zu
+		$\Bf_0\in\operatorname{Bild}(\mathrm{rot}_\lambda)$.
 	\end{itemize}
 \end{remark}
 \noindent
-Eine direkte Konsequenz der Maxwellgleichungen sind die Erhaltungssätze der elektrischen Energie und der elektrischen Ladung. Die Energie teilt sich in magnetische und elektrische Energie, die über die Zeit ineinander umgewandelt werden.
-\begin{proposition}[Energieerhaltung]\label{thm:Energieerhaltung}
-	Sei $G$ ein planares metrisches Netz mit den Parametern $ \epsilon: E \to \mathbb{R}_{>0}$, $ \mu: F \to \mathbb{R}_{>0}$  
-	und seien $e(t)$ und $b(t)$ Lösungen der Maxwell-Gleichungen ohne Stromfluss, also $j \equiv 0$.  
-	Die Energie des Systems sei definiert als
+Eine direkte Konsequenz der Maxwell-Gleichungen sind die Erhaltungssätze
+für die elektromagnetische Energie und die elektrische Ladung. Die Energie
+setzt sich aus einem elektrischen und einem magnetischen Anteil zusammen,
+die im Lauf der Zeit ineinander umgewandelt werden.
+\begin{proposition}[Energiebilanz]\label{prop:energie}
+	Sei $G$ ein metrisches Netz mit Parametern
+	$\epsilon: E \to \mathbb{R}_{>0}$ und $\mu: F \to \mathbb{R}_{>0}$, und
+	seien $\Ef$, $\Bf$ reellwertige Lösungen der Maxwell-Gleichungen zum
+	Strom $\Jf$. Die Energie des Feldes sei
+	\begin{align*}
+		W(t) &= \frac{1}{2}\Bigl(
+		\bigl\langle \Ef(t), \epsilon\,\Ef(t)\bigr\rangle_{\lambda\mathfrak{K}}
+		+\bigl\langle \Bf(t), \mu^{-1}\Bf(t)\bigr\rangle_{\lambda\mathfrak{F}}
+		\Bigr)\\
+		&= \frac{1}{2}\sum_{k \in E} \epsilon(k)\,\Ef(t)(k)^2\,r(k)\,r_D(k)
+		+ \frac{1}{2}\sum_{A \in F} \frac{\Bf(t)(A)^2}{\mu(A)}\,\mathbb{A}(A).
+	\end{align*}
+	Dann gilt
 	\[
-	E(t) = \frac{1}{2} \left(\sum_{A \in F} \frac{b(A,t)^2}{\mu(A)}\mathbb{A}(A) + \sum_{k \in E} \epsilon(k) e(k,t)^2r_D(k)r(k)\right).
+	\frac{d}{dt} W(t) = -\bigl\langle \Ef(t), \Jf(t)\bigr\rangle_{\lambda\mathfrak{K}} .
 	\]
-	Dann ist $E(t)$ zeitlich konstant, also gilt
-	\[
-	\frac{d}{dt} E(t) = 0.
-	\]
+	Insbesondere ist die Energie im stromlosen Fall $\Jf \equiv 0$
+	zeitlich konstant.
 \end{proposition}
 \begin{proof}
-	Wir berechnen die Ableitung der Magnetfeldenergie:
+	Da $\epsilon$ und $\mu$ reell und diagonal sind und die Felder reell,
+	ist
 	\[
-	\frac{d}{dt} \sum_{A \in F} \frac{b(A)^2}{\mu(A)}\mathbb{A}(A)  = 2 \sum_{A \in F} \frac{b(A) b'(A)}{\mu(A)}\mathbb{A}(A)  
-	= 2 \left\langle b/\mu, \mathbb{A} b' \right\rangle_{\mathfrak{F}}.
+	\frac{d}{dt} W
+	= \langle \Ef, \epsilon\,\Ef' \rangle_{\lambda\mathfrak{K}}
+	+ \langle \mu^{-1}\Bf, \Bf' \rangle_{\lambda\mathfrak{F}} .
 	\]
-	Unter Verwendung von Gleichung \eqref{eq:disk-faraday} gilt
-	\[
-	b'  = -\frac{\mathrm{rot}}{\mathbb{A}}(r e),
-	\]
-	woraus folgt
-	\[
-	\frac{d}{dt} \sum_{A \in F} \frac{b(A)^2}{\mu(A)}\mathbb{A}(A) = - 2 \langle b/\mu, \mathrm{rot}(r e) \rangle_{\mathfrak{F}}.
-	\]
-	Durch Adjunktion und Satz~\ref{prop:adj_div_grad} gilt
-	\[
-	\langle b/\mu, \mathrm{rot}(r e) \rangle_{\mathfrak{F}} = -\langle r \mathrm{grad}_D (b/\mu), e \rangle_{\mathfrak{K}}=-\langle r_D^{-1} \mathrm{grad}_D (b/\mu), rr_De \rangle_{\mathfrak{K}},
-	\]
-	Analog berechnen wir die zeitliche Ableitung der elektrischen Energie:
-	\[
-	\frac{d}{dt} \sum_{k \in E} \epsilon(k) e(k)^2r_D(k)r(k) = 2 \sum_{k \in E} \epsilon(k) e(k) e'(k)r_D(k)r(k) = 2 \langle \epsilon e, rr_De' \rangle_{\mathfrak{K}}.
-	\]
-	Mit Gleichung \eqref{eq:disk-ampere} erhalten wir
-	\[
-	e' = - r_D^{-1} \mathrm{grad}_D \left(\frac{b}{\mu}\right) / \epsilon - j / \epsilon,
-	\]
-	daher
-	\[
-	\frac{d}{dt} \sum_{k \in E} \epsilon(k) e(k)^2r_D(k)r(k) = - 2 \langle rr_De, r_D^{-1} \mathrm{grad}_D (b/\mu) \rangle_{\mathfrak{K}} - 2\langle rr_De, j\rangle_{\mathfrak{K}}.
-	\]
-	Nachdem das reele Skalarprodukt symmetrisch ist heben sich die Ableitungen der Feldenergien gegenseitig auf und einzig der Beitrag des Stroms 
-	 \(j\) verbleibt
-	\[
-	\frac{d}{dt} E(t) = -\langle rr_De, j\rangle_{\mathfrak{K}}.
-	\]
-	Insbesondere bedeutet dies im stromlosen Fall \(j=0\), dass die Energie erhalten bleibt:
+	Nach dem Ampèreschen Gesetz in der Form
+	$\epsilon\,\Ef' = \mathrm{rot}_\lambda\Tl(\mu^{-1}\Bf) - \Jf$ und dem
+	Faradayschen Gesetz $\Bf' = -\mathrm{rot}_\lambda(\Ef)$ folgt
+	\begin{align*}
+		\frac{d}{dt} W
+		&= \langle \mathrm{rot}_\lambda \Ef, \mu^{-1}\Bf \rangle_{\lambda\mathfrak{F}}
+		- \langle \Ef, \Jf \rangle_{\lambda\mathfrak{K}}
+		- \langle \mu^{-1}\Bf, \mathrm{rot}_\lambda \Ef \rangle_{\lambda\mathfrak{F}}\\
+		&= - \langle \Ef, \Jf \rangle_{\lambda\mathfrak{K}} .
+	\end{align*}
+	Der erste und der dritte Term heben sich auf, da das reelle
+	Skalarprodukt symmetrisch ist.
+\end{proof}
+\noindent
+Der Term $\langle \Ef, \Jf\rangle_{\lambda\mathfrak{K}}$ ist die Leistung,
+die das Feld an den Ladungsträgern verrichtet. Gilt das Ohmsche Gesetz
+$\Jf=\sigma\Ef$ mit $\sigma\ge0$, so ist
+$\frac{d}{dt}W=-\langle \Ef,\sigma\Ef\rangle_{\lambda\mathfrak{K}}\le 0$,
+und die Feldenergie wird als Joulesche Wärme abgegeben.
+\\
+\\
+Das Gewicht $r(k)\,r_D(k)$ in der elektrischen Energie ist doppelt so
+groß wie die Fläche des Kantenflächenelements. Das ist kein Fehler: Die
+Kantenfunktion $\Ef$ trägt auf jeder Kante nur die Komponente des Feldes
+längs der Kante, während $|E|^2$ im Kontinuum beide Komponenten enthält.
+Für ein konstantes Feld auf einem Quadratgitter mit Gitterweite $h$ ergibt
+$\sum_k r(k)\,r_D(k)\,\Ef(k)^2$ genau $h^2\,|E|^2$ pro Gitterzelle.
+\\
+\\
+Faradaysches und Ampèresches Gesetz bestimmen die zeitliche Entwicklung
+der Felder. Die beiden Gaußschen Gesetze sind dagegen Nebenbedingungen.
+Die folgende Proposition zeigt, dass sie erhalten bleiben, sobald sie zur
+Zeit \(0\) gelten, und dass dies genau dann der Fall ist, wenn die Quellen
+die Ladung erhalten.
+\begin{proposition}[Kontinuitätsgleichung]\label{prop:kontinuitaet}
+	Sei \(G\) ein metrisches Netz, und seien \(\epsilon\), \(\mu\),
+	\(\Ef_0\), \(\Bf_0\) und \(\rho_0\) wie in
+	Definition~\ref{def:diskrete_maxwell}. Seien
+	\(\rho\in C^1(\mathbb{R},\mathfrak{E}(G))\) mit \(\rho(0)=\rho_0\) und
+	\(\Jf\in C^1(\mathbb{R},\mathfrak{K}(G))\), und erfüllen
+	\(\Ef\in C^1(\mathbb{R},\mathfrak{K}(G))\) und
+	\(\Bf\in C^1(\mathbb{R},\mathfrak{F}(G))\) das Faradaysche Gesetz
+	\eqref{eq:disk-faraday} und das Ampèresche Gesetz
+	\eqref{eq:disk-ampere} mit \(\Ef(0)=\Ef_0\) und \(\Bf(0)=\Bf_0\). Dann
+	gilt:
+	\begin{enumerate}
+		\item Das magnetische Gaußsche Gesetz \eqref{eq:disk-magnetgauss}
+		gilt für alle \(t\).
+		\item Das elektrische Gaußsche Gesetz \eqref{eq:disk-gauss} gilt
+		genau dann für alle \(t\), wenn die Quellen die
+		\textbf{Kontinuitätsgleichung}
 		\[
-	\frac{d}{dt} E(t) = 0
-	\]
-\end{proof}
-
-\begin{proposition}[Kontinuitätsgesetz]
-	Sei \(G\) ein planares metrisches Netz mit elektrischer Permittivität \( \epsilon: E \to \mathbb{R}_{>0}\) 
-	und magnetischer Permeabilität \( \mu: F \to \mathbb{R}_{>0}\).  
-	Seien 
-	\[
-	e : \mathbb{R} \to \mathfrak{K}(G), 
-	\quad b : \mathbb{R} \to \mathfrak{F}(G), 
-	\quad q : \mathbb{R} \to \mathfrak{E}(G)
-	\]
-	Lösungen der diskreten Maxwell-Gleichungen mit Stromfunktion \(j : \mathbb{R} \to \mathfrak{K}(G)\).  
-	Dann gilt das \textbf{Kontinuitätsgesetz}
-	\[
-	q'(t) \;=\; -\,\frac{\mathrm{div}}{\mathbb{A}_D}(r_D \, j(t)),
-	\]
-	welches die lokale Erhaltung der elektrischen Ladung ausdrückt. Daraus folgt insbesondere die Erhaltung der Gesamtladung:
-	\[
-	\sum_{v\in V} q'(t)(v)\mathbb{A}_D(v) \;=\; 0.
-	\]
+		\rho'(t) = -\,\mathrm{div}_\lambda\bigl(\Jf(t)\bigr)
+		\]
+		erfüllen.
+	\end{enumerate}
+	Insbesondere erfüllt jede Lösung der Maxwell-Gleichungen die
+	Kontinuitätsgleichung.
 \end{proposition}
 \begin{proof}
-	Wir beginnen mit dem Ampèreschen Gesetz \eqref{eq:disk-ampere}:
+	Nach dem Faradayschen Gesetz ist
 	\[
-	-\, r_D^{-1}\mathrm{grad}_D\!\left(\tfrac{1}{\mu} b(t)\right) \;=\; \epsilon e'(t) + j(t).
+	\Bf(t) = \Bf_0 - \int_0^t \mathrm{rot}_\lambda\bigl(\Ef(s)\bigr)\,ds ,
 	\]
-	Teilen durch \(\epsilon\) ergibt
+	und für jedes \(v\in\mathfrak{K}(G)\) ist
+	\(\sum_{A\in F}\mathbb{A}(A)\,\mathrm{rot}_\lambda(v)(A)
+	=\sum_{A\in F}\mathrm{rot}(r v)(A)=0\) nach dem Satz von Stokes für
+	\(S=F\). Also ist
+	\(\sum_{A}\mathbb{A}(A)\,\Bf(t)(A)=\sum_{A}\mathbb{A}(A)\,\Bf_0(A)=0\).
+	Das zeigt 1.
+	\\
+	\\
+	Für 2 sei
+	\(d(t)=\mathrm{div}_\lambda\bigl(\epsilon\,\Ef(t)\bigr)-\rho(t)\), also
+	\(d(0)=0\). Es ist
+	\(\mathrm{div}_\lambda\,\mathrm{grad}_{D,\lambda}
+	=\mathbb{A}_D^{-1}\,\mathrm{div}\,\mathrm{grad}_D\) und
+	\(\mathrm{div}\,\mathrm{grad}_D
+	=\mathrm{grad}^{\mathsf T}\mathrm{rot}^{\mathsf T}
+	=(\mathrm{rot}\,\mathrm{grad})^{\mathsf T}=0\). Mit dem Ampèreschen
+	Gesetz folgt
 	\[
-	-\, \epsilon^{-1}r_D^{-1}\mathrm{grad}_D\!\left(\tfrac{1}{\mu} b(t)\right) \;=\;  e'(t) + \epsilon^{-1}j(t).
+	d'(t)
+	= \mathrm{div}_\lambda\Bigl(-\mathrm{grad}_{D,\lambda}\bigl(\tfrac1\mu\Bf(t)\bigr)
+	- \Jf(t)\Bigr) - \rho'(t)
+	= -\mathrm{div}_\lambda\bigl(\Jf(t)\bigr) - \rho'(t) .
 	\]
-	Wenden wir nun den Operator \(\frac{\mathrm{div}}{\mathbb{A}_D}(r_D\epsilon\,\cdot)\) an:
-	\[
-	-\frac{\mathrm{div}}{\mathbb{A}_D}(\mathrm{grad}_D\!\left(\tfrac{1}{\mu} b(t)\right)) 
-	= \,\frac{\mathrm{div}}{\mathbb{A}_D}(r_D\epsilon e'(t)) + \frac{\mathrm{div}}{\mathbb{A}_D}(r_D j(t)).
-	\]
-	Der erste Term verschwindet aufgrund des de Rham Komplexes \(\mathrm{div}\circ \mathrm{grad}_D = 0\).  
-	Somit bleibt
-	\[
-	0=\frac{\mathrm{div}}{\mathbb{A}_D}(r_D\epsilon e'(t)) +\,\frac{\mathrm{div}}{\mathbb{A}_D}(r_D j(t)).
-	\]
-	Mit dem gaußschen Gesetz \eqref{eq:disk-gauss}, also \(\frac{\mathrm{div}}{\mathbb{A}_D}(r_D\epsilon e(t))=q(t)\), folgt
-	\[
-	q'(t) = -\,\frac{\mathrm{div}}{\mathbb{A}_D}(r_D j(t)).
-	\]
-	Schließlich ergibt die Summierung über alle Ecken
-	\[
-	\sum_{v\in V} q'(t)(v)\mathbb{A}_D(v) = - \sum_{v\in V}\frac{\mathrm{div}}{\mathbb{A}_D}(r_D j(t))(v)\mathbb{A}_D(v) = 0,
-	\]
-	da jede Kante in den Divergenztermen mit entgegengesetztem Vorzeichen erscheint. Damit ist die Erhaltung der Gesamtladung gezeigt.
+	Wegen \(d(0)=0\) ist \(d\equiv0\) genau dann, wenn \(d'\equiv0\) ist,
+	also genau dann, wenn die Kontinuitätsgleichung gilt.
 \end{proof}
+\begin{remark}
+	Die Kontinuitätsgleichung besagt, dass sich die Ladung
+	\(\mathbb{A}_D(x)\rho(x)\) in der dualen Zelle um \(x\) genau um den
+	Strom ändert, der durch deren Rand fließt. Über alle Ecken summiert
+	ergibt sich, dass die Gesamtladung
+	\(Q(t)=\sum_{x}\mathbb{A}_D(x)\rho(t)(x)\) erhalten ist. Mehr noch:
+	Wegen \(\mathrm{div}=-\mathrm{grad}^{\mathsf T}\) und
+	\(\mathrm{grad}(\mathbf 1)=0\) ist für jede Lösung des Gaußschen
+	Gesetzes
+	\[
+	Q(t)=\sum_{x\in V}\mathrm{div}\bigl(r_D\,\epsilon\,\Ef(t)\bigr)(x)
+	=-\bigl\langle \mathrm{grad}(\mathbf 1), r_D\,\epsilon\,\Ef(t)\bigr\rangle_{\mathfrak{K}}
+	=0 .
+	\]
+	Auf einer geschlossenen Fläche ist die Gesamtladung also stets Null.
+	Jede Ladung besitzt eine Gegenladung, denn die Feldlinien können nicht
+	ins Unendliche entweichen. Das entspricht der Lösbarkeitsbedingung des
+	Poisson-Problems ohne Randecken in
+	Proposition~\ref{prop:metr_poisson}.
+\end{remark}
 \noindent
-Zuerst muss sicher gestellt werden, dass die Maxwell-Gleichungen konsistent sind:
-\begin{corollary}[Kompatibilität der Anfangsdaten]
-	Sei \(G\) ein planares metrisches Netz, \(\epsilon\,\mu\, e_0\, b_0\, q_0\, \) wie in Definition~\ref{def:diskrete_maxwell}, also
-	\[
-	\sum_{A\in F} b_0(A)\mathbb{A}(A) =0, \,
-	\frac{\mathrm{div}}{\mathbb{A}_D}(r_D\epsilon e_0) = q_0
-	\]
-	und
-	\[
-	e \in C^1(\mathbb{R},\mathfrak{K}(G)), 
-	\quad b \in C^1(\mathbb{R},\mathfrak{F}(G)), 
-	\quad q \in C^1(\mathbb{R},\mathfrak{E}(G))
-	\]
-	Lösungen des Faradayschen~\ref{eq:disk-faraday} und Ampèresches Gesetz~\ref{eq:disk-ampere}, dann sind bereits die Gaußschen Gesetze
-	\[
-	\frac{\mathrm{div}}{\mathbb{A}_D}(r_D\epsilon e(t)) = q(t), \, 
-	\sum_{A\in F} b(t)(A)\mathbb{A}(A) = 0
-	\]
-	erfüllt für alle \(t\in\mathbb{R}\).
-\end{corollary}
-\begin{proof}
-	Die Aussage für das elektrische Gaußsche Gesetz folgt direkt aus der Kontinuitätsgleichung und für das magnetische Gaußsche Gesetz folgt es bereits aus dem de Rham Komplex Theorem, weil:
-	\[
-	b(t) = b_0 - \int_0^t\frac{\mathrm{rot}}{\mathbb{A}}(r e(t)) ds 
-	\]
-\end{proof}
-\noindent
-Die Maxwellgleichungen sind ein System gew\"ohnlicher linearer Differentialgleichungen und als solches gibt es keine Probleme wegen Existenz und Eindeutigkeit einer L\"osung f\"ur jeden Zeitpunkt. Bevor wir jedoch die Maxwellgleichungen l\"osen, sollen Diese noch in eine bek\"omlichere Form gebracht werden.
+Es genügt also, das Faradaysche und das Ampèresche Gesetz zu lösen. Sie
+bilden das lineare System gewöhnlicher Differentialgleichungen
+\[
+\Ef' = \epsilon^{-1}\Bigl(\mathrm{rot}_\lambda\Tl\bigl(\tfrac1\mu\Bf\bigr) - \Jf\Bigr),
+\qquad
+\Bf' = -\mathrm{rot}_\lambda(\Ef)
+\]
+mit konstanten Koeffizienten. Zu jedem stetigen Strom \(\Jf\) und allen
+Anfangswerten besitzt es eine eindeutige Lösung auf ganz \(\mathbb{R}\),
+etwa durch Variation der Konstanten mit der Matrixexponentialfunktion.
+Bevor wir die Gleichungen lösen, bringen wir sie aber in eine handlichere
+Form.
 \section{Potentialformulierung der Maxwell-Gleichungen}
-
-Analog zum kontinuierlichen Fall lassen sich die Maxwell-Gleichungen auf planaren Netzen über Potentiale ausdrücken.  
-\begin{definition} \label{def:potential_def}
-	Sei \(G\) ein planares metrisches Netz und \(r > 0\) eine Kantenfunktion auf \(G\).  
-	Dann definieren wir eine lineare Transformation 
+Analog zum kontinuierlichen Fall lassen sich die Maxwell-Gleichungen über
+Potentiale ausdrücken.
+\\
+\begin{definition}\label{def:potential_def}
+	Sei \(G\) ein metrisches Netz. Wir definieren die lineare Abbildung
 	\[
-	T : C^1(\mathbb{R}, \mathfrak{E}) \times C^1(\mathbb{R}, \mathfrak{K}) \to C^1(\mathbb{R}, \mathfrak{F}) \times C^1(\mathbb{R}, \mathfrak{K})
+	T : C^1\bigl(\mathbb{R}, \mathfrak{E}(G)\bigr) \times
+	C^2\bigl(\mathbb{R}, \mathfrak{K}(G)\bigr)
+	\to C^1\bigl(\mathbb{R}, \mathfrak{F}(G)\bigr) \times
+	C^1\bigl(\mathbb{R}, \mathfrak{K}(G)\bigr)
 	\]
 	durch
-	\begin{equation}
-		T \begin{pmatrix} \phi(t) \\ a(t) \end{pmatrix}
+	\begin{equation}\label{eq:potentiale}
+		T \begin{pmatrix} \phi \\ \Af \end{pmatrix}
 		= \begin{pmatrix}
-			\frac{\mathrm{rot}}{\mathbb{A}}(r a(t))  \\
-			- a'(t) - r^{-1}\, \mathrm{grad}(\phi(t))
-		\end{pmatrix}= \begin{pmatrix} b(t) \\ e(t) \end{pmatrix}\label{eq:eich_trafo}
+			\mathrm{rot}_\lambda(\Af) \\
+			-\Af' - \mathrm{grad}_\lambda(\phi)
+		\end{pmatrix}
+		= \begin{pmatrix} \Bf \\ \Ef \end{pmatrix},
 	\end{equation}
-	für alle \(t \in \mathbb{R}\). Die Funktionen \(\phi\) und \(a\) heißen \textbf{Skalarpotential} bzw. \textbf{Vektorpotential}, die über \(T\) in die Felder \(b\) und \(e\) überführt werden.
+	punktweise für alle \(t \in \mathbb{R}\). Die Funktionen \(\phi\) und
+	\(\Af\) heißen \textbf{Skalarpotential} bzw.
+	\textbf{Vektorpotential} der Felder \(\Bf\) und \(\Ef\).
 \end{definition}
 \noindent
-Es sei angemerkt, dass \(\mathrm{rot}\) nicht surjektiv ist, sondern nur Flächenfunktionen abbildet, die orthogonal zu den konstanten Funktionen sind. Diese Eigenschaft führt dazu, dass das magnetischen Gaußschen Gesetz automatisch erfüllt ist.  \\
+Ausgeschrieben ist
+\(\mathrm{rot}_\lambda(\Af)=\mathbb{A}^{-1}\,\mathrm{rot}(r\,\Af)\)
+und \(\mathrm{grad}_\lambda(\phi)=r^{-1}\,\mathrm{grad}(\phi)\). Das
+entspricht \(B=\nabla\times A\) und \(E=-\nabla\phi-\partial_t A\) im
+Kontinuum.
 \\
-Die Definition von \(b\) aus \eqref{eq:eich_trafo} führt durch Einsetzen in die Definition von \(e\) unmittelbar zum Faradayschen Gesetz. Damit sind zwei der vier Maxwellgleichungen automatisch erfüllt.  
 \\
-\\
-Das Gaußsche Gesetz in Kombination mit dem Ampèreschen Gesetz koppelt das elektrodynamische Feld an die Größen \(q\) (Ladung) und \(j\) (Strom). Diese erfüllen nach den Maxwellgleichungen das Kontinuitätsgesetz. Im Folgenden betrachten wir daher den Vereinfachungsfall, in dem \(j\) als vorgegebene zeitabhängige Funktion gegeben ist und \(q\) sich über das Gaußsche Gesetz definiert.  \\
-\\
-Daraus reduziert sich die Potentialformulierung der Maxwellgleichungen auf die Gleichung  
-\begin{equation} \label{eq:potential_ampere}
-	r_D^{-1} \mathrm{grad}_D \left(\frac{\mathrm{rot}}{\mu\mathbb{A}}\left( r a(t) \right)  \right)
-	= \epsilon \left( a''(t) + r^{-1}\, \mathrm{grad}(\phi'(t)) \right) - j(t).
-\end{equation}
-Der Vorteil dieser Darstellung liegt in der Vereinfachung des Systems sowie in der größeren Flexibilität. \\ 
-\\
-Es ist leicht zu erkennen, dass die Abbildung \(T\) nicht injektiv ist. Die Charakterisierung des Kerns von \(T\) führt uns zu den sogenannten Eichtransformationen: 
-\begin{definition}\label{def:eich}
-	Seien \(\phi, a\) Potentiale wie oben und \(\xi \in C^1(\mathbb{R}, \mathfrak{E})\).  
-	Die \textbf{Eichtransformation} \(\gamma_\xi\) ist definiert durch
-	\begin{equation}
-		\gamma_\xi \begin{pmatrix} \phi \\ a \end{pmatrix}
-		= \begin{pmatrix} \phi - \xi' \\ a + r^{-1}\, \mathrm{grad}(\xi) \end{pmatrix}.
-	\end{equation}
-\end{definition}
 \noindent
-Potenziale sind somit stets nur bis auf eine Eichtransformation eindeutig durch die Felder bestimmt.  
-\begin{proposition}
-	Sei \(T\) wie in Definition~\ref{def:potential_def}. Dann gilt
-	\[
-	\ker(T) = \left\{ \begin{pmatrix} -\xi' \\ r^{-1}\, \mathrm{grad}(\xi) \end{pmatrix} : \xi \in C^1(\mathbb{R}, \mathfrak{E}) \right\}.
-	\]
+Das Bild von \(\mathrm{rot}_\lambda\) besteht genau aus den
+Flächenfunktionen \(\Bf\) mit \(\sum_{A}\mathbb{A}(A)\Bf(A)=0\), denn nach
+dem 3.~Schritt im Beweis von Theorem~\ref{thm:derham} ist das Bild von
+\(\mathrm{rot}\) das orthogonale Komplement der Konstanten. Felder der
+Form \eqref{eq:potentiale} erfüllen daher das magnetische Gaußsche Gesetz
+automatisch. Wendet man \(\mathrm{rot}_\lambda\) auf
+\(\Ef=-\Af'-\mathrm{grad}_\lambda(\phi)\) an, so folgt wegen
+\(\mathrm{rot}_\lambda\,\mathrm{grad}_\lambda
+=\mathbb{A}^{-1}\,\mathrm{rot}\,\mathrm{grad}=0\)
+\[
+\mathrm{rot}_\lambda(\Ef) = -\,\mathrm{rot}_\lambda(\Af') = -\,\Bf' ,
+\]
+also das Faradaysche Gesetz. Zwei der vier Maxwell-Gleichungen sind damit
+automatisch erfüllt. Umgekehrt besitzt jede Lösung Potentiale.
+\\
+\begin{proposition}[Existenz von Potentialen]\label{prop:potentiale_existenz}
+	Sei \(G\) ein metrisches Netz, und erfüllen
+	\(\Ef\in C^1(\mathbb{R},\mathfrak{K}(G))\) und
+	\(\Bf\in C^1(\mathbb{R},\mathfrak{F}(G))\) das Faradaysche Gesetz und
+	das magnetische Gaußsche Gesetz. Dann gibt es Potentiale
+	\(\phi\) und \(\Af\) mit
+	\(T(\phi,\Af)=(\Bf,\Ef)\). Man kann sogar \(\phi=0\) wählen.
 \end{proposition}
-\noindent
 \begin{proof}
-	Sei \((\phi, a) \in \ker(T)\). Dann gilt für alle \(t\):
+	Wegen \(\sum_A\mathbb{A}(A)\Bf(0)(A)=0\) liegt \(\Bf(0)\) im Bild von
+	\(\mathrm{rot}_\lambda\). Es gibt also ein \(\Af_0\in\mathfrak{K}(G)\)
+	mit \(\mathrm{rot}_\lambda(\Af_0)=\Bf(0)\). Setze \(\phi=0\) und
 	\[
-	0 = \mathrm{rot} \bigl(r a(t)\bigr).
+	\Af(t)=\Af_0-\int_0^t\Ef(s)\,ds .
 	\]
-	Aus dem diskreten de Rham-Komplex wissen wir, dass
+	Dann ist \(\Af\in C^2\), \(-\Af'-\mathrm{grad}_\lambda(\phi)=\Ef\), und
+	nach dem Faradayschen Gesetz
 	\[
-	\ker(\mathrm{rot}) =  \operatorname{Bild}(\mathrm{grad}),
+	\mathrm{rot}_\lambda\bigl(\Af(t)\bigr)
+	=\Bf(0)-\int_0^t\mathrm{rot}_\lambda\bigl(\Ef(s)\bigr)\,ds
+	=\Bf(0)+\int_0^t\Bf'(s)\,ds=\Bf(t).
+	\qedhere
 	\]
-	wobei alle Konstantenfunktionen im Kern von \(\mathrm{grad}\) liegen.
-	Da \(r > 0\) ist, folgt daraus direkt, dass für jedes \(t\) gilt:
-	\[
-	r a(t) \in  \operatorname{Bild}(\mathrm{grad}),
-	\]
-	das heißt es existiert \(\xi(t) \in \mathfrak{E}\), so dass
-	\[
-	r a(t) = \mathrm{grad}(\xi(t)) \quad \Rightarrow \quad a(t) = r^{-1}\, \mathrm{grad}(\xi(t)).
-	\]
-	Nun setze diesen Ausdruck in die zweite Komponente von \(T(\phi,a) = 0\) ein:
-	\[
-	0 = -a'(t) - r^{-1}\, \mathrm{grad}(\phi(t)) = - r^{-1}\, \mathrm{grad}(\xi'(t)) - r^{-1}\, \mathrm{grad}(\phi(t)) = - r^{-1}\, \mathrm{grad}(\xi'(t) + \phi(t)).
-	\]
-	Da \(r\) invertierbar ist und der Kern von \(\mathrm{grad}\) genau die konstanten Funktionen enthält, folgt:
-	\[
-	\phi(t) = - \xi'(t) + c,
-	\]
-	wobei \(c\) eine (zeitabhängige) Konstante ist, die wir in \(\xi\) absorbieren können:
-	\[
-	\tilde{\xi}(t) = \xi(t) - \int_{0}^{t}c(s)ds
-	\]
-	Die Gegenrichtung \(\supseteq\) folgt unmittelbar durch Einsetzen der Darstellung \(\bigl(-\xi'(t), r^ {-1}\, \mathrm{grad}(\xi(t))\bigr)\) in \(T\), da dann
-	\[
-	T\begin{pmatrix} -\xi'(t) \\ r^{-1}\, \mathrm{grad}(\xi(t)) \end{pmatrix} = 0.
-	\]
-	Damit ist der Kern von \(T\) vollständig charakterisiert.
 \end{proof}
 \noindent
-Hiermit wurden die wesentlichen Aspekte der Potentialdarstellung vorgestellt. Diese Darstellung bildet eine Grundvoraussetzung für die Quantisierung der Maxwell-Gleichungen.\\
+Das Gaußsche und das Ampèresche Gesetz koppeln das elektromagnetische Feld
+an die Ladung \(\rho\) und den Strom \(\Jf\). Im Folgenden geben wir den
+Strom \(\Jf\) als zeitabhängige Funktion vor und definieren die Ladung
+durch das Gaußsche Gesetz,
+\(\rho=\mathrm{div}_\lambda(\epsilon\,\Ef)\). Nach
+Proposition~\ref{prop:kontinuitaet} erfüllen \(\rho\) und \(\Jf\) dann
+automatisch die Kontinuitätsgleichung. Mit
+\(-\mathrm{grad}_{D,\lambda}=\mathrm{rot}_\lambda\Tl\) reduziert sich die
+Potentialformulierung der Maxwell-Gleichungen auf die eine Gleichung
+\begin{equation}\label{eq:potential_ampere}
+	\mathrm{rot}_\lambda\Tl\Bigl(\frac1\mu\,\mathrm{rot}_\lambda(\Af)\Bigr)
+	+ \epsilon\bigl(\Af'' + \mathrm{grad}_\lambda(\phi')\bigr)
+	= \Jf ,
+\end{equation}
+das Gegenstück zu
+\(\nabla\times(\mu^{-1}\nabla\times A)+\epsilon\,\partial_t(\partial_t A+\nabla\phi)=J\).
+Statt der vier Gleichungen für \(\Ef\) und \(\Bf\) bleibt eine einzige
+Gleichung für die Potentiale. Der Preis dafür ist, dass die Potentiale
+durch die Felder nicht eindeutig bestimmt sind. Diese Freiheit untersuchen
+wir im Folgenden.
 \\
-Als Nächstes konstruieren wir eine Lösung der Maxwell-Gleichungen in Potentialdarstellung (Gleichung \eqref{eq:potential_ampere}) im stromlosen Fall \( j \equiv 0 \).\\
 \\
-Aufgrund der Eichinvarianz von \eqref{eq:potential_ampere} existiert stets eine Lösung mit \(\phi \equiv 0\). Somit können wir ohne Einschränkung der Allgemeinheit das Skalarpotential \(\phi\) aus \eqref{eq:potential_ampere}  eliminieren.
-\begin{lemma}\label{lem:loesung_anfangswert}
-	Sei $L:V\to V$ eine positiv semidefinite lineare Abbildung auf $V=\mathbb R^n$ mit
-	$n\ge1$, und seien $u_0,v_0\in V$. Dann besitzt das Anfangswertproblem
-	\begin{align}
-		u''(t)+Lu(t)&=0, \label{eq:diffgleichung}\\
-		u(0)&=u_0, \label{eq:anfangswert1}\\
-		u'(0)&=v_0, \label{eq:anfangswert2}
-	\end{align}
-	genau eine Lösung $u\in C^2(\mathbb R,V)$, und sie ist gegeben durch
-	\begin{equation}
-		u(t)=U^{\mathsf T}\Bigl(\cos(Rt)\,Uu_0+t\,\mathrm{S}(Rt)\,Uv_0\Bigr),
-		\label{eq:loesung1}
+Die Abbildung \(T\) ist nicht injektiv. Die Beschreibung ihres Kerns
+führt auf die Eichtransformationen.
+\\
+\begin{definition}\label{def:eich}
+	Sei \(G\) ein metrisches Netz und
+	\(\xi \in C^2\bigl(\mathbb{R}, \mathfrak{E}(G)\bigr)\). Die
+	\textbf{Eichtransformation} \(\gamma_\xi\) ist definiert durch
+	\begin{equation}\label{eq:eich}
+		\gamma_\xi \begin{pmatrix} \phi \\ \Af \end{pmatrix}
+		= \begin{pmatrix} \phi - \xi' \\ \Af + \mathrm{grad}_\lambda(\xi) \end{pmatrix}.
 	\end{equation}
-	wobei $L=U^{\mathsf T}R^2U$ mit $U$ orthogonal und $R$ diagonal mit nichtnegativen
-	Einträgen ist, $\cos(Rt)$ und $\mathrm{S}(Rt)$ eintragsweise auf der Diagonale
-	ausgewertet werden und $\mathrm{S}(s):=\sin(s)/s$ für $s\ne0$, $\mathrm{S}(0):=1$ gilt.
+\end{definition}
+\noindent
+Wegen \(\mathrm{rot}_\lambda\,\mathrm{grad}_\lambda=0\) ändert eine
+Eichtransformation die Felder nicht, also
+\(T\circ\gamma_\xi=T\). Auf planaren Netzen gilt auch die Umkehrung.
+\\
+\begin{proposition}[Kern von \(T\)]\label{prop:kern_T}
+	Sei \(G\) ein planares metrisches Netz und \(T\) wie in
+	Definition~\ref{def:potential_def}. Dann ist
+	\[
+	\ker(T) = \Bigl\{ \bigl(-\xi',\, \mathrm{grad}_\lambda(\xi)\bigr) :
+	\xi \in C^2\bigl(\mathbb{R}, \mathfrak{E}(G)\bigr) \Bigr\}.
+	\]
+\end{proposition}
+\begin{proof}
+	Die Inklusion \(\supseteq\) ist die Bemerkung vor der Proposition.
+	Sei umgekehrt \((\phi, \Af) \in \ker(T)\). Dann ist
+	\(\mathrm{rot}\bigl(r\,\Af(t)\bigr)=0\) für alle \(t\). Nach
+	Theorem~\ref{thm:derham} ist \(\ker(\mathrm{rot})=\operatorname{Bild}(\mathrm{grad})\)
+	und \(\ker(\mathrm{grad})=\mathbb{R}\mathbf 1\). Also ist \(\mathrm{grad}\),
+	eingeschränkt auf \(\mathbf 1^\perp\), eine lineare Bijektion auf
+	\(\ker(\mathrm{rot})\). Mit ihrer linearen Umkehrabbildung \(\Gamma\) setzen
+	wir \(\xi(t)=\Gamma\bigl(r\,\Af(t)\bigr)\). Dann ist
+	\(\Af(t)=\mathrm{grad}_\lambda\bigl(\xi(t)\bigr)\), und da \(\Gamma\) linear
+	ist, ist mit \(\Af\) auch \(\xi\) zweimal stetig differenzierbar. Hier
+	geht die Planarität ein.
+	\\
+	\\
+	Aus der zweiten Komponente von \(T(\phi,\Af)=0\) folgt
+	\[
+	0 = -\Af' - \mathrm{grad}_\lambda(\phi)
+	= -\,\mathrm{grad}_\lambda\bigl(\xi' + \phi\bigr).
+	\]
+	Da der Kern von \(\mathrm{grad}\) aus den Konstanten besteht, ist
+	\(\phi(t) = -\xi'(t) + c(t)\,\mathbf 1\) mit
+	\(c(t)=\phi(t)(x_0)+\xi'(t)(x_0)\) für eine feste Ecke \(x_0\), und
+	\(c\) ist stetig differenzierbar. Mit
+	\(\tilde\xi(t) = \xi(t) - \bigl(\int_0^t c(s)\,ds\bigr)\mathbf 1\) ist
+	\(\mathrm{grad}_\lambda(\tilde\xi)=\mathrm{grad}_\lambda(\xi)=\Af\) und
+	\(-\tilde\xi' = -\xi' + c\,\mathbf 1 = \phi\). Also ist
+	\((\phi,\Af)=\bigl(-\tilde\xi',\mathrm{grad}_\lambda(\tilde\xi)\bigr)\).
+\end{proof}
+\begin{corollary}\label{kor:eichfreiheit}
+	Auf einem planaren metrischen Netz bestimmen zwei Paare von Potentialen
+	genau dann dieselben Felder, wenn sie durch eine Eichtransformation
+	auseinander hervorgehen.
+\end{corollary}
+\begin{proof}
+	\(T(\phi_1,\Af_1)=T(\phi_2,\Af_2)\) gilt genau dann, wenn
+	\((\phi_1-\phi_2,\Af_1-\Af_2)\in\ker(T)\) ist, nach
+	Proposition~\ref{prop:kern_T} also genau dann, wenn
+	\((\phi_1,\Af_1)=\gamma_\xi(\phi_2,\Af_2)\) für ein \(\xi\) gilt.
+\end{proof}
+\noindent
+Ohne Planarität ist das falsch. Auf dem Torus gibt es Kantenfunktionen
+\(\Af\) mit \(\mathrm{rot}_\lambda(\Af)=0\), die kein Gradient sind, siehe
+die Bemerkung nach Folgerung~\ref{fol:euler}. Die zeitlich konstanten
+Potentiale \((0,\Af)\) erzeugen dann die Felder Null, ohne eine
+Eichtransformation von \((0,0)\) zu sein.
+\\
+\\
+Damit sind die wesentlichen Aspekte der Potentialdarstellung vorgestellt.
+Sie ist eine Grundvoraussetzung für die Quantisierung der
+Maxwell-Gleichungen.
+\\
+\\
+Als Nächstes lösen wir die Maxwell-Gleichungen in Potentialdarstellung
+\eqref{eq:potential_ampere} im stromlosen Fall \(\Jf \equiv 0\). Nach
+Proposition~\ref{prop:potentiale_existenz} besitzt jede Lösung Potentiale
+mit \(\phi\equiv0\). Diese Wahl heißt \textbf{zeitliche Eichung}. In ihr
+wird \eqref{eq:potential_ampere} zu
+\begin{equation}\label{eq:wellengleichung}
+	\Af'' + L\,\Af = 0,
+	\qquad
+	L = \epsilon^{-1}\,\mathrm{rot}_\lambda\Tl\,\mu^{-1}\,\mathrm{rot}_\lambda ,
+\end{equation}
+einer linearen Wellengleichung. Wir lösen sie für beliebige lineare
+Abbildungen \(L\).
+\\
+\begin{lemma}\label{lem:loesung_anfangswert}
+	Sei \(L\colon\mathbb{R}^n\to\mathbb{R}^n\) linear, und seien
+	\(u_0,u_1\in\mathbb{R}^n\). Wir setzen
+	\[
+	C_L(t)=\sum_{k=0}^{\infty}\frac{(-1)^k\,t^{2k}}{(2k)!}\,L^k,
+	\qquad
+	S_L(t)=\sum_{k=0}^{\infty}\frac{(-1)^k\,t^{2k+1}}{(2k+1)!}\,L^k .
+	\]
+	Dann besitzt das Anfangswertproblem
+	\begin{align}
+		u''(t)+L\,u(t)&=0, \label{eq:diffgleichung}\\
+		u(0)&=u_0, \label{eq:anfangswert1}\\
+		u'(0)&=u_1, \label{eq:anfangswert2}
+	\end{align}
+	genau eine Lösung \(u\in C^2(\mathbb{R},\mathbb{R}^n)\), nämlich
+	\begin{equation}\label{eq:loesung1}
+		u(t)=C_L(t)\,u_0+S_L(t)\,u_1 .
+	\end{equation}
 \end{lemma}
 \begin{proof}
-	Da $L$ symmetrisch und positiv semidefinit ist, gibt es nach dem Spektralsatz eine
-	orthogonale Matrix $U$ und eine Diagonalmatrix $R\ge0$ mit $L=U^{\mathsf T}R^2U$
-	(die Diagonaleinträge von $R$ sind die Wurzeln der Eigenwerte von $L$).
-	Für $w:=Uu$ gilt
+	Die Reihen konvergieren für jede Operatornorm absolut und
+	gleichmäßig auf beschränkten Intervallen, denn ihre Glieder sind durch
+	\(|t|^{m}\|L\|^{k}/m!\) beschränkt. Man darf daher gliedweise
+	differenzieren und erhält
 	\[
-	w''+R^2w=U\bigl(u''+Lu\bigr)=0,
-	\qquad w(0)=Uu_0,\quad w'(0)=Uv_0 .
+	C_L''=-L\,C_L,\qquad S_L''=-L\,S_L,
 	\]
-	Diese Gleichung entkoppelt komponentenweise: Für $k=1,\dots,n$ mit
-	Diagonaleintrag $R_k$ ist
 	\[
-	w_k''+R_k^2w_k=0 .
+	C_L(0)=I,\quad C_L'(0)=0,\qquad S_L(0)=0,\quad S_L'(0)=I .
 	\]
-	Für $R_k>0$ ist $w_k(t)=w_k(0)\cos(R_kt)+w_k'(0)\sin(R_kt)/R_k$ die Lösung,
-	für $R_k=0$ ist $w_k(t)=w_k(0)+w_k'(0)\,t$. Beide Fälle schreiben sich einheitlich als
+	Also löst \eqref{eq:loesung1} das Anfangswertproblem. Die
+	Eindeutigkeit folgt aus dem Satz von Picard--Lindelöf, angewandt auf
+	das lineare System erster Ordnung
+	\((u,u')'=\begin{pmatrix}0&I\\-L&0\end{pmatrix}(u,u')\).
+\end{proof}
+\begin{remark}\label{bem:frequenzen}
+	Ist \(L\) bezüglich eines Skalarprodukts symmetrisch und positiv
+	semidefinit, und ist \(f_1,\dots,f_n\) eine Orthonormalbasis aus
+	Eigenvektoren mit \(L f_k=\omega_k^2 f_k\), \(\omega_k\ge0\), so folgt
+	aus den Reihen
+		\[
+	C_L(t)\,f_k=\cos(\omega_k t)\,f_k,
+	\qquad
+	S_L(t)\,f_k=t\,\operatorname{sinc}(\omega_k t)\,f_k,
+	\]
+	mit \(\operatorname{sinc}(s)=\sin(s)/s\) für \(s\ne0\) und
+	\(\operatorname{sinc}(0)=1\).
+	Die Lösung zerfällt dann in unabhängige Schwingungen mit den
+	\textbf{Eigenfrequenzen} \(\omega_k\).
+	\\
+	\\
+	Für die Wellengleichung
+	\eqref{eq:wellengleichung} ist das der Fall bezüglich
+	\(\langle x,y\rangle_\epsilon:=\langle x,\epsilon\,y\rangle_{\lambda\mathfrak{K}}\),
+	denn
+	\(\langle x,\epsilon L y\rangle_{\lambda\mathfrak{K}}
+	=\langle \mathrm{rot}_\lambda x,\mu^{-1}\mathrm{rot}_\lambda y\rangle_{\lambda\mathfrak{F}}\).
+	Für \(\omega_k=0\) ist der Anteil der Lösung in Richtung \(f_k\) die
+	gleichförmige Bewegung
+	\(\bigl(\langle f_k,u_0\rangle_\epsilon+t\,\langle f_k,u_1\rangle_\epsilon\bigr)f_k\).
+	Diese Richtungen spannen genau \(\ker(\mathrm{rot}_\lambda)\) auf, also
+	die reinen Eichanteile.
+\end{remark}
+\noindent
+\begin{proposition}\label{prop:maxwell_loesung}
+	Sei \(G\) ein metrisches Netz mit Parametern
+	\(\epsilon\colon E\to\mathbb{R}_{>0}\) und
+	\(\mu\colon F\to\mathbb{R}_{>0}\), sei \(L\) wie in
+	\eqref{eq:wellengleichung}, und seien
+	\(\Af_0,\Ef_0\in\mathfrak{K}(G)\). Dann besitzt
 	\[
-	w_k(t)=w_k(0)\cos(R_kt)+t\,\mathrm{S}(R_kt)\,w_k'(0).
+	\Af''(t)+L\,\Af(t)=0,\qquad \Af(0)=\Af_0,\qquad \Af'(0)=-\Ef_0
 	\]
-	Rücktransformation mit $u=U^{\mathsf T}w$ liefert \eqref{eq:loesung1}.
-	Die Eindeutigkeit folgt aus dem Satz von Picard--Lindelöf, angewandt auf das
-	lineare System erster Ordnung $(u,u')'=\begin{pmatrix}0&I\\-L&0\end{pmatrix}(u,u')$.
-\end{proof}\noindent
-Sei $W:=\epsilon\,r\,r_D$ (Diagonalmatrix auf $\mathfrak K(G)$) und
-$\langle u,v\rangle_\epsilon:=\langle u,Wv\rangle_{\mathfrak K}$.
-
-\begin{proposition}\label{sat:maxwell-loesung}
-	Sei $G$ ein planares metrisches Netz mit Metrik $r,\epsilon:E\to\mathbb R_{>0}$, sei weiters $\mu:F\to\mathbb R_{>0}$
-	und $a_0,e_0\in\mathfrak K(G)$. Mit
+	genau eine Lösung \(\Af\in C^2\bigl(\mathbb{R},\mathfrak{K}(G)\bigr)\),
+	nämlich
 	\[
-	L u:=-\epsilon^{-1}r_D^{-1}\,\mathrm{grad}_D\Bigl(\mu^{-1}\mathbb A^{-1}\,\mathrm{rot}(ru)\Bigr)
+	\Af(t)=C_L(t)\,\Af_0-S_L(t)\,\Ef_0 .
 	\]
-	besitzt das Problem
-	\[
-	a''(t)+La(t)=0,\qquad a(0)=a_0,\qquad a'(0)=-e_0
-	\]
-	genau eine Lösung $a\in C^2(\mathbb R,\mathfrak K(G))$. Der Operator $L$ ist bezüglich
-	$\langle\cdot,\cdot\rangle_\epsilon$ symmetrisch und positiv semidefinit, und mit
-	$S:=\sqrt W$, $\widetilde Q:=S^{-1}QS^{-1}=U^{\mathsf T}R^2U$ gilt
-	\[
-	a(t)=S^{-1}U^{\mathsf T}\Bigl(\cos(Rt)\,US a_0-t\,\operatorname{sinc}(Rt)\,US e_0\Bigr).
-	\]
+	Die Felder \(\Bf=\mathrm{rot}_\lambda(\Af)\) und \(\Ef=-\Af'\) lösen die
+	Maxwell-Gleichungen im stromlosen Fall mit den Anfangswerten
+	\(\Bf_0=\mathrm{rot}_\lambda(\Af_0)\) und \(\Ef_0\) und der zeitlich
+	konstanten Ladung \(\rho=\mathrm{div}_\lambda(\epsilon\,\Ef_0)\).
 \end{proposition}
 \begin{proof}
-	Mit $Q:=-r\,\mathrm{grad}_D\bigl(\mu^{-1}\mathbb A^{-1}\mathrm{rot}(r\,\cdot)\bigr)$ gilt $WL=Q$.
-	Wegen $\mathrm{grad}_D^{\mathsf T}=-\mathrm{rot}$ (Satz~\ref{prop:adj_div_grad} für das duale Netz) folgt
+	Existenz, Eindeutigkeit und Form der Lösung folgen aus
+	Lemma~\ref{lem:loesung_anfangswert}. Als Felder zu den Potentialen
+	\((0,\Af)\) erfüllen \(\Bf\) und \(\Ef\) das Faradaysche und das
+	magnetische Gaußsche Gesetz. Das Ampèresche Gesetz gilt wegen
 	\[
-	\langle u,Lv\rangle_\epsilon=\langle u,Qv\rangle_{\mathfrak K}
-	=\bigl\langle \mathrm{rot}(ru),\,\mu^{-1}\mathbb A^{-1}\mathrm{rot}(rv)\bigr\rangle_{\mathfrak F}.
+	-\mathrm{grad}_{D,\lambda}\bigl(\mu^{-1}\Bf\bigr)
+	=\mathrm{rot}_\lambda\Tl\,\mu^{-1}\,\mathrm{rot}_\lambda(\Af)
+	=\epsilon\,L\,\Af=-\epsilon\,\Af''=\epsilon\,\Ef' .
 	\]
-	Das ist symmetrisch in $u,v$ und für $u=v$ nichtnegativ. Daher ist $Q$ symmetrisch positiv
-	semidefinit bezüglich $\langle\cdot,\cdot\rangle_{\mathfrak K}$, ebenso
-	$\widetilde Q=S^{-1}QS^{-1}=SLS^{-1}$. Für $w:=Sa$ gilt $w''+\widetilde Qw=S(a''+La)=0$ mit
-	$w(0)=Sa_0$, $w'(0)=-Se_0$. Hilfssatz~\ref{lem:loesung_anfangswert} liefert $w$, und
-	$a=S^{-1}w$ ist die behauptete Lösung. Die Eindeutigkeit folgt aus Picard--Lindelöf für das
-	System erster Ordnung $(a,a')'=\begin{pmatrix}0&I\\-L&0\end{pmatrix}(a,a')$.
+	Mit \(\Jf=0\) und konstantem \(\rho\) ist die Kontinuitätsgleichung
+	erfüllt. Nach Proposition~\ref{prop:kontinuitaet} gilt daher auch das
+	Gaußsche Gesetz für alle \(t\).
 \end{proof}
+\begin{remark}[Explizite Form]\label{bem:explizit}
+	Sei \(M=\epsilon\,r\,r_D\) als Diagonalmatrix auf \(\mathfrak{K}(G)\)
+	aufgefasst, also
+	\(\langle u,Mv\rangle_{\mathfrak{K}}=\langle u,\epsilon v\rangle_{\lambda\mathfrak{K}}\).
+	Dann ist \(Q:=ML=-r\,\mathrm{grad}_D\bigl(\mu^{-1}\mathbb{A}^{-1}\mathrm{rot}(r\,\cdot)\bigr)\),
+	und wegen \(\mathrm{rot}=-\mathrm{grad}_D^{\mathsf T}\) ist
+	\[
+	\langle u,Qv\rangle_{\mathfrak{K}}
+	=\bigl\langle \mathrm{rot}(ru),\,\mu^{-1}\mathbb{A}^{-1}\mathrm{rot}(rv)\bigr\rangle_{\mathfrak{F}} .
+	\]
+	Also ist \(Q\) symmetrisch und positiv semidefinit, und ebenso
+	\(\widetilde Q:=M^{-1/2}QM^{-1/2}=M^{1/2}LM^{-1/2}\). Ist
+	\(\widetilde Q=U^{\mathsf T}R^2U\) mit \(U\) orthogonal und \(R\ge0\)
+	diagonal, so ist
+	\(L^k=M^{-1/2}U^{\mathsf T}R^{2k}UM^{1/2}\), und aus den Reihen folgt
+	\[
+	\Af(t)=M^{-1/2}U^{\mathsf T}\Bigl(\cos(Rt)\,UM^{1/2}\Af_0
+	-t\,\operatorname{sinc}(Rt)\,UM^{1/2}\Ef_0\Bigr)
+	\]
+	mit \(\operatorname{sinc}(s)=\sin(s)/s\) für \(s\neq0\) und
+	\(\operatorname{sinc}(0)=1\). Die Diagonaleinträge von \(R\) sind die
+	Eigenfrequenzen des Netzes. Diese Darstellung benutzt den Spektralsatz.
+\end{remark}
 \noindent
-Zum Abschluss geben wir eine weitere alternative Darstellung der Maxwell\-Gleichungen, 
-nämlich die \textbf{Hamiltonsche Formulierung der Maxwell\-Theorie}. 
-Diese orientiert sich an der Gesamtenergie aus dem Energieerhaltungssatz~\ref{thm:Energieerhaltung}. 
-Allerdings ergibt sich in der Potentialdarstellung der Maxwell\-Gleichungen 
-(Gleichung~\eqref{eq:potential_ampere}) zunächst ein Problem: 
-das Skalarpotential \(\phi\) tritt nur linear über seine zeitliche Ableitung auf. \\
+Zum Abschluss geben wir eine weitere Darstellung der Maxwell-Gleichungen,
+die \textbf{Hamiltonsche Formulierung der Maxwell-Theorie}. Sie
+orientiert sich an der Energie aus Proposition~\ref{prop:energie}. In der
+Potentialdarstellung \eqref{eq:potential_ampere} tritt dabei zunächst ein
+Problem auf: Das Skalarpotential \(\phi\) wird durch die Gleichung nicht
+bestimmt. Mit jeder Lösung \((\phi,\Af)\) ist auch
+\(\gamma_\xi(\phi,\Af)\) eine Lösung, für jedes \(\xi\). Das
+Skalarpotential hat also keine eigene Dynamik und damit keinen
+kanonisch konjugierten Impuls.
 \\
-Die Lösung besteht darin, das Skalarpotential durch eine geeignete Eichtransformation 
-vollständig zu eliminieren. Dies ist möglich, da es stets eine Transformation gibt, 
-die jedes Paar \((\phi, a)\) von Potentialen in eines mit \(\phi \equiv 0\) überführt. 
-Um jedoch zu verhindern, dass das Skalarpotential erneut eingeführt werden kann, 
-muss die Eichfreiheit zusätzlich eingeschränkt werden.  
-Diese Einschränkung nennt man \emph{Eichfixierung}. 
-Im vorliegenden Fall spricht man von der \textbf{Hamiltoneichung}.  \\
 \\
-Das verbleibende Vektorpotential \(a\) ist in dieser Fixierung 
-immer noch nicht eindeutig bestimmt. 
-Genau die Eichtransformationen, die nach Definition~\ref{def:eich} 
-zu einem in der Zeit konstanten \(\xi\) gehören, entsprechen dieser Eichung. 
-\begin{definition}[Hamilton Eichung]
-	Sei \(G\) ein planares metrisches Netz \( a\) das Vektorpotential und \(\xi \in \mathfrak{E}\) wie in Definition~\ref{def:potential_def}.  
-	Die \textbf{Hamilton Eichtransformation} \(\gamma_\xi\) ist definiert durch
-	\begin{equation}
-		\gamma_\xi (a)
-		=  a + r^{-1}\, \mathrm{grad}(\xi) 
-	\end{equation}
+Wir eliminieren es deshalb durch die zeitliche Eichung \(\phi\equiv0\), die in der Literatur auch
+Hamilton- oder Weyl-Eichung heißt. Nach
+Proposition~\ref{prop:potentiale_existenz} besitzt jede Lösung Potentiale
+in dieser Eichung. Eine solche Einschränkung der Eichfreiheit nennt man
+\emph{Eichfixierung}. Sie legt das Vektorpotential aber noch nicht
+eindeutig fest: Eine Eichtransformation \(\gamma_\xi\) erhält die
+Bedingung \(\phi\equiv0\) genau dann, wenn \(\xi'=0\) ist, also wenn
+\(\xi\) zeitlich konstant ist.
+\\
+\begin{definition}[Resteichtransformation]\label{def:resteich}
+	Sei \(G\) ein metrisches Netz und \(\xi\in\mathfrak{E}(G)\) zeitlich
+	konstant. Die \textbf{Resteichtransformation} zu \(\xi\) ist
+	\[
+	\gamma_\xi(\Af) = \Af + \mathrm{grad}_\lambda(\xi).
+	\]
+	Sie ist die Einschränkung der Eichtransformation aus
+	Definition~\ref{def:eich} auf Potentiale mit \(\phi\equiv0\).
 \end{definition}
 \noindent
-Im Rahmen der hamiltonschen Formulierung der Maxwell-Gleichungen bezeichnen wir mit dem Begriff Eichtransformation stets die Hamilton- Eichtransformation.
-\begin{theorem} \label{thm:hamiltongl}
-	Sei \( G \) ein planares metrisches Netz, \(\epsilon>0\) positive Kantenfunktionen, 
-	\( a,\pi,j \in C^{1}(\mathbb{R}, \mathfrak{K}) \) zeitabhängige Funktionen 
-	und \(\mu > 0 \) eine Flächenfunktion.  
-	Dann heißt 
-	\begin{equation}\label{eq:Hamilton}
-		H(\pi, a) \;=\; 
-		\frac{1}{2}\,\langle \tfrac{\pi}{\epsilon\,rr_D}, \tfrac{\pi}{rr_D} \rangle_{\lambda\mathfrak{K}}
-		\;+\; \frac{1}{2}\,\left\langle \frac{\mathrm{rot}(r a)}{\mathbb{A}}, 
-		\frac{\mathrm{rot}(r a)}{\mu\mathbb{A}} \right\rangle_{\lambda\mathfrak{F}}
-		\;-\; \langle a, j \rangle_{\lambda\mathfrak{K}}
-	\end{equation}
-	die \textbf{Hamiltonfunktion der Maxwell\-Gleichungen}. \\
-	\\
-	Dann gilt: 
-	das Vektorpotential \(a\) ist eine Lösung von \eqref{eq:potential_ampere}, 
-	wobei \(\pi = - \epsilon err_D\) der \textbf{kanonisch konjugierte Impuls} ist 
-	(\(e\) das elektrische Feld nach Definition~\ref{def:potential_def}), 
-	genau dann, wenn
+Im Rahmen der Hamiltonschen Formulierung der Maxwell-Gleichungen
+bezeichnen wir mit dem Begriff Eichtransformation stets die
+Resteichtransformation aus Definition~\ref{def:resteich}.
+\\
+\begin{definition}[Hamiltonfunktion]\label{def:hamilton}
+	Sei \(G\) ein metrisches Netz, \(\epsilon>0\) eine Kantenfunktion,
+	\(\mu>0\) eine Flächenfunktion und
+	\(\Jf\in C\bigl(\mathbb{R},\mathfrak{K}(G)\bigr)\). Dann heißt
 	\begin{align}
-		a'(t) &= \;\;\;\;\frac{\partial H}{\partial \pi},\label{thm:hamil_eq1} \\[4pt]
-		\pi'(t) &= -\,\frac{\partial H}{\partial a}.\label{thm:hamil_eq2}
+		H(t,\Pf, \Af)
+		&= \frac{1}{2}\,\Bigl\langle \frac{\Pf}{\epsilon}, \Pf \Bigr\rangle_{\lambda\mathfrak{K}}
+		+ \frac{1}{2}\,\Bigl\langle \frac{\mathrm{rot}(r \Af)}{\mathbb{A}},
+		\frac{\mathrm{rot}(r \Af)}{\mu\mathbb{A}} \Bigr\rangle_{\lambda\mathfrak{F}}
+		\notag\\
+		&\quad - \bigl\langle \Af, \Jf(t) \bigr\rangle_{\lambda\mathfrak{K}}
+		\label{eq:Hamilton}
+	\end{align}
+		für \(\Pf,\Af\in\mathfrak{K}(G)\) die \textbf{Hamiltonfunktion der
+		Maxwell-Gleichungen}. Die Ableitungen in den Hamiltonschen Gleichungen
+	bilden wir bezüglich des metrischen Skalarprodukts, also
+	\[
+	\frac{\partial H}{\partial\Pf}(k)
+	:= \frac{1}{r(k)\,r_D(k)}\,\frac{\partial H}{\partial\Pf(k)},
+	\qquad
+	\frac{\partial H}{\partial\Af}(k)
+	:= \frac{1}{r(k)\,r_D(k)}\,\frac{\partial H}{\partial\Af(k)}
+	\]
+	für \(k\in E\), mit den gewöhnlichen partiellen Ableitungen auf der
+	rechten Seite. Gleichwertig ist \(\partial H/\partial\Pf\) der
+	eindeutige Vektor mit
+	\[
+	\frac{d}{ds}\,H(t,\Pf+s v,\Af)\Big|_{s=0}
+	=\Bigl\langle \frac{\partial H}{\partial\Pf}, v\Bigr\rangle_{\lambda\mathfrak{K}}
+	\quad\text{für alle } v\in\mathfrak{K}(G),
+	\]
+	und ebenso für \(\Af\). Der Faktor \(1/(r\,r_D)\) bewirkt, dass der
+	Impuls \(\Pf\) ein Feld ist wie \(\Ef\) und nicht eine über eine Fläche
+	integrierte Größe.
+\end{definition}
+\noindent
+Mit \(\Pf=-\epsilon\Ef\) sind die ersten beiden Terme die elektrische und
+die magnetische Energie aus Proposition~\ref{prop:energie}.
+\\
+\begin{theorem}[Hamiltonsche Gleichungen]\label{thm:hamiltongl}
+	Sei \(G\) ein metrisches Netz, \(\epsilon\), \(\mu\), \(\Jf\) und \(H\)
+	wie in Definition~\ref{def:hamilton}, und seien
+	\(\Af,\Pf\in C^1\bigl(\mathbb{R},\mathfrak{K}(G)\bigr)\). Dann ist das
+	Vektorpotential \(\Af\) eine zweimal stetig differenzierbare Lösung von
+	\eqref{eq:potential_ampere} in zeitlicher Eichung, wobei
+	\(\Pf=-\epsilon\Ef\) der \textbf{kanonisch konjugierte Impuls} ist, genau
+	dann, wenn
+	\begin{align}
+		\Af'(t) &= \;\;\;\;\frac{\partial H}{\partial \Pf},
+		\label{eq:hamil_eq1} \\[4pt]
+		\Pf'(t) &= -\,\frac{\partial H}{\partial \Af}.
+		\label{eq:hamil_eq2}
 	\end{align}
 \end{theorem}
 \begin{proof}
-	Ein Einsetzen von \eqref{eq:Hamilton} in \eqref{thm:hamil_eq1} liefert:\\
+	Da \(\epsilon\) reell und diagonal ist, liefert das Einsetzen von
+	\eqref{eq:Hamilton} in \eqref{eq:hamil_eq1}
 	\begin{equation}\label{eq:eidenpi}
-		a'(t) = \frac{\partial H}{\partial \pi}=\frac{\pi}{\epsilon\,rr_D}
+		\Af'(t) = \frac{\partial H}{\partial \Pf} = \frac{\Pf}{\epsilon},
 	\end{equation}
-	was gerade die Identität des kanonischen Impulses \(\pi = \epsilon\,a'\,rr_D\) ist.  
-	Da nach Definition \(e = -a'\) gilt, folgt daraus die gewohnte Beziehung\\
-	\(\pi = -\,\epsilon e\,rr_D\).\\
+	was gerade die Identität des kanonischen Impulses \(\Pf = \epsilon\,\Af'\)
+	ist. Da in zeitlicher Eichung \(\Ef = -\Af'\) gilt, folgt daraus die
+	gewohnte Beziehung \(\Pf = -\,\epsilon\Ef\). Da \(\Pf\) stetig
+	differenzierbar ist, ist \(\Af\) insbesondere zweimal stetig
+	differenzierbar.
 	\\
-	Analog ergibt von \eqref{eq:Hamilton} in \eqref{thm:hamil_eq2}:\\
+	\\
+	Nach Definition der Transponierten ist der Gradient des magnetischen
+	Terms
+	\(\mathrm{rot}_\lambda\Tl\bigl(\tfrac{\mathrm{rot}(r\Af)}{\mu\mathbb{A}}\bigr)\),
+	und nach Proposition~\ref{prop:metr_adj} ist das
+	\(-\,r_D^{-1}\mathrm{grad}_D\bigl(\tfrac{\mathrm{rot}(r\Af)}{\mu\mathbb{A}}\bigr)\).
+	Der Gradient des Stromterms ist \(-\Jf(t)\).
+	Analog ergibt daher das Einsetzen von \eqref{eq:Hamilton} in
+	\eqref{eq:hamil_eq2}
 	\begin{equation}
-		\pi'(t) \;=\; \left(r_D^{-1}\mathrm{grad}_D\frac{\mathrm{rot}(r a)}{\mu\mathbb{A}} \;+\; j\right)\,rr_D.
+		\Pf'(t) = r_D^{-1}\mathrm{grad}_D\frac{\mathrm{rot}(r \Af)}{\mu\mathbb{A}} + \Jf(t).
 	\end{equation}
 	Kombiniert man diese Beziehung mit \eqref{eq:eidenpi}, so erhält man
 	\begin{equation}
-		r_D^{-1}\mathrm{grad}_D\frac{\mathrm{rot}(r a)}{\mu\mathbb{A}} 
-		\;=\; \epsilon\,a''(t) \;-\; j,
+		r_D^{-1}\mathrm{grad}_D\frac{\mathrm{rot}(r \Af)}{\mu\mathbb{A}}
+		= \epsilon\,\Af''(t) - \Jf(t),
 	\end{equation}
-	was exakt der Potentialgleichung \eqref{eq:potential_ampere} entspricht.
+	was exakt der Potentialgleichung \eqref{eq:potential_ampere} mit
+	\(\phi\equiv0\) entspricht. Liest man die Rechnung rückwärts, so folgt
+	die Umkehrung.
 \end{proof}
+\begin{remark}
+	Fasst man die Werte \(\Af(k)\), \(k\in E\), als Koordinaten auf und
+	schreibt die Hamiltonschen Gleichungen mit gewöhnlichen partiellen
+	Ableitungen, so ist der zu \(\Af(k)\) konjugierte Impuls nicht
+	\(\Pf(k)\), sondern \(r(k)\,r_D(k)\,\Pf(k)\), denn das metrische
+	Skalarprodukt trägt das Gewicht \(r\,r_D\). Das wird bei der
+	Quantisierung wichtig: Im kanonischen Kommutator von \(\Af(k)\) und
+	\(\Pf(l)\) tritt der Faktor \(\delta_{kl}/\bigl(r(k)\,r_D(k)\bigr)\)
+	auf. Er ist das diskrete Gegenstück zur \(\delta\)-Distribution, die
+	ebenfalls den Kehrwert einer Fläche trägt.
+\end{remark}
 \noindent
-Wenn wir \eqref{eq:Hamilton} mit dem Energieerhaltungssatz~\ref{thm:Energieerhaltung}, vergleichen, erkennen wir, dass, die ersten beiden Terme genau die dort proklamierte Gesamtenergie sind und der \"ubrige Term genauso beschaffen scheint um die zeitliche Ableitung nach Satz~\ref{thm:Energieerhaltung} zu kompensieren, solange $j$ zeitunabh\"anging ist und somit auch $H$ nicht explizit von der Zeit abh\"angt, ist dies auch der Fall.
+Vergleichen wir \eqref{eq:Hamilton} mit der Energiebilanz aus
+Proposition~\ref{prop:energie}, so erkennen wir, dass die ersten beiden
+Terme genau die dort definierte Energie sind. Der übrige Term
+kompensiert die zeitliche Änderung der Energie: Mit \(\Ef=-\Af'\) ist
+\(\frac{d}{dt}\bigl(-\langle\Af,\Jf\rangle_{\lambda\mathfrak{K}}\bigr)
+=\langle\Ef,\Jf\rangle_{\lambda\mathfrak{K}}-\langle\Af,\Jf'\rangle_{\lambda\mathfrak{K}}\).
+Ist \(\Jf\) zeitunabhängig, so hängt \(H\) nicht explizit von der Zeit
+ab, und \(H\) ist entlang jeder Lösung erhalten.
 \\
 \\
-Das magnetische Gaußsche Gesetz ist in der Potentialformulierung automatisch erfüllt. 
-Welchen Status hat hingegen das elektrische Gaußsche Gesetz? Beschränken wir uns auf 
-den Fall der Hamilton-Eichung. Gegeben seien Anfangsdaten \(a_0'\in\mathfrak{K}(G)\) 
-für die Ableitung des Vektorpotentials und \(q_0\in\mathfrak{E}(G)\) für die 
-Ladungsdichte. Dann muß gelten:
+Das magnetische Gaußsche Gesetz ist in der Potentialformulierung
+automatisch erfüllt. Welchen Status hat hingegen das elektrische Gaußsche
+Gesetz? Beschränken wir uns auf die zeitliche Eichung. Wegen
+\(\Ef=-\Af'\) und \(\Pf=\epsilon\Af'=-\epsilon\Ef\) lautet es
 \[
-\frac{\mathrm{div}}{\mathbb{A}_D}(\epsilon r_D a_0') = -q_0.
+\mathrm{div}_\lambda(\Pf) = -\rho .
 \]
-Umgerechnet auf die Anfangsdaten des kanonischen Impulses \(\pi_0 = -\epsilon r r_D a_0'\) 
-erhalten wir:
-\[
-\frac{\mathrm{div}}{\mathbb{A}_D}\!\left(\frac{\pi_0}{r}\right) = -q_0.
-\]
-Im ladungsfreien und stromlosen Fall (\(q\equiv 0\), \(j\equiv 0\)) ergibt sich die 
+Es ist keine Bewegungsgleichung, sondern eine Bedingung an den Impuls.
+Erfüllen \(\rho\) und \(\Jf\) die Kontinuitätsgleichung, so bleibt sie
+nach Proposition~\ref{prop:kontinuitaet} erhalten, sobald sie für die
+Anfangsdaten \(\Pf_0\) und \(\rho_0\) gilt. Im ladungsfreien und
+stromlosen Fall \(\rho\equiv0\), \(\Jf\equiv0\) ergibt sich die
 Nebenbedingung
 \[
-\frac{\mathrm{div}}{\mathbb{A}_D}\!\left(\frac{\pi}{r}\right) = 0.
+\mathrm{div}_\lambda(\Pf) = 0.
 \]
-Es gilt nun die folgende Zerlegung:
+Wegen \(\mathrm{div}_\lambda=-\mathrm{grad}_\lambda\Tl\) und
+\(\ker(\mathrm{rot}_\lambda)=\operatorname{Bild}(\mathrm{grad}_\lambda)\)
+nach dem de-Rham-Satz gilt, mit orthogonalen Komplementen bezüglich
+\(\langle\cdot,\cdot\rangle_{\lambda\mathfrak{K}}\),
 \[
-\ker\!\left(\frac{\mathrm{div}}{\mathbb{A}_D}\frac{1}{r}\right) 
-= (\operatorname{Bild}( r^{-1}\mathrm{grad}))^\perp
-= \bigl(\ker(\operatorname{rot}_{\mathbb{A}} r)\bigr)^\perp.
+\ker(\mathrm{div}_\lambda)
+= \operatorname{Bild}(\mathrm{grad}_\lambda)^\perp
+= \ker(\mathrm{rot}_\lambda)^\perp .
 \]
-Da \(\ker(\operatorname{rot}_{\mathbb{A}} r)\) genau der Raum ist, auf dem das Potential 
-der Hamiltonfunktion verschwindet (reine Eichfreiheitsgrade), können wir das Problem 
-auf den physikalischen Unterraum \(\bigl(\ker(\operatorname{rot}_{\mathbb{A}} r)\bigr)^\perp\) 
+Der Raum \(\ker(\mathrm{rot}_\lambda)\) ist genau der Raum, auf dem der
+magnetische Term der Hamiltonfunktion verschwindet. Er besteht aus den
+reinen Eichfreiheitsgraden. Wir können das Problem daher auf den
+\textbf{physikalischen Unterraum}
+\(\mathfrak{K}_{\mathrm{phys}}:=\ker(\mathrm{rot}_\lambda)^\perp\)
 einschränken.
+\\
+\begin{proposition}[Physikalischer Unterraum]\label{prop:phys_unterraum}
+	Sei \(G\) ein planares metrisches Netz, \(\Jf\equiv0\), und sei \(P\)
+	die bezüglich \(\langle\cdot,\cdot\rangle_{\lambda\mathfrak{K}}\)
+	orthogonale Projektion auf \(\mathfrak{K}_{\mathrm{phys}}\). Lösen
+	\(\Af\) und \(\Pf\) die Hamiltonschen Gleichungen mit
+	\(\mathrm{div}_\lambda(\Pf_0)=0\), so gilt:
+	\begin{enumerate}
+		\item \(\Pf(t)\in\mathfrak{K}_{\mathrm{phys}}\) für alle \(t\).
+		\item \(\Af_\perp:=P\Af\) und \(\Pf\) lösen
+		\[
+		\Af_\perp' = P\,\epsilon^{-1}\Pf,
+		\qquad
+		\Pf' = -\,\mathrm{rot}_\lambda\Tl\,\mu^{-1}\,\mathrm{rot}_\lambda(\Af_\perp),
+		\]
+		also die Hamiltonschen Gleichungen zu
+		\[
+		H_{\mathrm{phys}}(\Pf,\Af_\perp)
+		=\frac12\bigl\langle \Pf, P\epsilon^{-1}\Pf\bigr\rangle_{\lambda\mathfrak{K}}
+		+\frac12\bigl\langle \mathrm{rot}_\lambda(\Af_\perp),
+		\mu^{-1}\mathrm{rot}_\lambda(\Af_\perp)\bigr\rangle_{\lambda\mathfrak{F}}
+		\]
+		auf \(\mathfrak{K}_{\mathrm{phys}}\times\mathfrak{K}_{\mathrm{phys}}\).
+		\item Die Felder \(\Ef\) und \(\Bf\) hängen nur von \(\Pf\) und
+		\(\Af_\perp\) ab.
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	Da \((1-P)\Af\) in \(\ker(\mathrm{rot}_\lambda)\) liegt, ist
+	\(\mathrm{rot}_\lambda(\Af)=\mathrm{rot}_\lambda(\Af_\perp)\). Die zweite
+	Hamiltonsche Gleichung lautet daher
+	\(\Pf'=-\mathrm{rot}_\lambda\Tl\,\mu^{-1}\,\mathrm{rot}_\lambda(\Af_\perp)\).
+	Ihre rechte Seite liegt in
+	\(\operatorname{Bild}(\mathrm{rot}_\lambda\Tl)
+	=\ker(\mathrm{rot}_\lambda)^\perp=\mathfrak{K}_{\mathrm{phys}}\), das
+	zeigt 1. 
+	\\
+	\\
+	Anwenden von \(P\) auf die erste Hamiltonsche Gleichung
+	\(\Af'=\epsilon^{-1}\Pf\) gibt die erste Gleichung in 2. Für
+	\(\Pf\in\mathfrak{K}_{\mathrm{phys}}\) ist
+	\(\langle\Pf,\epsilon^{-1}\Pf\rangle_{\lambda\mathfrak{K}}
+	=\langle\Pf,P\epsilon^{-1}\Pf\rangle_{\lambda\mathfrak{K}}\), da \(P\)
+	bezüglich \(\langle\cdot,\cdot\rangle_{\lambda\mathfrak{K}}\) symmetrisch
+	ist. Die Gradienten von \(H_{\mathrm{phys}}\) innerhalb von
+	\(\mathfrak{K}_{\mathrm{phys}}\) sind daher genau die rechten Seiten in
+	2. Schließlich ist \(\Ef=-\epsilon^{-1}\Pf\) und
+	\(\Bf=\mathrm{rot}_\lambda(\Af)=\mathrm{rot}_\lambda(\Af_\perp)\), das
+	zeigt 3.
+\end{proof}
+\noindent
+Der Eichanteil \((1-P)\Af\) entwickelt sich nach
+\(\bigl((1-P)\Af\bigr)'=(1-P)\epsilon^{-1}\Pf\) mit, wirkt aber auf nichts
+zurück. Ist \(\epsilon\) konstant, so ist \(P\epsilon^{-1}=\epsilon^{-1}\),
+und der Eichanteil bleibt konstant. Andernfalls koppelt \(\epsilon\) den
+physikalischen Unterraum an die Eichrichtungen, und der kinetische Term
+enthält die Projektion \(P\). Mit Ladungen ist genau das der Ursprung des
+Coulomb-Terms in Kapitel~\ref{kap:qed}.
 \newpage
 \section{Quantentheorie des elektromagnetischen Feldes}
+Anfang des 20.~Jahrhunderts wurde zur Erklärung verschiedener Phänomene,
+die mit den damals etablierten Theorien nicht erklärbar waren, die
+Quantentheorie entwickelt.
+\\
+\\
+Die klassischen Theorien beschreiben Kurven, Kräfte und Felder, während in
+der Quantenmechanik Zustandsvektoren, Operatoren und
+Wahrscheinlichkeitsverteilungen die entsprechenden Rollen übernehmen. Die
+messbaren Größen bleiben dieselben, nur die mathematischen Strukturen zu
+ihrer Beschreibung werden komplexer.
+\\
+\\
+In diesem Abschnitt formulieren wir eine Quantentheorie der
+Maxwell-Gleichungen auf planaren metrischen Netzen. Ausgangspunkt ist die
+Hamiltonsche Formulierung der Theorie (Theorem~\ref{thm:hamiltongl}).
+\\
+\\
+Der Zustand eines quantenmechanischen Systems ist, wie bekannt, ein
+Strahl in einem komplexen Hilbertraum \(\mathfrak{H}\), typischerweise
+repräsentiert durch einen Vektor \(\psi\in \mathfrak{H}\) mit Norm
+\(\|\psi\| = \sqrt{\langle \psi, \psi\rangle}=1\).
+\\
+\begin{definition}\label{def:quanten_hilbertraum}
+	Sei \(G\) ein planares metrisches Netz. Der \textbf{Hilbertraum der
+		quantisierten Maxwell-Theorie} ist der Raum der quadratintegrierbaren,
+	komplexwertigen Funktionen auf dem Raum der reellen Kantenfunktionen,
+	\begin{equation}
+		\mathfrak{H} = L^2\bigl(\mathfrak{K}(G), \mathbb{C}\bigr),
+	\end{equation}
+	bezüglich des Lebesgue-Maßes \(d\Af\) in den Koordinaten
+	\(\Af(k)\), \(k\in E\). Das Skalarprodukt ist gegeben durch
+	\begin{equation}
+		\langle \chi, \psi \rangle_{\mathfrak{H}}
+		= \int_{\mathfrak{K}(G)} \overline{\chi(\Af)}\, \psi(\Af) \, d\Af .
+	\end{equation}
+\end{definition}
+\noindent
 Anfang des 20.~Jahrhunderts wurde zur Erklärung verschiedener Phänomene, die mit den damals etablierten Theorien nicht erklärbar waren, die Quantentheorie entwickelt.\\
 \\
 Die klassischen Theorien beschreiben Kurven, Kräfte und Felder,
@@ -2675,7 +3222,7 @@ Es handelt sich nicht um punktförmige Objekte, die sich von $a$ nach $b$
 bewegen und einen wohldefinierten Ort besitzen, sondern lediglich um Zustände, 
 die die gleiche Diskretheit aufweisen, wie wir sie von Teilchen im klassischen Sinn kennen.
 
-\chapter{Die Klein-Gordon-Gleichung}
+\chapter{Die Klein-Gordon-Gleichung}\label{kap:kleingordon}
 \section{Grundlagen}
 Es verbleibt die Beschreibung von Strom und Ladung, den Quellen des elektromagnetischen Feldes. 
 In der klassischen Theorie folgt für beide Größen eine Kontinuitätsgleichung direkt aus den 
@@ -4360,7 +4907,7 @@ Diese alternative Quantisierung nennen wir die \textbf{zweite Quantisierung.}\\
  Die durch den Isomorphismus induzierte Dynamik auf einem $n$-Teilchenzustand wird genau mit der Dynamik, die man f\"ur $n$ freie klassische Klein-Gordonteilchen erwarten w\"urde \"ubereinstimmen.\\
  Kurz gesagt wir werden die Interpretation der Anregungen des Klein-Gordon Feldes als Teilchen voll rechtfertigen.
  \fi
- \chapter{Skalare Quantenelektrodynamik auf planaren Netzen}\label{chap:QED}
+ \chapter{Skalare Quantenelektrodynamik auf planaren Netzen}\label{kap:qed}
  \section{Der Hilbertraum der Quantenelektrodynamik}
 In diesem Kapitel befassen wir uns mit der Entwicklung eines Modells, dass sowohl die Dynamik der elektromagnetischen Felder als auch die zugehörigen Quellenfelder (Ladung und Strom) quantenmechanisch beschreibt. Wir verwenden als Quellen die mit der Klein-Gordon Dynamik assoziierte Ladung und Stroms der Kontinuitätsgleichung.
 \\
