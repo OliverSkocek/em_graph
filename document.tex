@@ -1184,7 +1184,7 @@ Die metrischen Operatoren sind hier Vielfache der kombinatorischen:
 \mathrm{grad}_{D,\lambda}=\frac{\sqrt3}{a}\,\mathrm{grad}_D,\qquad
 \mathrm{rot}_\lambda=\frac{4}{\sqrt3\,a}\,\mathrm{rot}.
 \]
-Man prüft daran leicht Proposition~\ref{prop:metr_adj} nach, etwa
+Man prüft daran leicht Satz~\ref{prop:metr_adj} nach, etwa
 \(\mathrm{grad}_\lambda\Tl
 =\mathbb{A}_D^{-1}\,\mathrm{grad}_\lambda^{\mathsf T}\,r_D r
 =\frac{4}{3a}\,\mathrm{grad}^{\mathsf T}=-\mathrm{div}_\lambda\).
@@ -1380,7 +1380,7 @@ wir ein diskretes Analogon.
 		= \frac{|V|-1}{\min_{e\in E}\kappa(e)}\,
 		\langle u, -\Delta_\kappa u\rangle_{\mathfrak{E}}.
 	\end{align*}
-	Im letzten Schritt haben wir Proposition~\ref{prop:gew_lap} benutzt.
+	Im letzten Schritt haben wir Satz~\ref{prop:gew_lap} benutzt.
 	Für $x\in\partial V$ ist $u(x)=0$, und die Abschätzung gilt trivial.
 	Summation über alle $x\in V$ liefert die Behauptung.
 \end{proof}
@@ -1421,7 +1421,7 @@ Eindeutigkeitsergebnis für das Poisson-Problem zu formulieren.
 	\]
 	Es genügt also zu zeigen, dass $L$ invertierbar ist. Da $\hat w$ auf
 	$\partial V$ verschwindet, gilt nach der Poincaré-Ungleichung
-	(Proposition~\ref{prop:poincare})
+	(Satz~\ref{prop:poincare})
 	\[
 	\langle w, L w\rangle
 	= \langle \hat w, -\Delta_\kappa \hat w\rangle_{\mathfrak{E}}
@@ -1435,7 +1435,7 @@ Eindeutigkeitsergebnis für das Poisson-Problem zu formulieren.
 	\\
 	\emph{Fall $\partial V = \emptyset$.} Die Gleichung lautet
 	$-\Delta_\kappa u = f$ auf ganz $V$. Nach
-	Proposition~\ref{prop:gew_lap} ist $\Delta_\kappa$ symmetrisch, also
+	Satz~\ref{prop:gew_lap} ist $\Delta_\kappa$ symmetrisch, also
 	ist $\operatorname{Bild}(\Delta_\kappa)=\ker(\Delta_\kappa)^\perp$, und
 	der Kern besteht aus den konstanten Funktionen. Eine Lösung existiert
 	also genau dann, wenn $f$ orthogonal zu den Konstanten ist, und zwei
@@ -1469,7 +1469,7 @@ allein durch die Randbedingung dargestellt: \(\partial V=\{2,3\}\) mit
 Wir ordnen die Kanten als \(\{1,2\}\), \(\{1,3\}\), \(\{1,4\}\),
 \(\{3,4\}\), \(\{2,4\}\) mit den Widerständen \(500\), \(1000\), \(2000\),
 \(4700\) und \(400\) und wählen eine beliebige Ausrichtung. Nach
-Proposition~\ref{prop:gew_lap} hängt das Ergebnis davon nicht ab. Mit
+Satz~\ref{prop:gew_lap} hängt das Ergebnis davon nicht ab. Mit
 dieser Ausrichtung ist
 \[
 \mathrm{grad}=
@@ -1494,7 +1494,7 @@ ergibt
 	-47 & -235 & -20 & 302
 \end{pmatrix}.
 \]
-Jede Zeilensumme ist Null, wie es nach Proposition~\ref{prop:gew_lap}
+Jede Zeilensumme ist Null, wie es nach Satz~\ref{prop:gew_lap}
 sein muss. Wie im Beweis von Theorem~\ref{thm:poisson} streichen wir die
 Zeilen und Spalten zu den Randknoten \(2\) und \(3\). Die rechte Seite ist
 \(f|_I+(\Delta_\kappa\tilde g)|_I\), und nach Multiplikation mit
@@ -1575,7 +1575,7 @@ beide Formulierungen zusammenfallen.
 	$\sum_{x}\mathbb{A}_D(x)\rho(x)=0$ lautet.
 \end{proof}
 \noindent
-Die Proposition hat eine anschauliche Deutung. $\mathbb{A}_D(x)\rho(x)$
+Die Satz hat eine anschauliche Deutung. $\mathbb{A}_D(x)\rho(x)$
 ist die Ladung in der dualen Zelle um $x$. Eine Kante $e$ verhält sich wie
 ein leitender Streifen der Länge $r(e)$ und der Breite $r_D(e)$, und ein
 solcher Streifen hat bei Flächenleitfähigkeit $1$ den Leitwert
@@ -1585,7 +1585,7 @@ geschlossenen Fläche ohne geerdete Ecken die Gesamtladung verschwinden
 muss.
 \\
 \\
-Nach Proposition~\ref{prop:metr_adj} ist
+Nach Satz~\ref{prop:metr_adj} ist
 $-\mathrm{div}_\lambda\,\mathrm{grad}_\lambda
 =\mathrm{grad}_\lambda\Tl\,\mathrm{grad}_\lambda$. Der metrische
 Laplace-Operator ist daher symmetrisch und positiv semidefinit bezüglich
@@ -1596,7 +1596,7 @@ im Allgemeinen aber nicht symmetrisch.
 Wir setzen das Beispiel aus Abschnitt~\ref{sec:tetraeder} fort. Für das
 reguläre Tetraeder mit Kantenlänge $a$ ist $\kappa=r_D/r=1/\sqrt3$ auf
 allen Kanten. Da jede Ecke mit jeder anderen verbunden ist, folgt aus
-Proposition~\ref{prop:gew_lap}
+Satz~\ref{prop:gew_lap}
 \[
 -\Delta_\kappa=\frac{1}{\sqrt3}\,(4I-J),
 \]
@@ -1618,7 +1618,7 @@ denn in zwei Dimensionen sind Potentialdifferenzen unter Streckungen
 invariant.
 \\
 \\
-Ohne geerdete Ecke verlangt Teil~2 der Proposition eine Gesamtladung Null.
+Ohne geerdete Ecke verlangt Teil~2 der Satz eine Gesamtladung Null.
 Bringen wir etwa $Q$ an der Ecke $1$ und $-Q$ an der Ecke $4$ an, so ist
 $(4I-J)(\delta_1-\delta_4)=4(\delta_1-\delta_4)$, und die Lösungen sind
 \[
@@ -1691,7 +1691,7 @@ Buchstaben.
 Ausgeschrieben ist zum Beispiel
 $\mathrm{div}_\lambda(\epsilon \Ef)=\mathbb{A}_D^{-1}\,\mathrm{div}(r_D\,\epsilon \Ef)$
 und $\mathrm{rot}_\lambda(\Ef)=\mathbb{A}^{-1}\,\mathrm{rot}(r \Ef)$. Nach
-Proposition~\ref{prop:metr_adj} ist
+Satz~\ref{prop:metr_adj} ist
 $-\mathrm{grad}_{D,\lambda}=\mathrm{rot}_\lambda\Tl$. Das Ampèresche Gesetz
 lautet also
 $\mathrm{rot}_\lambda\Tl\bigl(\tfrac1\mu \Bf\bigr)=\epsilon \Ef'+\Jf$, das
@@ -1792,7 +1792,7 @@ $\sum_k r(k)\,r_D(k)\,\Ef(k)^2$ genau $h^2\,|E|^2$ pro Gitterzelle.
 \\
 Faradaysches und Ampèresches Gesetz bestimmen die zeitliche Entwicklung
 der Felder. Die beiden Gaußschen Gesetze sind dagegen Nebenbedingungen.
-Die folgende Proposition zeigt, dass sie erhalten bleiben, sobald sie zur
+Die folgende Satz zeigt, dass sie erhalten bleiben, sobald sie zur
 Zeit \(0\) gelten, und dass dies genau dann der Fall ist, wenn die Quellen
 die Ladung erhalten.
 \begin{proposition}[Kontinuitätsgleichung]\label{prop:kontinuitaet}
@@ -1869,7 +1869,7 @@ die Ladung erhalten.
 	Jede Ladung besitzt eine Gegenladung, denn die Feldlinien können nicht
 	ins Unendliche entweichen. Das entspricht der Lösbarkeitsbedingung des
 	Poisson-Problems ohne Randecken in
-	Proposition~\ref{prop:metr_poisson}.
+	Satz~\ref{prop:metr_poisson}.
 \end{remark}
 \noindent
 Es genügt also, das Faradaysche und das Ampèresche Gesetz zu lösen. Sie
@@ -1963,7 +1963,7 @@ an die Ladung \(\rho\) und den Strom \(\Jf\). Im Folgenden geben wir den
 Strom \(\Jf\) als zeitabhängige Funktion vor und definieren die Ladung
 durch das Gaußsche Gesetz,
 \(\rho=\mathrm{div}_\lambda(\epsilon\,\Ef)\). Nach
-Proposition~\ref{prop:kontinuitaet} erfüllen \(\rho\) und \(\Jf\) dann
+Satz~\ref{prop:kontinuitaet} erfüllen \(\rho\) und \(\Jf\) dann
 automatisch die Kontinuitätsgleichung. Mit
 \(-\mathrm{grad}_{D,\lambda}=\mathrm{rot}_\lambda\Tl\) reduziert sich die
 Potentialformulierung der Maxwell-Gleichungen auf die eine Gleichung
@@ -2006,7 +2006,7 @@ Eichtransformation die Felder nicht, also
 	\]
 \end{proposition}
 \begin{proof}
-	Die Inklusion \(\supseteq\) ist die Bemerkung vor der Proposition.
+	Die Inklusion \(\supseteq\) ist die Bemerkung vor der Satz.
 	Sei umgekehrt \((\phi, \Af) \in \ker(T)\). Dann ist
 	\(\mathrm{rot}\bigl(r\,\Af(t)\bigr)=0\) für alle \(t\). Nach
 	Theorem~\ref{thm:derham} ist \(\ker(\mathrm{rot})=\operatorname{Bild}(\mathrm{grad})\)
@@ -2041,7 +2041,7 @@ Eichtransformation die Felder nicht, also
 \begin{proof}
 	\(T(\phi_1,\Af_1)=T(\phi_2,\Af_2)\) gilt genau dann, wenn
 	\((\phi_1-\phi_2,\Af_1-\Af_2)\in\ker(T)\) ist, nach
-	Proposition~\ref{prop:kern_T} also genau dann, wenn
+	Satz~\ref{prop:kern_T} also genau dann, wenn
 	\((\phi_1,\Af_1)=\gamma_\xi(\phi_2,\Af_2)\) für ein \(\xi\) gilt.
 \end{proof}
 \noindent
@@ -2059,7 +2059,7 @@ Maxwell-Gleichungen.
 \\
 Als Nächstes lösen wir die Maxwell-Gleichungen in Potentialdarstellung
 \eqref{eq:potential_ampere} im stromlosen Fall \(\Jf \equiv 0\). Nach
-Proposition~\ref{prop:potentiale_existenz} besitzt jede Lösung Potentiale
+Satz~\ref{prop:potentiale_existenz} besitzt jede Lösung Potentiale
 mit \(\phi\equiv0\). Diese Wahl heißt \textbf{zeitliche Eichung}. In ihr
 wird \eqref{eq:potential_ampere} zu
 \begin{equation}\label{eq:wellengleichung}
@@ -2164,7 +2164,7 @@ Abbildungen \(L\).
 	=\epsilon\,L\,\Af=-\epsilon\,\Af''=\epsilon\,\Ef' .
 	\]
 	Mit \(\Jf=0\) und konstantem \(\rho\) ist die Kontinuitätsgleichung
-	erfüllt. Nach Proposition~\ref{prop:kontinuitaet} gilt daher auch das
+	erfüllt. Nach Satz~\ref{prop:kontinuitaet} gilt daher auch das
 	Gaußsche Gesetz für alle \(t\).
 \end{proof}
 \begin{remark}[Explizite Form]\label{bem:explizit}
@@ -2193,7 +2193,7 @@ Abbildungen \(L\).
 \noindent
 Zum Abschluss geben wir eine weitere Darstellung der Maxwell-Gleichungen,
 die \textbf{Hamiltonsche Formulierung der Maxwell-Theorie}. Sie
-orientiert sich an der Energie aus Proposition~\ref{prop:energie}. In der
+orientiert sich an der Energie aus Satz~\ref{prop:energie}. In der
 Potentialdarstellung \eqref{eq:potential_ampere} tritt dabei zunächst ein
 Problem auf: Das Skalarpotential \(\phi\) wird durch die Gleichung nicht
 bestimmt. Mit jeder Lösung \((\phi,\Af)\) ist auch
@@ -2204,7 +2204,7 @@ kanonisch konjugierten Impuls.
 \\
 Wir eliminieren es deshalb durch die zeitliche Eichung \(\phi\equiv0\), die in der Literatur auch
 Hamilton- oder Weyl-Eichung heißt. Nach
-Proposition~\ref{prop:potentiale_existenz} besitzt jede Lösung Potentiale
+Satz~\ref{prop:potentiale_existenz} besitzt jede Lösung Potentiale
 in dieser Eichung. Eine solche Einschränkung der Eichfreiheit nennt man
 \emph{Eichfixierung}. Sie legt das Vektorpotential aber noch nicht
 eindeutig fest: Eine Eichtransformation \(\gamma_\xi\) erhält die
@@ -2262,7 +2262,7 @@ Resteichtransformation aus Definition~\ref{def:resteich}.
 \end{definition}
 \noindent
 Mit \(\Pf=-\epsilon\Ef\) sind die ersten beiden Terme die elektrische und
-die magnetische Energie aus Proposition~\ref{prop:energie}.
+die magnetische Energie aus Satz~\ref{prop:energie}.
 \\
 \begin{theorem}[Hamiltonsche Gleichungen]\label{thm:hamiltongl}
 	Sei \(G\) ein metrisches Netz, \(\epsilon\), \(\mu\), \(\Jf\) und \(H\)
@@ -2295,7 +2295,7 @@ die magnetische Energie aus Proposition~\ref{prop:energie}.
 	Nach Definition der Transponierten ist der Gradient des magnetischen
 	Terms
 	\(\mathrm{rot}_\lambda\Tl\bigl(\tfrac{\mathrm{rot}(r\Af)}{\mu\mathbb{A}}\bigr)\),
-	und nach Proposition~\ref{prop:metr_adj} ist das
+	und nach Satz~\ref{prop:metr_adj} ist das
 	\(-\,r_D^{-1}\mathrm{grad}_D\bigl(\tfrac{\mathrm{rot}(r\Af)}{\mu\mathbb{A}}\bigr)\).
 	Der Gradient des Stromterms ist \(-\Jf(t)\).
 	Analog ergibt daher das Einsetzen von \eqref{eq:Hamilton} in
@@ -2325,7 +2325,7 @@ die magnetische Energie aus Proposition~\ref{prop:energie}.
 \end{remark}
 \noindent
 Vergleichen wir \eqref{eq:Hamilton} mit der Energiebilanz aus
-Proposition~\ref{prop:energie}, so erkennen wir, dass die ersten beiden
+Satz~\ref{prop:energie}, so erkennen wir, dass die ersten beiden
 Terme genau die dort definierte Energie sind. Der übrige Term
 kompensiert die zeitliche Änderung der Energie: Mit \(\Ef=-\Af'\) ist
 \(\frac{d}{dt}\bigl(-\langle\Af,\Jf\rangle_{\lambda\mathfrak{K}}\bigr)
@@ -2343,86 +2343,77 @@ Gesetz? Beschränken wir uns auf die zeitliche Eichung. Wegen
 \]
 Es ist keine Bewegungsgleichung, sondern eine Bedingung an den Impuls.
 Erfüllen \(\rho\) und \(\Jf\) die Kontinuitätsgleichung, so bleibt sie
-nach Proposition~\ref{prop:kontinuitaet} erhalten, sobald sie für die
+nach Satz~\ref{prop:kontinuitaet} erhalten, sobald sie für die
 Anfangsdaten \(\Pf_0\) und \(\rho_0\) gilt. Im ladungsfreien und
 stromlosen Fall \(\rho\equiv0\), \(\Jf\equiv0\) ergibt sich die
 Nebenbedingung
 \[
 \mathrm{div}_\lambda(\Pf) = 0.
 \]
-Wegen \(\mathrm{div}_\lambda=-\mathrm{grad}_\lambda\Tl\) und
-\(\ker(\mathrm{rot}_\lambda)=\operatorname{Bild}(\mathrm{grad}_\lambda)\)
-nach dem de-Rham-Satz gilt, mit orthogonalen Komplementen bezüglich
-\(\langle\cdot,\cdot\rangle_{\lambda\mathfrak{K}}\),
+Wegen \(\mathrm{div}_\lambda=-\mathrm{grad}_\lambda\Tl\) ist
+\(\ker(\mathrm{div}_\lambda)=\operatorname{Bild}(\mathrm{grad}_\lambda)^\perp\),
+mit dem orthogonalen Komplement bezüglich
+\(\langle\cdot,\cdot\rangle_{\lambda\mathfrak{K}}\). Der Raum
+\(W:=\operatorname{Bild}(\mathrm{grad}_\lambda)\) ist nach dem
+de-Rham-Satz gleich \(\ker(\mathrm{rot}_\lambda)\), also genau der Raum,
+auf dem der magnetische Term der Hamiltonfunktion verschwindet. Er besteht
+aus den reinen Eichfreiheitsgraden. Für das Vektorpotential wählen wir als
+Komplement von \(W\) den \textbf{physikalischen Unterraum}
 \[
-\ker(\mathrm{div}_\lambda)
-= \operatorname{Bild}(\mathrm{grad}_\lambda)^\perp
-= \ker(\mathrm{rot}_\lambda)^\perp .
+\mathfrak{K}_{\mathrm{phys}}:=\ker(\mathrm{div}_\lambda\circ\epsilon)
+=\bigl\{\Af\in\mathfrak{K}(G):\mathrm{div}_\lambda(\epsilon\Af)=0\bigr\}.
 \]
-Der Raum \(\ker(\mathrm{rot}_\lambda)\) ist genau der Raum, auf dem der
-magnetische Term der Hamiltonfunktion verschwindet. Er besteht aus den
-reinen Eichfreiheitsgraden. Wir können das Problem daher auf den
-\textbf{physikalischen Unterraum}
-\(\mathfrak{K}_{\mathrm{phys}}:=\ker(\mathrm{rot}_\lambda)^\perp\)
-einschränken.
+Er ist das bezüglich
+\(\langle x,y\rangle_\epsilon:=\langle x,\epsilon\,y\rangle_{\lambda\mathfrak{K}}\)
+orthogonale Komplement von \(W\), denn
+\(\langle\mathrm{grad}_\lambda\xi,\Af\rangle_\epsilon
+=-\langle\xi,\mathrm{div}_\lambda(\epsilon\Af)\rangle_{\lambda\mathfrak{E}}\).
+Die Nebenbedingung \(\mathrm{div}_\lambda(\Pf)=0\) besagt gerade, dass das
+elektrische Feld \(\Ef=-\epsilon^{-1}\Pf\) in \(\mathfrak{K}_{\mathrm{phys}}\)
+liegt.
 \\
 \begin{proposition}[Physikalischer Unterraum]\label{prop:phys_unterraum}
-	Sei \(G\) ein planares metrisches Netz, \(\Jf\equiv0\), und sei \(P\)
-	die bezüglich \(\langle\cdot,\cdot\rangle_{\lambda\mathfrak{K}}\)
+	Sei \(G\) ein planares metrisches Netz, \(\Jf\equiv0\), und sei
+	\(P_\epsilon\) die bezüglich \(\langle\cdot,\cdot\rangle_\epsilon\)
 	orthogonale Projektion auf \(\mathfrak{K}_{\mathrm{phys}}\). Lösen
 	\(\Af\) und \(\Pf\) die Hamiltonschen Gleichungen mit
 	\(\mathrm{div}_\lambda(\Pf_0)=0\), so gilt:
 	\begin{enumerate}
-		\item \(\Pf(t)\in\mathfrak{K}_{\mathrm{phys}}\) für alle \(t\).
-		\item \(\Af_\perp:=P\Af\) und \(\Pf\) lösen
+		\item \(\mathrm{div}_\lambda\bigl(\Pf(t)\bigr)=0\) für alle \(t\).
+		\item \(\Af_\perp:=P_\epsilon\Af\) und \(\Pf\) lösen
 		\[
-		\Af_\perp' = P\,\epsilon^{-1}\Pf,
+		\Af_\perp' = \epsilon^{-1}\Pf,
 		\qquad
-		\Pf' = -\,\mathrm{rot}_\lambda\Tl\,\mu^{-1}\,\mathrm{rot}_\lambda(\Af_\perp),
+		\Pf' = -\,\mathrm{rot}_\lambda\Tl\,\mu^{-1}\,\mathrm{rot}_\lambda(\Af_\perp).
 		\]
-		also die Hamiltonschen Gleichungen zu
-		\[
-		H_{\mathrm{phys}}(\Pf,\Af_\perp)
-		=\frac12\bigl\langle \Pf, P\epsilon^{-1}\Pf\bigr\rangle_{\lambda\mathfrak{K}}
-		+\frac12\bigl\langle \mathrm{rot}_\lambda(\Af_\perp),
-		\mu^{-1}\mathrm{rot}_\lambda(\Af_\perp)\bigr\rangle_{\lambda\mathfrak{F}}
-		\]
-		auf \(\mathfrak{K}_{\mathrm{phys}}\times\mathfrak{K}_{\mathrm{phys}}\).
-		\item Die Felder \(\Ef\) und \(\Bf\) hängen nur von \(\Pf\) und
-		\(\Af_\perp\) ab.
+		\item Der Eichanteil \((1-P_\epsilon)\Af\) ist zeitlich konstant.
+		\item Die Felder \(\Ef\) und \(\Bf\) und die Hamiltonfunktion hängen
+		nur von \(\Pf\) und \(\Af_\perp\) ab.
 	\end{enumerate}
 \end{proposition}
 \begin{proof}
-	Da \((1-P)\Af\) in \(\ker(\mathrm{rot}_\lambda)\) liegt, ist
-	\(\mathrm{rot}_\lambda(\Af)=\mathrm{rot}_\lambda(\Af_\perp)\). Die zweite
-	Hamiltonsche Gleichung lautet daher
+	Da \((1-P_\epsilon)\Af\) in \(W=\ker(\mathrm{rot}_\lambda)\) liegt, ist
+	\(\mathrm{rot}_\lambda(\Af)=\mathrm{rot}_\lambda(\Af_\perp)\). Die
+	zweite Hamiltonsche Gleichung lautet daher
 	\(\Pf'=-\mathrm{rot}_\lambda\Tl\,\mu^{-1}\,\mathrm{rot}_\lambda(\Af_\perp)\).
 	Ihre rechte Seite liegt in
-	\(\operatorname{Bild}(\mathrm{rot}_\lambda\Tl)
-	=\ker(\mathrm{rot}_\lambda)^\perp=\mathfrak{K}_{\mathrm{phys}}\), das
-	zeigt 1. 
-	\\
-	\\
-	Anwenden von \(P\) auf die erste Hamiltonsche Gleichung
-	\(\Af'=\epsilon^{-1}\Pf\) gibt die erste Gleichung in 2. Für
-	\(\Pf\in\mathfrak{K}_{\mathrm{phys}}\) ist
-	\(\langle\Pf,\epsilon^{-1}\Pf\rangle_{\lambda\mathfrak{K}}
-	=\langle\Pf,P\epsilon^{-1}\Pf\rangle_{\lambda\mathfrak{K}}\), da \(P\)
-	bezüglich \(\langle\cdot,\cdot\rangle_{\lambda\mathfrak{K}}\) symmetrisch
-	ist. Die Gradienten von \(H_{\mathrm{phys}}\) innerhalb von
-	\(\mathfrak{K}_{\mathrm{phys}}\) sind daher genau die rechten Seiten in
-	2. Schließlich ist \(\Ef=-\epsilon^{-1}\Pf\) und
-	\(\Bf=\mathrm{rot}_\lambda(\Af)=\mathrm{rot}_\lambda(\Af_\perp)\), das
-	zeigt 3.
+	\(\operatorname{Bild}(\mathrm{rot}_\lambda\Tl)=\ker(\mathrm{rot}_\lambda)^\perp
+	=W^\perp=\ker(\mathrm{div}_\lambda)\), das zeigt 1. Nach 1 und der
+	ersten Hamiltonschen Gleichung ist
+	\(\Af'=\epsilon^{-1}\Pf\in\mathfrak{K}_{\mathrm{phys}}\), also
+	\(P_\epsilon\Af'=\Af'\) und \((1-P_\epsilon)\Af'=0\). Das zeigt 2 und 3.
+	Schließlich ist \(\Ef=-\epsilon^{-1}\Pf\) und
+	\(\Bf=\mathrm{rot}_\lambda(\Af_\perp)\), und die Hamiltonfunktion hängt
+	für \(\Jf\equiv0\) von \(\Af\) nur über \(\mathrm{rot}_\lambda(\Af)\) ab.
 \end{proof}
 \noindent
-Der Eichanteil \((1-P)\Af\) entwickelt sich nach
-\(\bigl((1-P)\Af\bigr)'=(1-P)\epsilon^{-1}\Pf\) mit, wirkt aber auf nichts
-zurück. Ist \(\epsilon\) konstant, so ist \(P\epsilon^{-1}=\epsilon^{-1}\),
-und der Eichanteil bleibt konstant. Andernfalls koppelt \(\epsilon\) den
-physikalischen Unterraum an die Eichrichtungen, und der kinetische Term
-enthält die Projektion \(P\). Mit Ladungen ist genau das der Ursprung des
-Coulomb-Terms in Kapitel~\ref{kap:qed}.
+Physikalischer Anteil und Eichanteil entkoppeln also für jedes
+\(\epsilon\) vollständig: Der Eichanteil bleibt konstant, und
+\(\Af_\perp\) bewegt sich wie das ganze Vektorpotential, nur ohne
+Eichanteil. Mit Ladungen ist \(\mathrm{div}_\lambda(\Pf)=-\rho\ne0\). Dann
+kommt zum Impuls ein Anteil hinzu, der durch \(\rho\) über das
+Poisson-Problem aus Kapitel~\ref{kap:poisson} festgelegt ist, und seine
+Energie ist der Coulomb-Term in Kapitel~\ref{kap:qed}.
 \newpage
 \section{Quantentheorie des elektromagnetischen Feldes}
 Anfang des 20.~Jahrhunderts wurde zur Erklärung verschiedener Phänomene,
@@ -2442,10 +2433,13 @@ Maxwell-Gleichungen auf planaren metrischen Netzen. Ausgangspunkt ist die
 Hamiltonsche Formulierung der Theorie (Theorem~\ref{thm:hamiltongl}).
 \\
 \\
-Der Zustand eines quantenmechanischen Systems ist, wie bekannt, ein
-Strahl in einem komplexen Hilbertraum \(\mathfrak{H}\), typischerweise
+Der Zustand eines quantenmechanischen Systems ist, wie bekannt, ein Strahl
+in einem komplexen Hilbertraum \(\mathfrak{H}\), typischerweise
 repräsentiert durch einen Vektor \(\psi\in \mathfrak{H}\) mit Norm
-\(\|\psi\| = \sqrt{\langle \psi, \psi\rangle}=1\).
+\(\|\psi\| = \sqrt{\langle \psi, \psi\rangle}=1\). Wir beginnen mit dem
+naheliegenden Ansatz und quantisieren alle Kantenfreiheitsgrade des
+Vektorpotentials. Ob dieser Raum für die Physik ausreicht, prüfen wir
+anschließend am Gaußschen Gesetz.
 \\
 \begin{definition}\label{def:quanten_hilbertraum}
 	Sei \(G\) ein planares metrisches Netz. Der \textbf{Hilbertraum der
@@ -2455,572 +2449,787 @@ repräsentiert durch einen Vektor \(\psi\in \mathfrak{H}\) mit Norm
 		\mathfrak{H} = L^2\bigl(\mathfrak{K}(G), \mathbb{C}\bigr),
 	\end{equation}
 	bezüglich des Lebesgue-Maßes \(d\Af\) in den Koordinaten
-	\(\Af(k)\), \(k\in E\). Das Skalarprodukt ist gegeben durch
+	\(\Af_k=\Af(k)\), \(k\in E\). Das Skalarprodukt ist gegeben durch
 	\begin{equation}
 		\langle \chi, \psi \rangle_{\mathfrak{H}}
 		= \int_{\mathfrak{K}(G)} \overline{\chi(\Af)}\, \psi(\Af) \, d\Af .
 	\end{equation}
 \end{definition}
 \noindent
-Anfang des 20.~Jahrhunderts wurde zur Erklärung verschiedener Phänomene, die mit den damals etablierten Theorien nicht erklärbar waren, die Quantentheorie entwickelt.\\
+Als Nächstes soll die Schrödingergleichung für das elektromagnetische Feld
+formuliert werden. Schreibt man die Hamiltonfunktion \eqref{eq:Hamilton}
+in den Koordinaten \(\Af_k\) mit den konjugierten Impulsen
+\((r\,r_D)(k)\,\Pf(k)\), siehe die Bemerkung nach
+Theorem~\ref{thm:hamiltongl}, so zeigt sich, dass das Problem äquivalent
+zur Bewegung von \(|E|\) Punktmassen mit den Massen
+\((\epsilon\,r\,r_D)(k)\), \(k\in E\), im Potential der magnetischen
+Energie ist. Für die Operatoren brauchen wir einen geeigneten dichten
+Definitionsbereich.
 \\
-Die klassischen Theorien beschreiben Kurven, Kräfte und Felder,
-während in der Quantenmechanik Zustandsvektoren, Operatoren und Distributionen die entsprechenden Rollen übernehmen. Die messbaren Größen bleiben identisch, nur die mathematischen Strukturen zu ihrer Beschreibung werden komplexer.\\
-\\
-In diesem Abschnitt formulieren wir eine Quantentheorie der Maxwell-Gleichungen auf planaren metrischen Netzen. Ausgangspunkt ist die Hamiltonsche Formulierung der Theorie (Theorem~\ref{thm:hamiltongl}).\\
-\\
-Der Zustand eines quantenmechanischen Systems ist, wie bekannt, ein Strahl in einem komplexen Hilbertraum \(\mathfrak{H}\) typischerweise repräsentiert durch einen Vektor \(\psi\in \mathfrak{H}\) mit Norm \(||\psi|| = \sqrt{\langle \psi, \psi\rangle}=1\).
-\begin{definition} \label{def:quanten_hilbertraum}
-	Sei \(G\) ein planares metrisches Netz und \(r>0\) eine Kantenfunktion. 
-	Der \textbf{Hilbertraum der quantisierten Maxwell-Theorie} ist definiert als 
-	der Raum der quadratintegrierbaren, komplexwertigen Funktionen auf \(\mathfrak{K}(G)\):
-	\begin{equation}
-		\mathfrak{H} = L^2(\mathfrak{K}(G), \mathbb{C}; \lambda),
-	\end{equation}
-	bezüglich des Lebesgue-Maßes \(\lambda\). Das Skalarprodukt ist gegeben durch
-	\begin{equation}
-		\langle \phi, \psi \rangle_{\mathfrak{H}} = \int_{\mathfrak{K}(G)} \overline{\phi(a)}\, \psi(a) \, d\lambda(a).
-	\end{equation}
-\end{definition}
-\noindent
-Als Nächstes soll die Schrödingergleichung für das elektromagnetische Feld formuliert werden. 
-Eine Betrachtung der Hamiltonfunktion \eqref{eq:Hamilton} zeigt, dass das Problem 
-äquivalent zur Bewegung von \( |E| \) Punktmassen mit Massen \((\epsilon\,rr_D)(k)\) 
-für jedes \( k \in E \) im entsprechenden Potential ist.
 \begin{definition}\label{def:hermite_raum}
-	Sei $G$ ein planares metrisches Netz. Gegeben seien positive Kantenfunktionen
-	$r,\epsilon:E\to\mathbb R_{>0}$, eine positive Flächenfunktion
-	$\mu:F\to\mathbb R_{>0}$ sowie eine Familie $\hat j(t)$, $t\in\mathbb R$, von
-	Operatoren auf $\mathfrak H(G)=L^2(\mathfrak K(G),\mathbb C;\lambda)$, welche die
-	externe Stromdichte beschreibt.\\
-	\\
-	Wir setzen voraus, dass jedes $\hat j(t)$ den unten
-	definierten Raum $\mathcal D$ in sich abbildet und auf $\mathcal D$ symmetrisch ist
-	(etwa die Multiplikation mit einer Kantenfunktion $j(t)\in\mathfrak K(G)$), und dass
-	$t\mapsto\hat j(t)\psi$ für jedes $\psi\in\mathcal D$ stetig in $\mathfrak H(G)$ ist.
-	\\
-	\\
-	Für $a\in\mathfrak K(G)$ und $\alpha\in\mathbb N_0^E$ sei
-	$a^\alpha:=\prod_{k\in E}a_k^{\alpha_k}$.
-	Der \textbf{Hermite-Polynomraum} der Maxwell-Theorie ist definiert als
+	Sei \(G\) ein planares metrisches Netz. Für \(\Af\in\mathfrak{K}(G)\)
+	und \(\alpha\in\mathbb{N}_0^E\) sei
+	\(\Af^\alpha:=\prod_{k\in E}\Af_k^{\alpha_k}\). Der
+	\textbf{Hermite-Polynomraum} der Maxwell-Theorie ist
 	\begin{equation}
-		\mathcal D=\operatorname{span}\bigl\{\,g_{\alpha,M}\;:\;
-		\alpha\in\mathbb N_0^E,\;M\in\mathcal M\bigr\}\subseteq\mathfrak H(G),
+		\mathcal D=\operatorname{span}\bigl\{\,g_{\alpha,N}\;:\;
+		\alpha\in\mathbb{N}_0^E,\;N\in\mathcal N\bigr\}\subseteq\mathfrak{H}
 	\end{equation}
 	mit
 	\begin{equation}
-		g_{\alpha,M}(a):=a^\alpha\,e^{-\frac12\langle a,Ma\rangle},
+		g_{\alpha,N}(\Af):=\Af^\alpha\,e^{-\frac12\langle \Af,N\Af\rangle},
 	\end{equation}
-	wobei $\mathcal M$ die Menge der reellen, symmetrischen, positiv definiten
-	$|E|\times|E|$-Matrizen bezeichnet und $\langle\cdot,\cdot\rangle$ das
-	Standardskalarprodukt auf $\mathbb R^{E}$ ist.
-	Der Raum $\mathcal D$ ist dicht in $\mathfrak H(G)$,
-	invariant unter jeder invertierbaren linearen Koordinatentransformation
-	$a\mapsto Ta$ (dabei geht $M$ in $T^{\mathsf T}MT$ über) sowie unter
-	Multiplikation mit Polynomen und unter partiellen Ableitungen.
+	wobei \(\mathcal N\) die Menge der reellen, symmetrischen, positiv
+	definiten \(|E|\times|E|\)-Matrizen bezeichnet und
+	\(\langle\cdot,\cdot\rangle\) das Standardskalarprodukt auf
+	\(\mathbb{R}^{E}\) ist.
 \end{definition}
-\begin{remark}\label{bem: rl_op}
-Der Raum \(\mathcal{D}\) ist dicht in \(\mathfrak{H}\) und invariant 
-unter den relevanten Operatoren (Multiplikation mit Polynomen und Ableitungen).
+\noindent
+\begin{remark}\label{bem:hermite_raum}
+	Der Raum \(\mathcal D\) ist dicht in \(\mathfrak{H}\), denn er enthält
+	die Hermite-Funktionen, die eine Orthonormalbasis bilden. Er ist
+	invariant unter Multiplikation mit Polynomen, unter partiellen
+	Ableitungen und unter jeder invertierbaren linearen
+	Koordinatentransformation \(\Af\mapsto T\Af\), wobei \(N\) in
+	\(T^{\mathsf T}NT\) übergeht.
 \end{remark}
-\begin{definition} \label{def:hamilton_operator}
-	Der \textbf{(zeitabhängige) Hamiltonoperator} \(\hat{H}(t): \mathcal{D} \to \mathfrak{H}(G)\) 
-	des elektromagnetischen Feldes ist definiert durch\footnote{Der Definitionsbereich 
-		\(D(\hat{H}) = \mathcal{D}\) ist eine dichte Teilmenge von \(\mathfrak{H}(G)\), 
-		invariant unter den Operatoren \(\frac{\partial^2}{\partial a_k^2}\) und Multiplikation 
-		mit polynomiellen Kantenfunktionen.}
-	\begin{equation} \label{eq:quanten_hamilton}
-		\hat{H}(t) = -\sum_{k \in E} \frac{1}{2(\epsilon\,rr_D)(k)} \frac{\partial^2}{\partial a_k^2} 
-		+ \frac{1}{2} \left\langle \frac{\operatorname{rot}(r a)}{\mathbb{A}}, 
-		\frac{\operatorname{rot}(r a)}{\mathbb{A}\mu} \right\rangle_{\lambda\mathfrak{F}} 
-		- \langle a, \hat{j}(t) \rangle_{\lambda\mathfrak{K}}.
-	\end{equation}
-	Dabei bezeichnet \(a = (a_k)_{k \in E}\) die Kantenvariablen (das Vektorpotential).
+\noindent
+\begin{definition}\label{def:hamilton_operator}
+	Seien \(\epsilon:E\to\mathbb{R}_{>0}\) und
+	\(\mu:F\to\mathbb{R}_{>0}\) wie in Definition~\ref{def:hamilton}, und
+	sei \(\Jf\in C\bigl(\mathbb{R},\mathfrak{K}(G)\bigr)\) ein äußerer Strom.
+	Der \textbf{(zeitabhängige) Hamiltonoperator}
+	\(\hat{H}(t): \mathcal{D} \to \mathfrak{H}\) des elektromagnetischen
+	Feldes ist definiert durch
+	\begin{align}
+		\hat{H}(t)
+		&= -\sum_{k \in E} \frac{1}{2(\epsilon\,r\,r_D)(k)}
+		\frac{\partial^2}{\partial \Af_k^2}
+		+ \frac{1}{2} \Bigl\langle \frac{\mathrm{rot}(r \Af)}{\mathbb{A}},
+		\frac{\mathrm{rot}(r \Af)}{\mathbb{A}\mu} \Bigr\rangle_{\lambda\mathfrak{F}}
+		\notag\\
+		&\quad - \bigl\langle \Af, \Jf(t) \bigr\rangle_{\lambda\mathfrak{K}} ,
+		\label{eq:quanten_hamilton}
+	\end{align}
+	wobei die letzten beiden Terme als Multiplikationsoperatoren wirken.
 \end{definition}
+\noindent
 \begin{remark}
-Der kinetische Term entspricht dem klassischen Impulsterm 
-\(\frac{\pi^2}{2\epsilon rr_D}\), wobei in der Quantisierung 
-\(\pi_k \to -i\frac{\partial}{\partial a_k}\) wird. Der Potentialterm ist die 
-quantisierte Version der magnetischen Energie.
+	Der kinetische Term entspricht dem klassischen Term
+	\(\frac12\langle\Pf,\epsilon^{-1}\Pf\rangle_{\lambda\mathfrak{K}}\),
+	wobei in der Quantisierung
+	\(\Pf_k \to -\frac{i}{(r\,r_D)(k)}\frac{\partial}{\partial \Af_k}\)
+	wird, siehe Definition~\ref{def:feldoperatoren}. Der Potentialterm ist
+	die quantisierte Version der magnetischen Energie.
 \end{remark}
-\begin{definition} \label{def:schroedinger}
-	Für \(\psi_0 \in \mathcal{D}\) heißt eine stetig differenzierbare Abbildung 
-	\(\psi: \mathbb{R} \to \mathcal{D}\) eine \textbf{Lösung der zeitabhängigen 
-		Schrödingergleichung}, wenn sie die Gleichung
-	\begin{equation} \label{eq:maxwell_schrödinger}
-		i \frac{d}{dt}\psi(t) = \hat{H}(t)\psi(t),
+\noindent
+\begin{definition}\label{def:schroedinger}
+	Für \(\psi_0 \in \mathcal{D}\) heißt eine stetig differenzierbare
+	Abbildung \(\psi: \mathbb{R} \to \mathcal{D}\) eine \textbf{Lösung der
+		zeitabhängigen Schrödingergleichung}, wenn sie die Gleichung
+	\begin{equation}\label{eq:maxwell_schroedinger}
+		i \frac{d}{dt}\psi(t) = \hat{H}(t)\psi(t)
 	\end{equation}
-	für alle \(t \in \mathbb{R}\) erfüllt und die Anfangsbedingung \(\psi(0) = \psi_0\) gilt.
+	für alle \(t \in \mathbb{R}\) erfüllt und die Anfangsbedingung
+	\(\psi(0) = \psi_0\) gilt.
 \end{definition}
 \noindent
-Meßgrößen werden in der Quantenmechanik durch selbstadjungierte Operatoren dargestellt. 
-Feldgrößen wie die elektrische Feldstärke \(e\), das magnetische Feld \(b\), 
-das Vektorpotential \(a\) oder der zugehörige konjugierte Impuls \(\pi\) 
-werden entsprechend durch operatorwertige Eck-, Kanten- und Flächenfunktionen beschrieben.  
-Diese Operatoren sind in der Regel nur auf einem Teilraum eines (unendlichdimensionalen) komplexen Hilbertraums definiert und unbeschränkt, 
-also nicht stetig.
-\begin{definition} \label{def:feldoperatoren}
-	Sei \(G\) ein planares metrisches Netz und \(\epsilon: E \to \mathbb{R}_{>0}\) eine positive Kantenfunktion, 
-	sowie \(\mu: F \to \mathbb{R}_{>0}\) eine positive Flächenfunktion.  
-	\\
-	\\
-	Für jedes \(k \in E\) bezeichnen wir mit
+Messgrößen werden in der Quantenmechanik durch selbstadjungierte
+Operatoren dargestellt. Feldgrößen wie die elektrische Feldstärke
+\(\Ef\), das magnetische Feld \(\Bf\), das Vektorpotential \(\Af\) oder der
+zugehörige konjugierte Impuls \(\Pf\) werden entsprechend durch
+operatorwertige Ecken-, Kanten- und Flächenfunktionen beschrieben. Diese
+Operatoren sind in der Regel nur auf einem Teilraum eines
+(unendlichdimensionalen) komplexen Hilbertraums definiert und
+unbeschränkt, also nicht stetig.
+\\
+\begin{definition}\label{def:feldoperatoren}
+	Sei \(G\) ein planares metrisches Netz, \(\epsilon: E \to \mathbb{R}_{>0}\)
+	eine positive Kantenfunktion und \(\mu: F \to \mathbb{R}_{>0}\) eine
+	positive Flächenfunktion. Für jedes \(k \in E\) bezeichnen wir mit
 	\begin{align}
-		\hat{a}_k &: \psi \longmapsto 
-		\big(a \mapsto a_k\,\psi(a)\big), \label{eq:ak} \\[4pt]
-		\hat{\pi}_k &: \psi \longmapsto 
-		\big(a \mapsto -\,i\,\frac{\partial\psi}{\partial a_k}(a)\big) \label{eq:pi}
+		\hat{\Af}_k &: \psi \longmapsto
+		\big(\Af \mapsto \Af_k\,\psi(\Af)\big), \label{eq:ak} \\[4pt]
+		\hat{\Pf}_k &: \psi \longmapsto
+		\Big(\Af \mapsto -\,\frac{i}{(r\,r_D)(k)}\,
+		\frac{\partial\psi}{\partial \Af_k}(\Af)\Big) \label{eq:pi}
 	\end{align}
-	den \textbf{Vektorpotentialoperator} \(\hat{a} = (\hat{a}_k)_{k\in E}\) und den 
-	\textbf{konjugierten Impulsoperator} \(\hat{\pi} = (\hat{\pi}_k)_{k\in E}\).  
-	\\
-	\\
-	Die \textbf{elektrischen und magnetischen Feldoperatoren} sind dann gegeben durch
+	den \textbf{Vektorpotentialoperator}
+	\(\hat{\Af} = (\hat{\Af}_k)_{k\in E}\) und den \textbf{konjugierten
+		Impulsoperator} \(\hat{\Pf} = (\hat{\Pf}_k)_{k\in E}\). Die
+	\textbf{elektrischen und magnetischen Feldoperatoren} sind dann gegeben
+	durch
 	\begin{align}
-		\hat{e}_k &= -\frac{\hat{\pi}_k}{(\epsilon\,rr_D)(k)}, \label{eq:ek} \\[4pt]
-		\hat{b} &= \frac{\operatorname{rot}(r \hat{a})}{\mathbb{A}}. \label{eq:b}
+		\hat{\Ef}_k &= -\frac{\hat{\Pf}_k}{\epsilon(k)}, \label{eq:ek} \\[4pt]
+		\hat{\Bf} &= \frac{\mathrm{rot}(r \hat{\Af})}{\mathbb{A}}. \label{eq:b}
 	\end{align}
 \end{definition}
 \noindent
-Hierbei bezeichnet \(a_k\) den Wert der Kantenfunktion \(a\) an der Kante \(k \in E\), 
-und \(\frac{\partial}{\partial a_k}\) die Ableitung nach demselben Argument.  
-Die Definitionsbereiche sind für jedes \(k \in E\) gegeben durch
+Hierbei bezeichnet \(\Af_k\) den Wert der Kantenfunktion \(\Af\) an der
+Kante \(k \in E\) und \(\frac{\partial}{\partial \Af_k}\) die Ableitung
+nach diesem Argument. Die maximalen Definitionsbereiche sind für jedes
+\(k \in E\)
 \begin{equation}
-	D(\hat{\pi}_k) = H^1(\mathfrak{K}(G), \mathbb{C}; \lambda), \qquad
-	D(\hat{a}_k) = \bigl\{\phi\in\mathfrak{H}:\, a_k\phi \in \mathfrak{H}\bigr\}.
+	D(\hat{\Pf}_k) = \Bigl\{\psi\in\mathfrak{H}:\,
+	\frac{\partial\psi}{\partial \Af_k}\in \mathfrak{H}\Bigr\}, \qquad
+	D(\hat{\Af}_k) = \bigl\{\psi\in\mathfrak{H}:\, \Af_k\psi \in \mathfrak{H}\bigr\},
 \end{equation}
-\noindent
-Für jedes Kantenpaar \(k, k' \in E\) gilt die sogenannte \textbf{Vertauschungsrelation}:
+mit der Ableitung im schwachen Sinn. Auf \(\mathcal D\) gilt für jedes
+Kantenpaar \(k, k' \in E\) die \textbf{Vertauschungsrelation}
 \begin{equation}
-	[\hat{a}(k), \hat{\pi}(k')] = i\,\delta_{k,k'}.
+	[\hat{\Af}_k, \hat{\Pf}_{k'}] = \frac{i\,\delta_{k,k'}}{(r\,r_D)(k)} .
 \end{equation}
-\noindent
-Nachdem diese Operatoren den Hermite-Polynomraum invariant lassen, sind auch ihre Kompositionen 
-dicht definiert.
+Der Faktor \(1/(r\,r_D)\) ist, wie in der Bemerkung nach
+Theorem~\ref{thm:hamiltongl} erklärt, das diskrete Gegenstück der
+\(\delta\)-Distribution. Da diese Operatoren den Hermite-Polynomraum
+invariant lassen, sind auch ihre Kompositionen dicht definiert.
 \\
 \\
-Die möglichen Ergebnisse einer Messung einer mit einem selbstadjungierten Operator 
-\(\hat{\Omega}\) verknüpften physikalischen Größe sind die Spektralwerte von \(\hat{\Omega}\).  
-Wäre \(\hat{\Omega}\) ein Operator auf einem endlichdimensionalen Hilbertraum, 
-so entsprächen diese Spektralwerte genau den Eigenwerten, 
-und der Betrag des größten Eigenwerts wäre identisch mit der Operatornorm.  
-In der Quantentheorie muss ein Operator jedoch alle möglichen Werte der Größe, die er beschreibt, 
-als Spektralwerte besitzen.  
-Da insbesondere Größen wie das elektrische Feld unbeschränkt sein können, 
-müssen auch die zugehörigen Operatoren unbeschränkt sein.  
-Dies bedingt, dass der zugrunde liegende Hilbertraum notwendig unendlichdimensional ist 
-und viele der in der Theorie auftretenden Operatoren unstetig sind.
+Die möglichen Ergebnisse einer Messung einer mit einem selbstadjungierten
+Operator \(\hat{\Omega}\) verknüpften physikalischen Größe sind die
+Spektralwerte von \(\hat{\Omega}\). Wäre \(\hat{\Omega}\) ein Operator auf
+einem endlichdimensionalen Hilbertraum, so entsprächen diese Spektralwerte
+genau den Eigenwerten, und der Betrag des größten Eigenwerts wäre
+identisch mit der Operatornorm. In der Quantentheorie muss ein Operator
+jedoch alle möglichen Werte der Größe, die er beschreibt, als
+Spektralwerte besitzen. Da insbesondere Größen wie das elektrische Feld
+unbeschränkt sein können, müssen auch die zugehörigen Operatoren
+unbeschränkt sein. Dies bedingt, dass der zugrunde liegende Hilbertraum
+notwendig unendlichdimensional ist und viele der in der Theorie
+auftretenden Operatoren unstetig sind.
 \paragraph{Interpretation}
 \begin{itemize}
-	\item Jedes Element \(\psi \in \mathfrak{H}\) beschreibt einen möglichen Zustand des quantisierten elektromagnetischen Feldes. 
-	\item Jeder klassischen Observablen \(\Omega\) ist ein selbstadjungierter Operator \(\hat{\Omega}\) auf \(\mathfrak{H}\) zugeordnet. 
-	\item Messergebnisse entsprechen zufälligen Spektralwerten von \(\hat{\Omega}\); 
-	der Erwartungswert eines solchen Messvorgangs ist gegeben durch
+	\item Jedes Element \(\psi \in \mathfrak{H}\) beschreibt einen möglichen
+	Zustand des quantisierten elektromagnetischen Feldes.
+	\item Jeder klassischen Observablen \(\Omega\) ist ein
+	selbstadjungierter Operator \(\hat{\Omega}\) auf \(\mathfrak{H}\)
+	zugeordnet.
+	\item Messergebnisse entsprechen zufälligen Spektralwerten von
+	\(\hat{\Omega}\). Der Erwartungswert eines solchen Messvorgangs ist
+	gegeben durch
 	\[
-	\langle \hat{\Omega} \rangle_\psi:=\frac{\langle \psi, \hat{\Omega}\psi \rangle_{\mathfrak{H}}}{\langle \psi, \psi \rangle_{\mathfrak{H}}}.
+	\langle \hat{\Omega} \rangle_\psi:=
+	\frac{\langle \psi, \hat{\Omega}\psi \rangle_{\mathfrak{H}}}
+	{\langle \psi, \psi \rangle_{\mathfrak{H}}}.
 	\]
 \end{itemize}
 \noindent
-Widmen wir uns dem Korrespondenzprinzip zwischen klassischer und quantenmechanischer Theorie. 
-Wir zeigen, dass die Erwartungswerte der Feldoperatoren aus Definition~\ref{def:feldoperatoren} 
-die diskreten Maxwell-Gleichungen \eqref{eq:disk-faraday} erfüllen.
-\begin{theorem}[Ehrenfest-Theorem] \label{thm:ehrenfest}
-	Sei \(G\) ein planares metrisches Netz, \(\epsilon: E \to \mathbb{R}_{>0}\) eine positive 
-	Kantenfunktion, \(\mu: F \to \mathbb{R}_{>0}\) eine positive Flächenfunktion und 
-	\(\psi: \mathbb{R} \to \mathfrak{H}(G)\) eine Lösung der Schrödingergleichung 
-	\eqref{eq:maxwell_schrödinger}. Dann gelten die Erwartungswertgleichungen:
+Widmen wir uns dem Korrespondenzprinzip zwischen klassischer und
+quantenmechanischer Theorie. Wir zeigen, dass die Erwartungswerte der
+Feldoperatoren aus Definition~\ref{def:feldoperatoren} das Ampèresche
+Gesetz \eqref{eq:disk-ampere} und das Faradaysche Gesetz
+\eqref{eq:disk-faraday} erfüllen.
+\\
+\begin{theorem}[Ehrenfest-Theorem]\label{thm:ehrenfest}
+	Sei \(G\) ein planares metrisches Netz, \(\epsilon: E \to \mathbb{R}_{>0}\)
+	eine positive Kantenfunktion, \(\mu: F \to \mathbb{R}_{>0}\) eine
+	positive Flächenfunktion, \(\Jf\) ein äußerer Strom und
+	\(\psi: \mathbb{R} \to \mathcal{D}\) eine Lösung der
+	Schrödingergleichung \eqref{eq:maxwell_schroedinger}. Dann gelten die
+	Erwartungswertgleichungen
 	\begin{align}
-		\epsilon \langle \hat{e} \rangle_\psi^\prime
-		&= -\,r_D^{-1}\operatorname{grad}_D\!\left(\frac{\langle \hat{b} \rangle_\psi}{\mu}\right) 
-		- \langle \hat{j} \rangle_\psi, \label{eq:ehrenfest_1} \\[4pt]
-		\langle \hat{b} \rangle_\psi^\prime
-		&= -\,\frac{\operatorname{rot}}{\mathbb{A}}(r\langle \hat{e} \rangle_\psi). \label{eq:ehrenfest_2}
+		\epsilon\, \langle \hat{\Ef} \rangle_\psi^\prime
+		&= -\,r_D^{-1}\mathrm{grad}_D\Bigl(\frac{\langle \hat{\Bf} \rangle_\psi}{\mu}\Bigr)
+		- \Jf, \label{eq:ehrenfest_1} \\[4pt]
+		\langle \hat{\Bf} \rangle_\psi^\prime
+		&= -\,\frac{\mathrm{rot}}{\mathbb{A}}\bigl(r\langle \hat{\Ef} \rangle_\psi\bigr),
+		\label{eq:ehrenfest_2}
 	\end{align}
-	wobei die Feldoperatoren durch \eqref{eq:ek}--\eqref{eq:b} gegeben sind und 
-	\(\langle \hat{\Omega} \rangle_\psi\) den Erwartungswert des Operators \(\hat{\Omega}\) 
-	im Zustand \(\psi\) bezeichnet.
+	wobei die Feldoperatoren durch \eqref{eq:ek}--\eqref{eq:b} gegeben
+	sind und \(\langle \hat{\Omega} \rangle_\psi\) den Erwartungswert des
+	Operators \(\hat{\Omega}\) im Zustand \(\psi\) bezeichnet.
 \end{theorem}
-
 \begin{proof}[Beweisskizze]
-	Wir beginnen mit der linken Seite von \eqref{eq:ehrenfest_1} und verwenden die 
-	Produktregel der Differentiation:
+	Wir beginnen mit der linken Seite von \eqref{eq:ehrenfest_1} und
+	verwenden die Produktregel der Differentiation:
 	\[
-	\epsilon\, r\, r_D\,\langle \hat{e} \rangle_\psi^\prime 
-	= -\langle \hat{\pi} \rangle_\psi^\prime 
-	= -\bigl(\langle \psi', \hat{\pi}\psi \rangle_{\mathfrak{H}} 
-	+ \langle \psi, \hat{\pi}\psi' \rangle_{\mathfrak{H}}\bigr).
+	\epsilon\,\langle \hat{\Ef} \rangle_\psi^\prime
+	= -\langle \hat{\Pf} \rangle_\psi^\prime
+	= -\bigl(\langle \psi', \hat{\Pf}\psi \rangle_{\mathfrak{H}}
+	+ \langle \psi, \hat{\Pf}\psi' \rangle_{\mathfrak{H}}\bigr).
 	\]
-	Mit der Schrödingergleichung \(i\psi' = \hat{H}\psi\) folgt:
+	Mit der Schrödingergleichung \(i\psi' = \hat{H}\psi\) folgt
 	\[
-	\epsilon\, r\, r_D\, \langle \hat{e} \rangle_\psi^\prime 
-	= i\bigl(\langle \psi, \hat{\pi}\hat{H}\psi \rangle_{\mathfrak{H}}
-	- \langle \hat{H}\psi, \hat{\pi}\psi \rangle_{\mathfrak{H}}\bigr)
-	= i\langle \psi, [\hat{\pi}, \hat{H}]\psi \rangle_{\mathfrak{H}}.
+	\epsilon\,\langle \hat{\Ef} \rangle_\psi^\prime
+	= i\bigl(\langle \psi, \hat{\Pf}\hat{H}\psi \rangle_{\mathfrak{H}}
+	- \langle \hat{H}\psi, \hat{\Pf}\psi \rangle_{\mathfrak{H}}\bigr)
+	= i\langle \psi, [\hat{\Pf}, \hat{H}]\psi \rangle_{\mathfrak{H}}.
 	\]
-	Der Kommutator \([\hat{\pi}, \hat{H}]\) liefert:
+	Der Kommutator \([\hat{\Pf}, \hat{H}]\) liefert
 	\[
-	i[\hat{\pi}, \hat{H}] 
-	= -\,r_D^{-1}\operatorname{grad}_D\!\left(\frac{\hat{b}}{\mu}\right) - \hat{j}.
+	i[\hat{\Pf}, \hat{H}]
+	= -\,r_D^{-1}\mathrm{grad}_D\Bigl(\frac{\hat{\Bf}}{\mu}\Bigr) - \Jf .
 	\]
-	Einsetzen ergibt \eqref{eq:ehrenfest_1}.\\
+	Einsetzen ergibt \eqref{eq:ehrenfest_1}.
 	\\
-	Für \eqref{eq:ehrenfest_2} starten wir mit der Definition \(\hat{b} = \frac{\operatorname{rot}}{\mathbb{A}}(r\hat{a})\):
+	\\
+	Für \eqref{eq:ehrenfest_2} starten wir mit der Definition
+	\(\hat{\Bf} = \frac{\mathrm{rot}}{\mathbb{A}}(r\hat{\Af})\):
 	\[
-	\langle \hat{b} \rangle_\psi^\prime 
-	= \frac{\operatorname{rot}}{\mathbb{A}}\bigl(r\langle \hat{a} \rangle_\psi^\prime\bigr).
+	\langle \hat{\Bf} \rangle_\psi^\prime
+	= \frac{\mathrm{rot}}{\mathbb{A}}\bigl(r\langle \hat{\Af} \rangle_\psi^\prime\bigr).
 	\]
-	Mit \(\langle \hat{a} \rangle_\psi^\prime = i\langle [\hat{H}, \hat{a}] \rangle_\psi\) und 
-	\([\hat{H}, \hat{a}] = \bigl[\frac{\hat{\pi}^2}{2\epsilon\, rr_D},\hat{a}\bigr]=-i\hat{\pi}/(\epsilon rr_D) = i\hat{e}\) folgt:
+	Mit \(\langle \hat{\Af} \rangle_\psi^\prime = i\langle [\hat{H}, \hat{\Af}] \rangle_\psi\)
+	und
 	\[
-	\langle \hat{b} \rangle_\psi^\prime 
-	= -\,\frac{\operatorname{rot}}{\mathbb{A}}(r\langle \hat{e} \rangle_\psi).
+	[\hat{H}, \hat{\Af}_k]
+	= \Bigl[\frac{(r\,r_D)(k)\,\hat{\Pf}_k^2}{2\epsilon(k)},\hat{\Af}_k\Bigr]
+	= -\,\frac{i\,\hat{\Pf}_k}{\epsilon(k)} = i\,\hat{\Ef}_k
+	\]
+	folgt
+	\[
+	\langle \hat{\Bf} \rangle_\psi^\prime
+	= -\,\frac{\mathrm{rot}}{\mathbb{A}}\bigl(r\langle \hat{\Ef} \rangle_\psi\bigr).
 	\]
 \end{proof}
 \noindent
 \begin{remark}
-	Das Ehrenfest-Theorem zeigt, daß die Erwartungswerte der Feldoperatoren die 
-	klassischen Maxwell-Gleichungen erfüllen. Dies rechtfertigt die Interpretation 
-	von \(\hat{e}\) und \(\hat{b}\) als quantisierte elektrische und magnetische Felder.
+	Das Ehrenfest-Theorem zeigt, dass die Erwartungswerte der
+	Feldoperatoren die klassischen Maxwell-Gleichungen erfüllen. Dies
+	rechtfertigt die Interpretation von \(\hat{\Ef}\) und \(\hat{\Bf}\) als
+	quantisierte elektrische und magnetische Felder. Das elektrische
+	Gaußsche Gesetz ist darin allerdings nicht enthalten. Es ist, wie im
+	klassischen Fall, keine Bewegungsgleichung, sondern eine Bedingung an
+	die Zustände. Welche Zustände in \(\mathfrak{H}\) sie erfüllen,
+	untersuchen wir im Folgenden.
 \end{remark}
 \noindent
-\iffalse
-Als n\"achstes soll die Eichinvarianz der freien Schr\"odingergleichung also mit $\hat{j}=0$ untersucht werden.
-\begin{theorem}
-	Sei $G$ ein planarer Graph, $\epsilon>0$ und $r>0$ Kantenfunktionen, $\mu>0$ eine Fl\"achenfunktion und $\psi: \mathbb{R}\mapsto \mathfrak{H}$ eine L\"osung der Schr\"odingergleichung (4.36) auf $G$, dann kommutiert das folgende Diagramm f\"ur jedes $\xi\in\mathfrak{E}$ und $x\in\mathfrak{K}$:\\
-	\begin{tikzcd}
-		\psi(x,t) \arrow{d}{+\Delta t}\arrow{r}{+r\text{grad}(\xi)} & \psi(x+r\text{grad}(\xi),t) \arrow{d}{+\Delta t}\\
-		\psi(x,t+\Delta t) \arrow{r}{+r\text{grad}(\xi)}& \psi(x+r\text{grad}(\xi),t+\Delta t) \\
-	\end{tikzcd}
-\end{theorem}
-\begin{proof}
-\end{proof}
-\noindent
-TODO\\
-\fi
-Bislang fehlt noch die Bestätigung, dass die Schrödingergleichung \eqref{def:schroedinger} 
-Lösungen besitzt und der Hamiltonoperator $\hat{H}$ selbstadjungiert ist 
-im Sinne der Theorie unbeschränkter linearer Operatoren. 
+\subsection{Das Gaußsche Gesetz und der physikalische Hilbertraum}
+\label{sec:gauss_quanten}
+Im klassischen Fall ist das elektrische Gaußsche Gesetz eine Bedingung an
+den Impuls, \(\mathrm{div}_\lambda(\Pf)=-\rho\). Wir beschränken uns in
+diesem Kapitel auf den ladungsfreien Fall \(\rho\equiv0\). Nach der
+Kontinuitätsgleichung ist dann auch \(\mathrm{div}_\lambda(\Jf)=0\).
+Ersetzt man den Impuls durch den Impulsoperator, so erhält man die
+folgende Größe.
 \\
-\\
-Dies wollen wir für den vereinfachten Fall des ladungsfreien und stromlosen Falles (\(q\equiv 0\), \(j\equiv 0\)) nachholen.
-\begin{lemma}\label{lem:hamilton_sum}
-	Sei \(G\) ein planares metrisches Netz, \(\epsilon: E \to \mathbb{R}_{>0}\) eine positive 
-	Kantenfunktion und \(\mu: F \to \mathbb{R}_{>0}\) eine positive Flächenfunktion. Dann existiert eine 
-	unitäre Abbildung \(\hat{U}: \mathfrak{H}(G) \to \mathfrak{H}(G)\) und Frequenzen 
-	\((\omega_j)_{j=1}^{|F|-1} \subset \mathbb{R}_{>0}\), sodass für den Hamiltonoperator 
-	\(\hat{H}\) aus \eqref{eq:quanten_hamilton} mit \(\hat{j} \equiv 0\) gilt:
-	\begin{equation}
-		\hat{U}^\dagger \hat{H} \hat{U} = \sum_{j=1}^{|E|} \hat{h}_j. \label{eq:diagonal}
-	\end{equation}
-	Dabei sind die einmodigen Hamiltonoperatoren durch
-	\begin{equation}
-		\hat{h}_j = 
-		\begin{cases} 
-			-\frac{1}{2} \frac{\partial^2}{\partial a_j^2} & \text{falls } j \leq |V|-1, \\[6pt]
-			-\frac{1}{2} \frac{\partial^2}{\partial a_j^2} + \frac{1}{2} \omega_j^2 a_j^2 & \text{sonst,}
-		\end{cases} \label{eq:hj}
-	\end{equation}
-	definiert. Insbesondere kommutieren alle Moden:
-	\begin{equation*}
-		[\hat{h}_k, \hat{h}_n] = 0 \quad \forall\, k,n \in \mathbb{N}.
-	\end{equation*}
-\end{lemma}
-\begin{proof}
-	Der Beweis erfolgt in vier Schritten.\\
-	\\
-	\textbf{Schritt 1: Isotropisierung des kinetischen Terms.}\\
-	\\
-	Der Hamiltonoperator lautet:
+\begin{definition}\label{def:gaussoperator} 
+	Der \textbf{Gaußoperator} ist die operatorwertige Eckenfunktion
 	\[
-	\hat{H} = -\sum_{k\in E} \frac{1}{2(\epsilon r r_D)(k)} \frac{\partial^2}{\partial a_k^2} 
-	+ \frac{1}{2}\left\langle \frac{\operatorname{rot}(r a)}{\mathbb{A}\mu}, 
-	\frac{\operatorname{rot}(r a)}{\mathbb{A}}\right\rangle_{\lambda\mathfrak{F}}.
+	\hat G := \mathrm{div}_\lambda\bigl(\epsilon\,\hat\Ef\bigr)
+	= -\,\mathrm{div}_\lambda(\hat\Pf)
+	= -\,\frac{\mathrm{div}}{\mathbb{A}_D}\bigl(r_D\,\hat\Pf\bigr),
 	\]
-	Definiere neue Koordinaten \(\tilde{a} \in \mathbb{R}^{|E|}\) durch:
-	\[
-	\tilde{a}_k := \sqrt{(\epsilon r r_D)(k)} \, a_k, \quad k \in E.
-	\]
-	Die Transformation \(a \mapsto \tilde{a}\) ist eine lineare Skalierung mit der 
-	Diagonalmatrix \(S = \sqrt{\epsilon r r_D}\). In den neuen 
-	Koordinaten wird der kinetische Term:
-	\[
-	\hat{T} = -\frac{1}{2}\sum_{k\in E} \frac{\partial^2}{\partial \tilde{a}_k^2} 
-	= -\frac{1}{2}\Delta_{\tilde{a}},
-	\]
-	wobei \(\Delta_{\tilde{a}}\) der gewöhnliche Laplace-Operator in den \(\tilde{a}\)-Koordinaten ist.
-	\\
-	\\
-	\textbf{Schritt 2: Potentialterm in neuen Koordinaten.}\\
-	\\
-	Der Potentialterm ist:
-	\[
-	\hat{V} = \frac{1}{2}\left\langle \frac{\operatorname{rot}(r a)}{\mathbb{A}\mu}, 
-	\frac{\operatorname{rot}(r a)}{\mathbb{A}}\right\rangle_{\lambda\mathfrak{F}}
-	= \frac{1}{2}\bigl\langle a, Q a\bigr\rangle_{\mathfrak{K}},
-	\]
-	wobei \(Q = -r\operatorname{grad}_D\bigl(\mu^{-1}\frac{\operatorname{rot}}{\mathbb{A}}r\bigr): \mathfrak{K} \to \mathfrak{K}\).\\
-	\\
-	In \(\tilde{a}\)-Koordinaten (\(a = S^{-1}\tilde{a}\)) wird daraus:
-	\[
-	\hat{V} = \frac{1}{2}\bigl\langle S^{-1}\tilde{a}, Q S^{-1}\tilde{a}\bigr\rangle_{\mathfrak{K}}
-	= \frac{1}{2}\bigl\langle \tilde{a}, \tilde{Q} \tilde{a}\bigr\rangle_{\mathfrak{K}},
-	\]
-	wobei \(\tilde{Q} := S^{-1} Q S^{-1}\). Der Operator \(\tilde{Q}\) ist symmetrisch und positiv 
-	semidefinit bezüglich des $\langle \cdot,\cdot\rangle_\mathfrak{K}$ Skalarprodukts, weil \(Q\) positiv semidefinit ist (als Produkt adjungierter Operatoren) 
-	und \(S\) positiv definit und diagonal.\\
-	\\
-	\textbf{Schritt 3: Diagonalisierung des Potentialterms.}\\
-	\\
-	Nach dem Spektralsatz für symmetrische Matrizen existiert eine orthogonale Matrix 
-	\(U \in \mathbb{R}^{|E|\times|E|}\) und eine Diagonalmatrix 
-	\(R = \operatorname{diag}(\lambda_1,\dots,\lambda_{|E|})\) mit:
-	\[
-	\tilde{Q} = U^{\mathsf T} R U.
-	\]
-	Die Eigenwerte \(\lambda_j\) sind nichtnegativ. Nach dem de-Rham-Komplex 
-	(Theorem~\ref{thm:derham}) gilt \(\ker Q = \ker(\frac{\operatorname{rot}}{\mathbb{A}}r) 
-	= \operatorname{Bild}(\frac{1}{r}\operatorname{grad})\) und wegen der metrischen Helmholtz-Zerlegung~\ref{cor:metrisch_helmholtz} ist die Dimension des Bildes gleich \(|V|-1\). Daher sind 
-	genau \(|V|-1\) Eigenwerte Null und die restlichen \(|F|-1\) Eigenwerte positiv. 
-	Wir schreiben:
-	\[
-	R = \operatorname{diag}(0,\dots,0,\omega_1^2,\dots,\omega_{|F|-1}^2),
-	\]
-	wobei \(\omega_j > 0\) für \(j=1,\dots,|F|-1\).\\
-	\\
-	Definiere die rotierten Koordinaten \(a' = U \tilde{a}\). In diesen Koordinaten ist:
-	\[
-	\hat{V} = \frac{1}{2}\bigl\langle a', R a'\bigr\rangle_{\mathfrak{K}} 
-	= \frac{1}{2}\sum_{j=|V|}^{|E|} \omega_{j-|V|+1}^2 {a'}_j^2.
-	\]
-	Der kinetische Term bleibt unter der orthogonalen Transformation invariant:
-	\[
-	\hat{T} = -\frac{1}{2}\Delta_{\tilde{a}} = -\frac{1}{2}\Delta_{a'} 
-	= -\frac{1}{2}\sum_{j=1}^{|E|} \frac{\partial^2}{\partial {a'}_j^2}.
-	\]
-	Sei hierzu \(\phi\in C^2(\mathfrak{K},\mathbb{C})\). Dann gilt:
-	\begin{align*}
-		\sum_{k=1}^{|E|}\frac{\partial^2}{\partial \tilde{a}_k^{2}}\phi(U\tilde{a})
-		&=\sum_{k=1}^{|E|}\frac{\partial}{\partial \tilde{a}_k}
-		\left(\sum_{j=1}^{|E|}U_{j,k}\frac{\partial\phi}{\partial a'_j}\right)(U\tilde{a})\\
-		&=\sum_{k=1}^{|E|}\sum_{i=1}^{|E|}\sum_{j=1}^{|E|}
-		U_{i,k}U_{j,k}\frac{\partial^2\phi}{\partial a'_j\partial a'_i}(U\tilde{a})\\
-		&=\sum_{i=1}^{|E|}\sum_{j=1}^{|E|}\delta_{i,j}
-		\frac{\partial^2\phi}{\partial a'_j\partial a'_i}(U\tilde{a})\\
-		&=\sum_{j=1}^{|E|}\frac{\partial^2\phi}{\partial {a'}_j^2}(U\tilde{a}).
-	\end{align*}
-	\textbf{Schritt 4: Unitäre Transformation.}\\
-	\\
-	Die Gesamttransformation ist die Komposition:
-	\[
-	a \xrightarrow{S} \tilde{a} \xrightarrow{U} a' = U S a.
-	\]
-	Definiere den unitären Operator \(\hat{U}: \mathfrak{H} \to \mathfrak{H}\) durch:
-	\[
-	\bigl(\hat{U}\phi\bigr)(a) =  \sqrt{\det S}\, \phi\bigl(US a\bigr), 
-	\quad \phi \in \mathfrak{H}.
-	\]
-	Da \(S\) eine positive Diagonalmatrix und \(U\) orthogonal ist, ist \(\hat{U}\) unitär 
-	(Transformationssatz für Integrale mit Jacobi-Determinante \(\det S\)).\\
-	\\
-	Der adjungierte Operator \(\hat{U}^\dagger: \mathfrak{H} \to \mathfrak{H}\) ist gegeben durch:
-	\[
-	\bigl(\hat{U}^\dagger\phi\bigr)(a') = \frac{1}{\sqrt{\det S}} \, \phi\bigl(S^{-1}U^{\mathsf T} a'\bigr), 
-	\quad \phi \in \mathfrak{H}.
-	\]
-	Es gilt somit: 
-	\begin{align*}
-		\hat{U}^\dagger \hat{V} \hat{U}\phi(a')
-		&= \hat{U}^\dagger \left( \frac{1}{2}\bigl\langle a, Q a\bigr\rangle_{\mathfrak{K}} \right) 
-		\sqrt{\det S}\phi(US a)\\
-		&= \frac{1}{2}\bigl\langle S^{-1}U^{\mathsf T} a', Q S^{-1}U^{\mathsf T} a'\bigr\rangle_{\mathfrak{K}}\phi(a')\\
-		&= \frac{1}{2}\bigl\langle a', U S^{-1} Q S^{-1}U^{\mathsf T} a'\bigr\rangle_{\mathfrak{K}}\phi(a')\\
-		&= \frac{1}{2}\bigl\langle a', R a'\bigr\rangle_{\mathfrak{K}} \phi(a')\\
-		&= \sum_{j=|V|}^{|E|} \frac{1}{2} \omega_{j-|V|+1}^2 {a'}_j^2\phi(a').
-	\end{align*}
-	In den Koordinaten \(a'\) lautet der Hamiltonoperator daher:
-	\[
-	\hat{H} = -\frac{1}{2}\sum_{j=1}^{|E|} \frac{\partial^2}{\partial {a'}_j^2} 
-	+ \frac{1}{2}\sum_{j=|V|}^{|E|} \omega_{j-|V|+1}^2 {a'}_j^2
-	= \sum_{j=1}^{|E|} \hat{h}_j,
-	\]
-	wobei \(\hat{h}_j\) durch \eqref{eq:hj} gegeben ist. Die ersten \(|V|-1\) Moden sind 
-	freie Teilchen (reine Eichfreiheitsgrade), die restlichen \(|F|-1\) Moden sind 
-	harmonische Oszillatoren mit Frequenzen \(\omega_j\).\\
-	\\
-	Die Frequenzen \(\omega_j\) hängen von \(\epsilon\), \(\mu\), \(r\) und \(r_D\) ab und 
-	sind die positiven Eigenwerte des Operators \(\tilde{Q} = S^{-1} Q S^{-1}\).\\
-	\\
-	Damit ist die Behauptung gezeigt.
-\end{proof}
-\noindent
-Wir haben gezeigt, dass sich der Hamiltonoperator \eqref{eq:diagonal} durch die unitäre 
-Transformation $\hat{U}$ in eine Summe unabhängiger harmonischer Oszillatoren zerlegen lässt:
-\begin{equation*}
-	\hat{U}^\dagger \hat{H} \hat{U} = -\frac{1}{2}\Delta' + \sum_{j=1}^{|F|-1} \frac{1}{2}\omega_j^2 {a'}_{j+|V|-1}^2.
-\end{equation*}
-Im nächsten Abschnitt werden wir die spektralen Eigenschaften dieser Oszillatoren 
-herleiten und ihre physikalische Interpretation als elektromagnetische Wellen erarbeiten.\\
-\\
-Der elektrische Feldoperator $\hat{e}$ transformiert unter $\hat{U}$ analog zum 
-Vektorpotential-Operator $\hat{a}$:
-\begin{align}
-	\hat{a} &\mapsto \hat{a}' = \hat{U}\hat{a}\hat{U}^\dagger = U\hat{a},\\
-	\hat{e} &\mapsto \hat{e}' = \hat{U}\hat{e}\hat{U}^\dagger = U\hat{e}.
-\end{align}
-Die orthogonale Matrix $U$ zerlegt den Konfigurationsraum $\mathfrak{K}(G)$ gemäß 
-der metrischen Helmholtz-Zerlegung (Korollar~\ref{cor:metrisch_helmholtz}) in einen 
-$(|V|-1)$-dimensionalen Teilraum 
-$\ker Q = \ker(\frac{\operatorname{rot}}{\mathbb{A}}r) = \operatorname{Bild}(\frac{1}{r}\operatorname{grad})$ 
-(Eichfreiheitsgrade) und sein orthogonales Komplement 
-$(\ker Q)^\perp = \ker(\frac{\operatorname{div}}{\mathbb{A}_D}r_D)$ der Dimension $(|F|-1)$. 
-Auf $\ker Q$ verschwindet das Potential, während auf $(\ker Q)^\perp$ die Dynamik 
-die eines harmonischen Oszillators mit Frequenzen $\{\omega_j\}_{j=1}^{|F|-1}$ ist.\\
-\\
-Jeder der $(|F|-1)$ Oszillatoren besitzt ein diskretes Spektrum 
-$E_{n,j} = \hbar\omega_j(n + 1/2)$ mit $n \in \mathbb{N}_0$. Diese Feldmoden 
-korrespondieren exakt mit den im Netz fortpflanzenden elektromagnetischen Wirbelfeldern, 
-da $(\ker Q)^\perp$ nach der Helmholtz-Zerlegung~\ref{cor:metrisch_helmholtz} 
-präzise der Raum der divergenzfreien Felder ist.\\
-\\
-Analog zur Quantenmechanik, wo es keinen Zustandsvektor mit exakt bestimmtem Impuls 
-gibt, existiert in unserer Quantenfeldtheorie kein Zustandsvektor, der einem exakt 
-ladungsfreien Raum im Sinne von
-\begin{equation}
-	\frac{\mathrm{div}}{\mathbb{A}_D}\bigl(r_D\,\epsilon\,\hat{e}\bigr)\psi = 0
-\end{equation}
-entspricht. Die zugehörigen Zustände wären uneigentliche Elemente des Hilbertraums 
-$\mathfrak{H}$. Da wir jedoch Zustände mit ladungsfreiem Raum beschreiben wollen, 
-führen wir einen reduzierten Hilbertraum ein.
-\begin{definition}\label{def:Hfrei}
-	Sei $G$ ein planares metrisches Netz, und seien $S=\sqrt{\epsilon\,r\,r_D}$,
-	$U$ und $\omega_1,\dots,\omega_{|F|-1}>0$ wie in Hilfssatz~\ref{lem:hamilton_sum}.
-	Der \textbf{physikalische Unterraum}
-	\[
-	\mathfrak K_{\mathrm{phys}}
-	:=\ker\bigl(\mathrm{div}(\epsilon\,r_D\,\cdot)\bigr)
-	=\operatorname{Bild}\bigl((\epsilon r_D)^{-1}\mathrm{grad}_D\bigr)
-	=(\ker Q)^{\perp_\epsilon}
-	\]
-	ist das Komplement von $\ker Q$ bezüglich $\langle\cdot,\cdot\rangle_\epsilon$; er hat die
-	Dimension $|F|-1$. Die Vektoren
-	\[
-	b_k:=S^{-1}U^{\mathsf T}e_{k+|V|-1},\qquad k=1,\dots,|F|-1,
-	\]
-	bilden eine Orthonormalbasis von $\mathfrak K_{\mathrm{phys}}$ bezüglich
-	$\langle\cdot,\cdot\rangle_\epsilon$, und die Abbildung
-	\[
-	\Pi:\mathfrak K_{\mathrm{phys}}\to\mathbb R^{|F|-1},\qquad
-	(\Pi a)_k:=\langle b_k,a\rangle_\epsilon=(USa)_{k+|V|-1},
-	\]
-	ist eine Isometrie. Wir identifizieren $\mathfrak K_{\mathrm{phys}}$ über $\Pi$ mit
-	$\mathbb R^{|F|-1}$ und bezeichnen die Koordinaten mit $q=(q_1,\dots,q_{|F|-1})$.\\
-	\\
-	Der \textbf{Hilbertraum der ladungsfreien Maxwell-Theorie} ist
-	\[
-	\mathfrak H_{\mathrm{frei}}:=L^2(\mathbb R^{|F|-1},\mathbb C;\lambda)
-	\]
-	mit dem Skalarprodukt
-	\[
-	\langle\phi,\psi\rangle_{\mathfrak H_{\mathrm{frei}}}
-	=\int_{\mathbb R^{|F|-1}}\overline{\phi(q)}\,\psi(q)\,dq .
-	\]
-	Der \textbf{freie Hermite-Polynomraum} ist
-	\begin{equation}\label{eq:Dfrei}
-		\mathfrak D_{\mathrm{frei}}
-		=\operatorname{span}\Bigl\{\,q\mapsto P_\alpha(q)\,e^{-\frac12\sum_{j}\omega_jq_j^2}
-		\;:\;\alpha\in\mathbb N_0^{|F|-1}\Bigr\}
-	\end{equation}
-	mit $P_\alpha(q)=\prod_{j}q_j^{\alpha_j}$ und $\Omega_{\omega_j}$ aus Definition~\ref{def:Vernichtung}.
-	Der \textbf{freie Hamiltonoperator} ist die Summe der Oszillatoren aus \eqref{eq:hj}
-	(mit den Frequenzen $\omega_j$ der Moden $j+|V|-1$),
-	\begin{equation}\label{eq:free_hamilton}
-		\hat H_{\mathrm{frei}}=\sum_{j=1}^{|F|-1}\hat h_j,\qquad
-		\hat h_j=\tfrac12\bigl(\hat\pi_j^2+\omega_j^2\hat q_j^2\bigr),\quad
-		\hat\pi_j=-i\partial_{q_j},\ (\hat q_j\psi)(q)=q_j\psi(q),
-	\end{equation}
-	mit Definitionsbereich $\mathfrak D_{\mathrm{frei}}$, den $\hat H_{\mathrm{frei}}$ in sich abbildet.
+	aufgefasst als Operator auf \(\mathcal D\). Für
+	\(\xi\in\mathfrak{E}(G)\) sei
+	\(\langle\xi,\hat G\rangle_{\lambda\mathfrak{E}}
+	:=\sum_{x\in V}\mathbb{A}_D(x)\,\xi(x)\,\hat G(x)\).
 \end{definition}
 \noindent
-Im Folgenden lösen wir nach Dirac'scher Tradition den quantenmechanischen harmonischen 
-Oszillator. Nach Hilfssatz~\ref{lem:hamilton_sum} reduziert sich der Hamiltonoperator 
-des freien elektromagnetischen Feldes auf unabhängige harmonische Oszillatoren. Konkret existiert 
-für jeden Eigenwert $\omega_j$ der Matrix $Q$. Von nun an schreiben wir 
-vereinfacht $\omega$ statt $\omega_j$.  
-\begin{definition}[Vernichtungsoperator]\label{def:Vernichtung}
-	Sei $\omega>0$. Wir betrachten den \textbf{Hermite-Polynomraum der Frequenz $\omega$ auf $\mathbb R$}
-	\begin{equation}
-		\Omega_\omega=\Bigl\{\,q\mapsto p(q)\,e^{-\omega q^2/2}\;:\;p \text{ komplexes Polynom auf } \mathbb R\Bigr\}
-		\subseteq L^2(\mathbb R,\mathbb C;\lambda),
-	\end{equation}
-	das ist die Ein-Moden-Version des Raums $\mathcal D$ aus Definition~\ref{def:hermite_raum}.\\
+Hierbei und im Folgenden setzen wir operatorwertige Funktionen in lineare
+Ausdrücke ein: Für eine reelle Kantenfunktion \(g\) und eine
+operatorwertige Kantenfunktion \(\hat\Omega=(\hat\Omega_k)_{k\in E}\) sei
+\(\langle g,\hat\Omega\rangle_{\lambda\mathfrak{K}}
+:=\sum_{k\in E}(r\,r_D)(k)\,g(k)\,\hat\Omega_k\), und lineare Abbildungen
+wie \(\mathrm{div}_\lambda\) wirken komponentenweise. Angewandt auf
+\(\psi\in\mathcal D\) und ausgewertet bei \(\Af\) ist das die gewöhnliche
+Rechnung mit dem Vektor \(\bigl((\hat\Omega_k\psi)(\Af)\bigr)_{k\in E}\).
+Daher gelten alle Identitäten aus Kapitel~\ref{kap:netze}, die in diesem
+Argument linear sind, auch für operatorwertige Funktionen.
+\\
+\\
+Das naheliegende quantenmechanische Gaußsche Gesetz wäre
+\(\hat G\psi=0\). Wie im klassischen Fall hängt es eng mit den
+Eichtransformationen zusammen. In der zeitlichen Eichung sind diese die
+Verschiebungen \(\Af\mapsto\Af+\mathrm{grad}_\lambda(\xi)\) mit zeitlich
+konstantem \(\xi\), siehe Definition~\ref{def:resteich}. Auf
+\(\mathfrak{H}\) wirken sie als unitäre Operatoren.
+\\
+\begin{definition}[Eichgruppe]\label{def:eich_unitaer}
+	Für reelles \(\xi\in\mathfrak{E}(G)\) heißt
+	\[
+	(U_\xi\psi)(\Af):=\psi\bigl(\Af-\mathrm{grad}_\lambda(\xi)\bigr),
+	\qquad \psi\in\mathfrak{H},
+	\]
+	der \textbf{Eichoperator} zu \(\xi\). Die Menge
+	\(\mathcal{U}=\{U_\xi:\xi\in\mathfrak{E}(G)\}\) heißt die
+	\textbf{Eichgruppe}.
+\end{definition}
+\noindent
+Da das Lebesgue-Maß verschiebungsinvariant ist, ist jedes \(U_\xi\)
+unitär, und es gilt \(U_\xi U_\eta=U_{\xi+\eta}\) sowie \(U_0=1\). Die
+Eichgruppe ist also eine Gruppe unitärer Operatoren, und
+\(\xi\mapsto U_\xi\) ist eine unitäre Darstellung der additiven Gruppe
+\(\mathfrak{E}(G)\). Sie ist das quantenmechanische Gegenstück der
+Resteichtransformationen aus Definition~\ref{def:resteich}. Der
+Gaußoperator ist ihr Erzeuger.
+\\
+\begin{proposition}\label{prop:gauss_erzeuger}
+	Für \(\psi\in\mathcal D\) und \(\xi\in\mathfrak{E}(G)\) ist
+	\(s\mapsto U_{s\xi}\psi\) in \(\mathfrak{H}\) differenzierbar, und es
+	gilt
+	\[
+	\frac{d}{ds}\,U_{s\xi}\psi\Big|_{s=0}
+	= -\,i\,\langle\xi,\hat G\rangle_{\lambda\mathfrak{E}}\,\psi .
+	\]
+	Außerdem vertauscht \(U_\xi\) mit dem Hamiltonoperator,
+	\(U_\xi\hat H(t)U_\xi^{\dagger}=\hat H(t)\) auf \(\mathcal D\).
+\end{proposition}
+\begin{proof}
+	Sei \(g=\mathrm{grad}_\lambda(\xi)\). Da \(\psi\in\mathcal D\) glatt und
+	mit allen Ableitungen schnell fallend ist, konvergiert der
+	Differenzenquotient in \(\mathfrak{H}\), und mit
+	\(\frac{\partial}{\partial\Af_k}=i\,(r\,r_D)(k)\,\hat\Pf_k\) ist
+	\[
+	\frac{d}{ds}\,\psi(\Af-sg)\Big|_{s=0}
+	=-\sum_{k\in E}g_k\,\frac{\partial\psi}{\partial\Af_k}
+	=-\,i\,\bigl\langle g,\hat\Pf\bigr\rangle_{\lambda\mathfrak{K}}\,\psi .
+	\]
+	Nach Proposition~\ref{prop:metr_adj} ist
+	\(\langle\mathrm{grad}_\lambda\xi,\hat\Pf\rangle_{\lambda\mathfrak{K}}
+	=-\langle\xi,\mathrm{div}_\lambda\hat\Pf\rangle_{\lambda\mathfrak{E}}
+	=\langle\xi,\hat G\rangle_{\lambda\mathfrak{E}}\). Das zeigt die
+	erste Aussage.
 	\\
-	Auf $\Omega_\omega$ seien der Ortsoperator $\hat q$ und der Impulsoperator $\hat\pi$ durch
+	\\
+	Der kinetische Term von \(\hat H(t)\) besteht aus zweiten Ableitungen
+	mit konstanten Koeffizienten und vertauscht daher mit Verschiebungen.
+	Der magnetische Term ändert sich nicht, weil
+	\(\mathrm{rot}_\lambda(\Af-g)=\mathrm{rot}_\lambda(\Af)\) ist. Der
+	Stromterm ändert sich um
+	\(\langle g,\Jf\rangle_{\lambda\mathfrak{K}}
+	=-\langle\xi,\mathrm{div}_\lambda\Jf\rangle_{\lambda\mathfrak{E}}=0\).
+\end{proof}
+\noindent
+Formal ist also \(U_{\xi}=\exp\bigl(-i\langle\xi,\hat G\rangle_{\lambda\mathfrak{E}}\bigr)\),
+und das Gaußsche Gesetz \(\hat G\psi=0\) besagt, dass \(\psi\) unter allen
+Eichtransformationen invariant ist. Diese Form benutzen wir als
+Definition, denn sie kommt ohne Ableitungen und ohne
+Definitionsbereiche aus.
+\newpage
+\begin{definition}\label{def:eichinvariant}
+	Ein Zustand \(\psi\in\mathfrak{H}\) \textbf{erfüllt das Gaußsche
+		Gesetz}, oder heißt \textbf{eichinvariant}, wenn
+	\(U_\xi\psi=\psi\) für alle \(\xi\in\mathfrak{E}(G)\) gilt.
+\end{definition}
+\noindent
+Physikalisch sind nur eichinvariante Zustände zulässig. Im Hilbertraum
+\(\mathfrak{H}\) gibt es aber keine.\\
+\begin{lemma}\label{lem:keine_zustaende}
+	Ist \(\psi\in\mathfrak{H}\) eichinvariant, so ist \(\psi=0\).
+\end{lemma}
+\begin{proof}
+	Sei \(W=\operatorname{Bild}(\mathrm{grad}_\lambda)\). Da \(G\)
+	mindestens zwei Ecken hat, ist \(W\neq\{0\}\). Wir wählen ein
+	\(w\in W\) mit \(w\neq0\). Angenommen, es ist \(\psi\neq0\). Dann gibt
+	es ein \(c>0\) und eine beschränkte messbare Menge
+	\(B\subseteq\mathfrak{K}(G)\) mit positivem Maß \(|B|\), auf der
+	\(|\psi|\ge c\) fast überall gilt. Wählt man \(R>0\) so groß, dass
+	\(R\,\|w\|\) den Durchmesser von \(B\) übersteigt, so sind die Mengen
+	\(B+nRw\), \(n\in\mathbb{N}\), paarweise disjunkt. Wegen der
+	Eichinvarianz gilt \(|\psi|\ge c\) fast überall auch auf jeder von
+	ihnen, und wegen der Verschiebungsinvarianz des Lebesgue-Maßes haben
+	alle das Maß \(|B|\). Für jedes \(N\) folgt
+	\[
+	\|\psi\|^2\ \ge\ \sum_{n=1}^{N}\int_{B+nRw}|\psi|^2\,d\Af
+	\ \ge\ N\,c^2\,|B| ,
+	\]
+	ein Widerspruch zu \(\|\psi\|<\infty\).
+\end{proof}
+\noindent
+Das ist analog zur Quantenmechanik, in der es keinen Zustandsvektor mit
+exakt bestimmtem Impuls gibt. Ebenso gibt es in \(\mathfrak{H}\) keinen
+Zustandsvektor, der einem exakt ladungsfreien Raum entspricht. Die
+zugehörigen Zustände wären uneigentliche Elemente von \(\mathfrak{H}\),
+wie die ebenen Wellen in der Quantenmechanik.
+\\
+\\
+Der Grund ist anschaulich: Ein eichinvarianter Zustand ist längs der
+Eichrichtungen \(W\) konstant, und eine Funktion, die längs eines
+Unterraums positiver Dimension konstant und nicht Null ist, kann nicht
+quadratintegrierbar sein. Der Hilbertraum \(\mathfrak{H}\) enthält also
+zu viele Freiheitsgrade. Eichinvariante Funktionen auf
+\(\mathfrak{K}(G)\) sind dasselbe wie Funktionen auf dem Quotienten
+\(\mathfrak{K}(G)/W\). Ihre Norm bilden wir daher nicht über ganz
+\(\mathfrak{K}(G)\), sondern über einen Schnitt durch die Eichbahnen.
+Als Schnitt wählen wir den physikalischen Unterraum
+\(\mathfrak{K}_{\mathrm{phys}}=\ker(\mathrm{div}_\lambda\circ\epsilon)\)
+aus Proposition~\ref{prop:phys_unterraum}.
+\\
+\begin{definition}[Physikalischer Hilbertraum]\label{def:phys_hilbertraum}
+	Sei \(G\) ein planares metrisches Netz,
+	\(W=\operatorname{Bild}(\mathrm{grad}_\lambda)\) und
+	\(\mathfrak{K}_{\mathrm{phys}}=\ker(\mathrm{div}_\lambda\circ\epsilon)\)
+	das \(\epsilon\)-orthogonale Komplement von \(W\), versehen mit dem vom
+	Skalarprodukt \(\langle\cdot,\cdot\rangle_\epsilon\) induzierten
+	Lebesgue-Maß \(d\Af\).
+	Der \textbf{physikalische
+		Hilbertraum} \(\mathfrak{H}_{\mathrm{phys}}\) besteht aus den messbaren
+	Funktionen \(\psi\colon\mathfrak{K}(G)\to\mathbb{C}\) mit
+	\[
+	\psi(\Af+w)=\psi(\Af)\quad\text{für alle }\Af\in\mathfrak{K}(G),\ w\in W,
+	\qquad
+	\int_{\mathfrak{K}_{\mathrm{phys}}}|\psi(\Af)|^2\,d\Af<\infty ,
+	\]
+	wobei Funktionen identifiziert werden, die auf
+	\(\mathfrak{K}_{\mathrm{phys}}\) fast überall übereinstimmen. Das
+	Skalarprodukt ist
+	\[
+	\langle\chi,\psi\rangle_{\mathfrak{H}_{\mathrm{phys}}}
+	=\int_{\mathfrak{K}_{\mathrm{phys}}}\overline{\chi(\Af)}\,\psi(\Af)\,d\Af .
+	\]
+\end{definition}
+\noindent
+Die Elemente von \(\mathfrak{H}_{\mathrm{phys}}\) sind genau die
+eichinvarianten Wellenfunktionen, denn \(\mathrm{grad}_\lambda\xi\)
+liegt in \(W\), also ist \(U_\xi\psi=\psi\) für alle \(\xi\). Sie sind auf
+ganz \(\mathfrak{K}(G)\) definiert, werden aber nur über den Schnitt
+\(\mathfrak{K}_{\mathrm{phys}}\) integriert. Da sich jedes \(\Af\)
+eindeutig als \(\Af=P_\epsilon\Af+w\) mit der \(\epsilon\)-orthogonalen
+Projektion \(P_\epsilon\) auf \(\mathfrak{K}_{\mathrm{phys}}\) und \(w\in W\)
+schreiben lässt,
+ist \(\psi\) durch seine Einschränkung auf \(\mathfrak{K}_{\mathrm{phys}}\)
+bestimmt. Die Einschränkung ist daher ein unitärer Operator
+\(\mathfrak{H}_{\mathrm{phys}}\to L^2(\mathfrak{K}_{\mathrm{phys}})\). Ein
+anderer Schnitt, etwa ein anderes Komplement von \(W\), ändert die Norm
+nur um einen konstanten Faktor.
+\\
+\\
+Für die Dynamik brauchen wir auf \(\mathfrak{K}(G)/W\) Koordinaten, die
+eichinvariant sind und den Hamiltonoperator entkoppeln: In ihnen soll vor
+jeder zweiten Ableitung derselbe Faktor stehen, wie bei Teilchen der
+Masse~\(1\), und der Potentialterm soll keine gemischten Terme enthalten.
+Das leisten die Eigenschwingungen des Netzes aus
+Bemerkung~\ref{bem:frequenzen}.
+\\
+\begin{definition}[Modenbasis]\label{def:modenbasis}
+	Sei \(G\) ein planares metrisches Netz,
+	\(\langle x,y\rangle_\epsilon:=\langle x,\epsilon\,y\rangle_{\lambda\mathfrak{K}}\)
+	und
+	\(L=\epsilon^{-1}\,\mathrm{rot}_\lambda\Tl\,\mu^{-1}\,\mathrm{rot}_\lambda\)
+	wie in \eqref{eq:wellengleichung}. Eine \textbf{Modenbasis} ist eine
+	bezüglich \(\langle\cdot,\cdot\rangle_\epsilon\) orthonormale Familie
+	\(f_1,\dots,f_{|F|-1}\) von Eigenvektoren von \(L\) zu Eigenwerten
+	\(\omega_j^2>0\), die das Bild von \(L\) aufspannt. Die
+	\(\omega_j>0\) heißen \textbf{Eigenfrequenzen}, und
+	\[
+	y_j(\Af):=\langle f_j,\Af\rangle_\epsilon,\qquad j=1,\dots,|F|-1,
+	\]
+	heißen die \textbf{Modenkoordinaten} von \(\Af\in\mathfrak{K}(G)\).
+\end{definition}
+\noindent
+\begin{remark}\label{bem:modenbasis}
+	Nach Bemerkung~\ref{bem:frequenzen} ist \(L\) bezüglich
+	\(\langle\cdot,\cdot\rangle_\epsilon\) symmetrisch und positiv
+	semidefinit, und es ist \(\ker L=\ker(\mathrm{rot}_\lambda)=W\) nach dem
+		de-Rham-Satz. Das Bild von \(L\) ist daher das
+	\(\epsilon\)-orthogonale Komplement von \(W\), also
+	\(\mathfrak{K}_{\mathrm{phys}}\), und hat die Dimension
+	\(n=|E|-|V|+1=|F|-1\). Nach dem Spektralsatz gibt es eine Modenbasis.
+	Sie ist eindeutig bis auf die Wahl einer Orthonormalbasis in jedem
+	Eigenraum, und nichts im Folgenden hängt von dieser Wahl ab.
+	\\
+	\\
+	Jedes \(\Af\in\mathfrak{K}(G)\) zerfällt eindeutig in
+	\[
+	\Af=\sum_{j=1}^{n}y_j(\Af)\,f_j+w,\qquad w\in W ,
+	\]
+	denn \(\mathfrak{K}(G)\) ist die \(\epsilon\)-orthogonale Summe von
+	\(W\) und dem Bild von \(L\), und die \(f_j\) bilden eine
+	\(\epsilon\)-Orthonormalbasis des Bildes. Da \(f_j\)
+	\(\epsilon\)-orthogonal zu \(W\) ist, ändern sich die
+	Modenkoordinaten unter Eichtransformationen nicht,
+	\(y_j\bigl(\Af+\mathrm{grad}_\lambda\xi\bigr)=y_j(\Af)\). Sie sind also
+	Koordinaten auf \(\mathfrak{K}(G)/W\), und jedes
+	\(\psi\in\mathfrak{H}_{\mathrm{phys}}\) lässt sich als
+	\(\psi=\varphi\circ y\) mit einer Funktion \(\varphi\) auf
+	\(\mathbb{R}^n\) schreiben.
+	\\
+	\\
+	Eine Modenbasis ist also eine \(\epsilon\)-Orthonormalbasis von
+	\(\mathfrak{K}_{\mathrm{phys}}\), und die Modenkoordinaten, eingeschränkt
+	auf \(\mathfrak{K}_{\mathrm{phys}}\), sind eine Isometrie von
+	\(\bigl(\mathfrak{K}_{\mathrm{phys}},\langle\cdot,\cdot\rangle_\epsilon\bigr)\)
+	auf \(\mathbb{R}^{|F|-1}\) mit dem Standardskalarprodukt. Die Impulse
+	\(\epsilon f_j\) der Moden liegen in \(\ker(\mathrm{div}_\lambda)\), wie
+	es das Gaußsche Gesetz verlangt.
+\end{remark}
+\noindent
+\begin{definition}\label{def:phys_operatoren} 
+	Sei \(\mathcal D_{\mathrm{phys}}\) der Raum der
+	\(\psi\in\mathfrak{H}_{\mathrm{phys}}\), deren Einschränkung auf
+		\(\mathfrak{K}_{\mathrm{phys}}\), in Koordinaten bezüglich einer
+	\(\epsilon\)-Orthonormalbasis, im Hermite-Polynomraum auf
+	\(\mathbb{R}^{|F|-1}\) liegt, der wie in
+	Definition~\ref{def:hermite_raum} gebildet ist. Auf
+	\(\mathcal D_{\mathrm{phys}}\) definieren wir den
+	\textbf{physikalischen Hamiltonoperator} \(\hat H_{\mathrm{phys}}(t)\),
+	den Impulsoperator \(\hat\Pf\) und die Feldoperatoren \(\hat\Ef\) und
+	\(\hat\Bf\) durch dieselben Formeln wie in
+	Definition~\ref{def:hamilton_operator} und
+	Definition~\ref{def:feldoperatoren}, punktweise auf ganz
+	\(\mathfrak{K}(G)\) ausgewertet.
+\end{definition}
+\noindent
+Das ist wohldefiniert: Nach Proposition~\ref{prop:gauss_erzeuger}
+vertauscht \(\hat H(t)\) mit den Eichoperatoren, also ist
+\(\hat H(t)\psi\) wieder eichinvariant. Ableitungen und
+\(\mathrm{rot}_\lambda(\Af)\) sind ebenfalls eichinvariant, daher auch
+\(\hat\Pf\psi\), \(\hat\Ef\psi\) und \(\hat\Bf\psi\). Das Vektorpotential
+selbst ist dagegen keine Observable: Die Multiplikation mit \(\Af_k\)
+führt aus \(\mathfrak{H}_{\mathrm{phys}}\) heraus, weil \(\Af_k\) nicht
+eichinvariant ist.
+\\
+\\
+Das Gaußsche Gesetz ist in \(\mathfrak{H}_{\mathrm{phys}}\) automatisch
+erfüllt. Für \(w\in W\) verschwindet die Ableitung von \(\psi\) in
+Richtung \(w\). Der metrische Gradient von \(\psi\) ist daher
+\(\lambda\)-orthogonal zu \(W\), liegt also in
+\(\ker(\mathrm{div}_\lambda)\), und es folgt
+\(\hat G\psi=-\mathrm{div}_\lambda(\hat\Pf\psi)=0\).
+\\
+\\
+In den Modenkoordinaten wird \(\hat H_{\mathrm{phys}}\) besonders
+einfach.
+\\
+\begin{proposition}\label{prop:reduktion} 
+	Sei \(f_1,\dots,f_n\) eine Modenbasis mit
+	Eigenfrequenzen \(\omega_1,\dots,\omega_n\) und
+	\(J_j(t)=\langle f_j,\Jf(t)\rangle_{\lambda\mathfrak{K}}\). 	Dann definiert
+	\[
+	(V\varphi)(\Af)=\varphi\bigl(y(\Af)\bigr),
+	\qquad \varphi\in L^2(\mathbb{R}^n),
+	\]
+	einen unitären Operator \(V\colon L^2(\mathbb{R}^n)\to\mathfrak{H}_{\mathrm{phys}}\), und für \(\varphi\) im Hermite-Polynomraum gilt
+	\begin{align*}
+		V^\dagger\hat H_{\mathrm{phys}}(t)\,V
+		&=\sum_{j=1}^{n}\Bigl(
+		-\frac12\,\frac{\partial^2}{\partial y_j^2}
+		+\frac12\,\omega_j^2\,y_j^2
+		-J_j(t)\,y_j\Bigr),\\
+		V^\dagger\hat\Pf_k\,V
+		&=-\,i\sum_{j=1}^{n}\epsilon(k)\,f_j(k)\,\frac{\partial}{\partial y_j},
+		\qquad k\in E .
+	\end{align*}
+\end{proposition}
+\begin{proof}
+	Sei \(\varphi\) im Hermite-Polynomraum und \(\psi=\varphi\circ y=V\varphi\).
+		\\
+		\\
+	Nach Bemerkung~\ref{bem:modenbasis} ist \(y\), eingeschränkt auf
+	\(\mathfrak{K}_{\mathrm{phys}}\), eine Isometrie bezüglich
+	\(\langle\cdot,\cdot\rangle_\epsilon\) und dem Standardskalarprodukt.
+	Sie bildet daher das Lebesgue-Maß aus
+	Definition~\ref{def:phys_hilbertraum} auf das Lebesgue-Maß von
+	\(\mathbb{R}^{|F|-1}\) ab, und \(V\) ist unitär.
+	\\
+	\\
+	Sei \(\psi=\varphi\circ y\). Es ist
+	\(y_j(\Af)=\sum_{k\in E}(\epsilon\,r\,r_D)(k)\,f_j(k)\,\Af_k\), also
+	nach der Kettenregel
+	\[
+	\frac{\partial\psi}{\partial\Af_k}
+	=\sum_{j=1}^{n}(\epsilon\,r\,r_D)(k)\,f_j(k)\,
+	\frac{\partial\varphi}{\partial y_j}\circ y .
+	\]
+	Mit
+	\(\hat\Pf_k=-\frac{i}{(r\,r_D)(k)}\frac{\partial}{\partial\Af_k}\)
+	folgt die Aussage über \(\hat\Pf_k\). Für den kinetischen Term ergibt
+	sich
+	\[
+	-\sum_{k\in E}\frac{1}{2(\epsilon\,r\,r_D)(k)}
+	\frac{\partial^2\psi}{\partial\Af_k^2}
+	=-\frac12\sum_{j,l=1}^{n}\langle f_j,f_l\rangle_\epsilon\,
+	\frac{\partial^2\varphi}{\partial y_j\,\partial y_l}\circ y
+	=-\frac12\sum_{j=1}^{n}\frac{\partial^2\varphi}{\partial y_j^2}\circ y .
+	\]
+	Nach der Zerlegung in Bemerkung~\ref{bem:modenbasis} und wegen
+	\(\mathrm{rot}_\lambda(W)=0\) ist
+	\(\mathrm{rot}_\lambda(\Af)=\sum_j y_j\,\mathrm{rot}_\lambda(f_j)\), und
+	nach Bemerkung~\ref{bem:frequenzen} ist
+	\(\langle\mathrm{rot}_\lambda f_j,\mu^{-1}\mathrm{rot}_\lambda f_l\rangle_{\lambda\mathfrak{F}}
+	=\langle f_j,\epsilon L f_l\rangle_{\lambda\mathfrak{K}}
+	=\omega_l^2\,\delta_{jl}\). Der magnetische Term ist daher
+	\(\frac12\sum_j\omega_j^2y_j^2\). Schließlich ist
+	\(\langle w,\Jf\rangle_{\lambda\mathfrak{K}}=0\) für \(w\in W\), da
+	\(\mathrm{div}_\lambda(\Jf)=0\), und damit
+	\(\langle\Af,\Jf\rangle_{\lambda\mathfrak{K}}=\sum_j y_j\,J_j\).\\
+	\\
+	Zusammen ist \(\hat H_{\mathrm{phys}}(t)\,V\varphi\) gleich \(V\)
+	angewandt auf die rechte Seite der Behauptung, und ebenso für
+	\(\hat\Pf_k\). Das zeigt die Behauptung.
+\end{proof}
+\noindent
+\noindent
+Das Ehrenfest-Theorem gilt in \(\mathfrak{H}_{\mathrm{phys}}\) mit
+demselben Beweis. Das Vektorpotential tritt dort nur in der
+eichinvarianten Kombination \(\hat\Bf=\mathrm{rot}_\lambda(\hat\Af)\) auf,
+und die Kommutatoren lassen sich als Differentialoperatoren auf glatten
+Funktionen ausrechnen. Den Zusammenhang mit dem naiven Hilbertraum
+\(\mathfrak{H}\) macht das folgende Korollar vollständig sichtbar.
+\\
+\begin{corollary}[Modenzerlegung]\label{kor:modenzerlegung}
+	Sei \(w_1,\dots,w_{|V|-1}\) eine bezüglich
+	\(\langle\cdot,\cdot\rangle_\epsilon\) orthonormale Basis von \(W\),
+	\(z_i(\Af)=\langle w_i,\Af\rangle_\epsilon\) und \(M=\epsilon\,r\,r_D\).
+	Wir fassen Elemente \(\chi\) von
+	\(L^2(\mathbb{R}^{|V|-1})\otimes L^2(\mathbb{R}^{|F|-1})
+	=L^2(\mathbb{R}^{|V|-1}\times\mathbb{R}^{|F|-1})\) als Funktionen
+	\(\chi(z,y)\) auf. Dann ist
+	\[
+	\bigl(\hat U\chi\bigr)(\Af)=(\det M)^{1/4}\,
+	\chi\bigl(z(\Af),y(\Af)\bigr)
+	\]
+	ein unitärer Operator von
+	\(L^2(\mathbb{R}^{|V|-1})\otimes L^2(\mathbb{R}^{|F|-1})\) nach
+	\(\mathfrak{H}\), und auf dem Hermite-Polynomraum gilt
+	\[
+	\hat U^\dagger\hat H(t)\,\hat U
+	=\hat T_W\otimes1+1\otimes V^\dagger\hat H_{\mathrm{phys}}(t)\,V,
+	\qquad
+	\hat T_W=-\frac12\sum_{i=1}^{|V|-1}\frac{\partial^2}{\partial z_i^2},
+	\]
+	mit \(V\) wie in Proposition~\ref{prop:reduktion}. Für
+	\(\xi\in\mathfrak{E}(G)\) wirkt der Eichoperator \(U_\xi\) dabei nur
+	auf den ersten Faktor, als Verschiebung
+	\[
+	\bigl(\hat U^\dagger U_\xi\,\hat U\chi\bigr)(z,y)=\chi(z-\zeta,\,y),
+	\qquad
+	\zeta_i=\langle w_i,\mathrm{grad}_\lambda\xi\rangle_\epsilon .
+	\]
+\end{corollary}
+\begin{proof}
+	Die Vektoren \(w_1,\dots,w_{|V|-1},f_1,\dots,f_{|F|-1}\) bilden eine
+	\(\epsilon\)-Orthonormalbasis von \(\mathfrak{K}(G)\), und \((z,y)\)
+	sind die zugehörigen Koordinaten. Ist \(B\) die Matrix mit diesen
+	Basisvektoren als Spalten, so ist \(B^{\mathsf T}MB=I\), also
+	\(|\det B|=(\det M)^{-1/2}\), und \(\hat U\) ist nach dem
+	Transformationssatz unitär. Dieselbe Rechnung wie im Beweis von
+	Proposition~\ref{prop:reduktion}, jetzt mit allen Basisvektoren, zeigt,
+	dass der kinetische Term in den Koordinaten \((z,y)\) gleich
+	\(-\frac12\) mal dem gewöhnlichen Laplace-Operator ist. Magnetischer
+	Term und Stromterm hängen nach Proposition~\ref{prop:reduktion} nur
+		von \(y\) ab. Schließlich ist für \(\xi\in\mathfrak{E}(G)\)
+	\((U_\xi\psi)(\Af)=\psi(\Af-\mathrm{grad}_\lambda\xi)\), und wegen
+	\(\mathrm{grad}_\lambda\xi\in W\) ändert die Verschiebung um
+	\(\mathrm{grad}_\lambda\xi\) die Koordinaten \(z\) um \(\zeta\) und
+	lässt \(y\) unverändert.
+\end{proof}
+\noindent
+Die ersten \(|V|-1\) Moden sind freie Teilchen, die reinen
+Eichfreiheitsgrade. Ein eichinvarianter Zustand wäre im ersten Faktor
+konstant und daher nicht normierbar, wie
+Lemma~\ref{lem:keine_zustaende} zeigt. Der physikalische Hilbertraum
+entsteht, indem man diesen Faktor weglässt. Was bleibt, ist eine Summe
+von \(|F|-1\) unabhängigen, gegebenenfalls getriebenen harmonischen
+Oszillatoren.
+\\
+\\
+\noindent
+Im Folgenden lösen wir nach Dirac'scher Tradition den
+quantenmechanischen harmonischen Oszillator. Nach
+Proposition~\ref{prop:reduktion} zerfällt der physikalische
+Hamiltonoperator des elektromagnetischen Feldes im stromlosen Fall
+\(\Jf\equiv0\) in unabhängige harmonische Oszillatoren, einen für jede
+Mode \(f_j\), mit den Eigenfrequenzen \(\omega_j\), deren Quadrate die
+positiven Eigenwerte von \(L\) sind. Wir betrachten zunächst einen
+einzelnen Oszillator, schreiben \(q\) für seine Modenkoordinate \(y_j\)
+und vereinfacht \(\omega\) statt \(\omega_j\).
+\\
+\begin{definition}[Vernichtungsoperator]\label{def:Vernichtung}
+	Sei \(\omega>0\). Wir betrachten den \textbf{Hermite-Polynomraum der
+		Frequenz \(\omega\) auf \(\mathbb{R}\)}
 	\begin{equation}
-		(\hat q\psi)(q)=q\,\psi(q),\qquad (\hat\pi\psi)(q)=-i\,\psi'(q)
+		\Omega_\omega=\Bigl\{\,q\mapsto p(q)\,e^{-\omega q^2/2}\;:\;
+		p \text{ komplexes Polynom auf } \mathbb{R}\Bigr\}
+		\subseteq L^2(\mathbb{R},\mathbb{C}).
 	\end{equation}
-	definiert. Der \textbf{Vernichtungsoperator} der Frequenz $\omega$ ist der lineare Operator
-	$\hat a_\omega:\Omega_\omega\to\Omega_\omega$,
+	Er ist ein Teilraum der eindimensionalen Version des Raums
+	\(\mathcal D\) aus Definition~\ref{def:hermite_raum}, mit fester Breite
+	der Gaußfunktion.
+	\\
+	\\
+	Auf \(\Omega_\omega\) seien der Ortsoperator \(\hat q\) und der
+	Impulsoperator \(\hat p\) durch
+	\begin{equation}
+		(\hat q\psi)(q)=q\,\psi(q),\qquad (\hat p\psi)(q)=-i\,\psi'(q)
+	\end{equation}
+	definiert. Der \textbf{Vernichtungsoperator} der Frequenz \(\omega\) ist
+	der lineare Operator \(\hat a_\omega:\Omega_\omega\to\Omega_\omega\),
 	\begin{equation}
 		\hat a_\omega
-		=\sqrt{\frac{\omega}{2}}\Bigl(\hat q+\frac{i}{\omega}\hat\pi\Bigr)
+		=\sqrt{\frac{\omega}{2}}\Bigl(\hat q+\frac{i}{\omega}\hat p\Bigr)
 		=\sqrt{\frac{\omega}{2}}\Bigl(q+\frac1\omega\frac{d}{dq}\Bigr).
 		\label{eq:annihilation}
 	\end{equation}
 \end{definition}
 \noindent
-Halten wir zun\"achst einige wichtige Eigenschaften des 
+Halten wir zunächst einige wichtige Eigenschaften des
 Vernichtungsoperators fest.
 \begin{proposition}\label{thm:vernicht_erzeug}
-	Der Operator $\hat{a}_\omega$ aus Definition~\ref{def:Vernichtung} ist ein dicht definierter linearer Operator auf $L^2(\mathbb{R}, \mathbb{C},\lambda)$, und der Kern des Operators ist eindimensional.\\
-	Die Adjungierte des Operators ist der \textbf{Erzeugungsoperator}
+	Der Operator \(\hat{a}_\omega\) aus Definition~\ref{def:Vernichtung}
+	ist ein dicht definierter linearer Operator in \(L^2(\mathbb{R},\mathbb{C})\)
+	mit Definitionsbereich \(\Omega_\omega\), der \(\Omega_\omega\) in sich
+	abbildet. Sein Kern in \(\Omega_\omega\) ist eindimensional und wird von
+	\(q\mapsto e^{-\omega q^2/2}\) aufgespannt. Der
+	\textbf{Erzeugungsoperator}
 	\begin{equation}
-		\hat{a}_\omega^\dagger = \sqrt{\frac{\omega}{2}}(a - \frac{1}{\omega}\frac{d}{da})\label{eq:erzeuger}
+		\hat{a}_\omega^\dagger
+		= \sqrt{\frac{\omega}{2}}\Bigl(q - \frac{1}{\omega}\frac{d}{dq}\Bigr)
+		\label{eq:erzeuger}
 	\end{equation}
-	und ist ebenfalls auf $\Omega_\omega$ definiert und es gilt:
+	bildet \(\Omega_\omega\) ebenfalls in sich ab und stimmt dort mit der
+	Adjungierten von \(\hat a_\omega\) überein, das heißt
+	\(\langle \phi, \hat{a}_\omega\psi\rangle
+	=\langle \hat{a}^\dagger_\omega\phi, \psi\rangle\) für alle
+	\(\phi,\psi\in\Omega_\omega\). Auf \(\Omega_\omega\) gilt
 	\begin{equation}
-		[\hat{a}_\omega, \hat{a}_\omega^\dagger] = 1
+		[\hat{a}_\omega, \hat{a}_\omega^\dagger] = 1 .
 	\end{equation}
 \end{proposition}
 \begin{proof}
-	Sei $f\in\Omega_\omega$, dann gibt es ein komplexes Polynom $p$ auf $\mathbb{R}$, sodass gilt
+	Sei \(g(q)=e^{-\omega q^2/2}\), also \(g'=-\omega q\,g\). Für
+	\(\psi=p\,g\in\Omega_\omega\) mit einem komplexen Polynom \(p\) ist
+	\(\psi'=(p'-\omega q\,p)\,g\), und daher
 	\begin{align*}
-		\hat{a}_\omega (a\mapsto p(a)e^{-a^2/2}) &= a \mapsto \sqrt{\frac{\omega}{2}}(a p(a)e^{-a^2/2} +  \frac{1}{\omega}(\frac{dp}{da}e^{-a^2/2} - a p(a)e^{-a^2/2}))\\&=(a \mapsto (\sqrt{\frac{\omega}{2}}(a p(a) +  \frac{1}{\omega}(\frac{dp}{da} - a p(a))))e^{-a^2/2})\in \Omega_\omega
+		\hat a_\omega\psi
+		&=\sqrt{\frac{\omega}{2}}\Bigl(q\,p+\frac1\omega\bigl(p'-\omega q\,p\bigr)\Bigr)g
+		=\frac{1}{\sqrt{2\omega}}\,p'\,g ,\\
+		\hat a_\omega^\dagger\psi
+		&=\sqrt{\frac{\omega}{2}}\Bigl(q\,p-\frac1\omega\bigl(p'-\omega q\,p\bigr)\Bigr)g
+		=\frac{1}{\sqrt{2\omega}}\,\bigl(2\omega q\,p-p'\bigr)\,g .
 	\end{align*}
-Es folgt, dass $\hat{a}_\omega$ eine lineare Abbildung in $\Omega_\omega$ ist. \\
-\\
-Der Beweis f\"ur den laut \ref{eq:erzeuger} adjungierten Operator geht analog.\\
-\\
-Ein Beweis, dass $\Omega_\omega$ dicht in $L^2(\mathbb{R}, \mathbb{C},\lambda)$ liegt findet sich in (Teschl, Mathematical Methods in Quantum Mechanics, Lemma 8.3)\\
-\\
-Der Kern des Operators $\hat{a}_\omega$ erf\"ullt folgende Differentialgleichung.
-\begin{equation*}
-	f^\prime=-\omega a f
-\end{equation*}
-Dies ist eine homogene lineare Differentialgleichung und als solche gibt es f\"ur jeden Anfangswert $f(0)=c$ mit $c\in \mathbb{C}$ eine eindeutige L\"osung. Diese L\"osung ist gegeben durch
-\begin{equation*}
-	f_c(a) = c\textrm{ }e^{-\omega a^2 / 2}
-\end{equation*}
-Zeigen wir nun, da\ss{} \eqref{eq:erzeuger} tats\"achlich der zu $\hat{a}_\omega$ adjungierte Operator ist.
-Sei $\phi, \psi \in \Omega_\omega$, dann verwenden wir partielle Integration um zu zeigen, dass \eqref{eq:erzeuger} auf $\Omega_\omega$ der Definition der Adjungierten entspricht:
-\begin{align*}
-	\langle \phi, \hat{a}_\omega\psi\rangle_{L^2} &= 
-	\int_\mathbb{R} \overline{\phi}(a)( \sqrt{\frac{\omega}{2}}(a\psi +  \frac{1}{\omega}\frac{d\psi}{da}(a)))d\lambda(a)\\&=
-	\int_\mathbb{R} \overline{( \sqrt{\frac{\omega}{2}}(a\phi -  \frac{1}{\omega}\frac{d\phi}{da}(a)))}\psi(a) d\lambda(a)\\&=\langle \hat{a}^\dagger_\omega\phi, \psi\rangle_{L^2}
-\end{align*}
-Abschlie\ss{}end berechnen wir den Kommutator
-\begin{align*}
-	\hat{a}_\omega\hat{a}_\omega^\dagger &= 
-	\frac{\omega}{2}(a + \frac{1}{\omega}\frac{d}{da})(a - \frac{1}{\omega}\frac{d}{da})=
-	\frac{\omega}{2}(a^2 - a\frac{1}{\omega}\frac{d}{da} + \frac{1}{\omega}\frac{d}{da}a -\frac{1}{\omega^2}\frac{d^2}{da^2})
-\end{align*}
-\begin{align}
-	\hat{a}_\omega^\dagger\hat{a}_\omega &= 
-	\frac{\omega}{2}(a - \frac{1}{\omega}\frac{d}{da})(a + \frac{1}{\omega}\frac{d}{da})=
-	\frac{\omega}{2}(a^2 + a\frac{1}{\omega}\frac{d}{da} - \frac{1}{\omega}\frac{d}{da}a -\frac{1}{\omega^2}\frac{d^2}{da^2})\label{eq:ref12}
-\end{align}
-\begin{align*}
-	[\hat{a}_\omega,\hat{a}_\omega^\dagger] =\frac{d}{da}a-a\frac{d}{da} = 1
-\end{align*}
+	Beide liegen wieder in \(\Omega_\omega\). Insbesondere ist
+	\(\hat a_\omega\psi=0\) genau dann, wenn \(p'=0\) ist, also wenn \(p\)
+	konstant ist. Der Kern in \(\Omega_\omega\) wird daher von \(g\)
+	aufgespannt.
+	\\
+	\\
+	Dass \(\Omega_\omega\) dicht in \(L^2(\mathbb{R},\mathbb{C})\) liegt,
+	findet sich in (Teschl, Mathematical Methods in Quantum Mechanics,
+	Lemma~8.3).
+	\\
+	\\
+	Für \(\phi,\psi\in\Omega_\omega\) fällt \(\overline{\phi}\,\psi\) wie
+	eine Gaußfunktion ab. Bei partieller Integration verschwinden daher die
+	Randterme, und es folgt
+	\begin{align*}
+		\langle \phi, \hat{a}_\omega\psi\rangle
+		&=\int_\mathbb{R} \overline{\phi(q)}\,
+		\sqrt{\frac{\omega}{2}}\Bigl(q\,\psi(q)+\frac{1}{\omega}\psi'(q)\Bigr)\,dq\\
+		&=\int_\mathbb{R} \overline{\sqrt{\frac{\omega}{2}}
+			\Bigl(q\,\phi(q)-\frac{1}{\omega}\phi'(q)\Bigr)}\,\psi(q)\,dq
+		=\langle \hat{a}^\dagger_\omega\phi, \psi\rangle .
+	\end{align*}
+	Abschließend berechnen wir den Kommutator. Es ist
+	\begin{align*}
+		\hat{a}_\omega\hat{a}_\omega^\dagger
+		&=\frac{\omega}{2}\Bigl(q + \frac{1}{\omega}\frac{d}{dq}\Bigr)
+		\Bigl(q - \frac{1}{\omega}\frac{d}{dq}\Bigr)
+		=\frac{\omega}{2}\Bigl(q^2 - \frac{1}{\omega}\,q\frac{d}{dq}
+		+ \frac{1}{\omega}\frac{d}{dq}\,q -\frac{1}{\omega^2}\frac{d^2}{dq^2}\Bigr),\\
+		\hat{a}_\omega^\dagger\hat{a}_\omega
+		&=\frac{\omega}{2}\Bigl(q - \frac{1}{\omega}\frac{d}{dq}\Bigr)
+		\Bigl(q + \frac{1}{\omega}\frac{d}{dq}\Bigr)
+		=\frac{\omega}{2}\Bigl(q^2 + \frac{1}{\omega}\,q\frac{d}{dq}
+		- \frac{1}{\omega}\frac{d}{dq}\,q -\frac{1}{\omega^2}\frac{d^2}{dq^2}\Bigr),
+	\end{align*}
+	also
+	\[
+	[\hat{a}_\omega,\hat{a}_\omega^\dagger]
+	=\frac{d}{dq}\,q-q\,\frac{d}{dq} = 1 .
+	\qedhere
+	\]
 \end{proof}
 \noindent
 Wir untersuchen als Nächstes den \textbf{Teilchenzahloperator}
@@ -3028,9 +3237,10 @@ Wir untersuchen als Nächstes den \textbf{Teilchenzahloperator}
 	\hat{N}_\omega = \hat{a}_\omega^\dagger\hat{a}_\omega. \label{eq:number}
 \end{equation}
 \begin{lemma}\label{thm:Teilcheanzahl}
-	Sei $\omega>0$, $\hat N_\omega:=\hat a_\omega^\dagger\hat a_\omega$ mit Definitionsbereich
-	$\Omega_\omega$ und $\hat h_\omega:=\tfrac12\bigl(\hat\pi^2+\omega^2\hat q^2\bigr)
-	=\tfrac12\bigl(-\tfrac{d^2}{dq^2}+\omega^2q^2\bigr)$ auf $\Omega_\omega$.
+	Sei \(\omega>0\), \(\hat N_\omega:=\hat a_\omega^\dagger\hat a_\omega\) mit
+	Definitionsbereich \(\Omega_\omega\) und
+	\(\hat h_\omega:=\tfrac12\bigl(\hat p^2+\omega^2\hat q^2\bigr)
+	=\tfrac12\bigl(-\tfrac{d^2}{dq^2}+\omega^2q^2\bigr)\) auf \(\Omega_\omega\).
 	Dann bildet $\hat N_\omega$ den Raum $\Omega_\omega$ in sich ab, ist also dicht definiert,
 	und es gilt
 	\begin{equation}\label{eq:hN}
@@ -3043,9 +3253,11 @@ Wir untersuchen als Nächstes den \textbf{Teilchenzahloperator}
 	\end{align}
 \end{lemma}
 \begin{proof}
-	Nach Satz~\ref{thm:vernicht_erzeug} bilden $\hat a_\omega$ und $\hat a_\omega^\dagger$ den Raum
-	$\Omega_\omega$ in sich ab; daher gilt dies auch für $\hat N_\omega$, und $\Omega_\omega$ liegt
-	dicht in $L^2(\mathbb R,\mathbb C;\lambda)$.\\
+		Nach Satz~\ref{thm:vernicht_erzeug} bilden \(\hat a_\omega\) und
+	\(\hat a_\omega^\dagger\) den Raum \(\Omega_\omega\) in sich ab. Daher gilt
+	dies auch für \(\hat N_\omega\), und \(\Omega_\omega\) liegt dicht in
+	\(L^2(\mathbb{R},\mathbb{C})\).
+	\\
 	\\
 	\emph{Identität \eqref{eq:hN}.} Mit $\hat a_\omega=\sqrt{\omega/2}\,(q+\omega^{-1}\tfrac{d}{dq})$ und
 	$\hat a_\omega^\dagger=\sqrt{\omega/2}\,(q-\omega^{-1}\tfrac{d}{dq})$ gilt
@@ -3067,12 +3279,19 @@ Wir untersuchen als Nächstes den \textbf{Teilchenzahloperator}
 	\end{align*}
 \end{proof}
 \noindent
-Wir interpretieren den Teilchenzahloperator $\hat{N}_\omega$ als die Anzahl der Teilchen oder Photonen der Mode $\omega$ des elektromagnetischen Feldes. Erzeugungs- und Vernichtungsoperatoren erzeugen respektive vernichten formal diese Teilchen.
-Den Kern des Vernichtungsoperators nennen wir den Vakuumzustand des freien elektromagnetischen Feldes.\\
+\noindent
+Wir interpretieren den Teilchenzahloperator \(\hat{N}_\omega\) als die
+Anzahl der Teilchen, der Photonen, in der betrachteten Mode des
+elektromagnetischen Feldes. Erzeugungs- und Vernichtungsoperatoren
+erzeugen beziehungsweise vernichten formal ein solches Photon. Den Kern
+des Vernichtungsoperators nennen wir den Vakuumzustand der Mode.
 \\
-Die mit dem Feld assoziierten Teilchen sind also nichts anderes als die zu den Moden des Feldes geh\"orenden Eigenfunktionen beziehungsweise Energieniveaus.\\
 \\
-Um diese Interpretation zu untermauern untersuchen wir den Teilchenzahloperator weiter.
+Ein Zustand mit genau \(n\) Photonen in der Mode ist also eine
+Eigenfunktion von \(\hat N_\omega\) zum Eigenwert \(n\). Wegen
+\(\hat h_\omega=\omega(\hat N_\omega+\frac12)\) trägt jedes Photon die
+Energie \(\omega\). Um diese Interpretation zu untermauern, untersuchen wir
+den Teilchenzahloperator weiter.
 \begin{proposition}\label{thm:tz-spec}
 	Sei $\omega>0$ und $\hat N_\omega=\hat a_\omega^\dagger\hat a_\omega$ mit
 	Definitionsbereich $\Omega_\omega$. Dann ist $\hat N_\omega$ wesentlich
@@ -3129,14 +3348,14 @@ Um diese Interpretation zu untermauern untersuchen wir den Teilchenzahloperator 
 	genau $k$ (jede Anwendung von $\hat a_\omega^\dagger$ multipliziert den Leitkoeffizienten
 	mit $\sqrt{2\omega}$). Daher ist $\operatorname{span}\{p_0,\dots,p_k\}$ der Raum aller
 	Polynome vom Grad $\le k$, und somit $\operatorname{span}\{\psi_k:k\in\mathbb N_0\}=\Omega_\omega$.
-	Da $\Omega_\omega$ dicht in $L^2(\mathbb R,\mathbb C;\lambda)$ liegt, ist
-	$\varphi_k:=\psi_k/\|\psi_k\|$ eine Orthonormalbasis von $L^2(\mathbb R,\mathbb C;\lambda)$
+	Da $\Omega_\omega$ dicht in $L^2(\mathbb R,\mathbb C)$ liegt, ist
+	$\varphi_k:=\psi_k/\|\psi_k\|$ eine Orthonormalbasis von $L^2(\mathbb R,\mathbb C)$
 	aus Eigenvektoren von $\hat N_\omega$, die alle in $\Omega_\omega$ liegen.\\
 	\\
 	\emph{Schritt 5: Wesentliche Selbstadjungiertheit.}
 	Der Operator $\hat N_\omega$ ist auf $\Omega_\omega$ symmetrisch, und nach Schritt~4 ist
 	$\Omega_\omega=\operatorname{span}\{\varphi_k:k\in\mathbb N_0\}$ für eine Orthonormalbasis
-	$(\varphi_k)_k$ von $L^2(\mathbb R,\mathbb C;\lambda)$ aus Eigenvektoren von $\hat N_\omega$.
+	$(\varphi_k)_k$ von $L^2(\mathbb R,\mathbb C)$ aus Eigenvektoren von $\hat N_\omega$.
 	Ein symmetrischer Operator, dessen Definitionsbereich von einer Orthonormalbasis aus
 	Eigenvektoren aufgespannt wird, ist wesentlich selbstadjungiert
 	(Reed--Simon~I, Thm.~VIII.3: $\operatorname{Bild}(\hat N_\omega\pm i)$ enthält alle $\varphi_k$
@@ -3145,83 +3364,239 @@ Um diese Interpretation zu untermauern untersuchen wir den Teilchenzahloperator 
 		D(\hat N_\omega)=\Bigl\{\textstyle\sum_kc_k\varphi_k:\ \sum_kk^2|c_k|^2<\infty\Bigr\},\qquad
 		\hat N_\omega\sum_kc_k\varphi_k=\sum_kk\,c_k\varphi_k .
 	\end{equation*}
-	\emph{Schritt 6: Spektrum und Eigenräume.}
-	Jedes $n\in\mathbb N_0$ ist ein Eigenwert mit Eigenvektor $\varphi_n$. Ist
-	$\lambda\notin\mathbb N_0$, so ist $\hat N_\omega-\lambda$ bijektiv mit beschränkter Inverser
-	$\varphi_k\mapsto(k-\lambda)^{-1}\varphi_k$ (Norm $1/\operatorname{dist}(\lambda,\mathbb N_0)$),
-	also $\lambda\in\rho(\hat N_\omega)$. Damit ist $\sigma(\hat N_\omega)=\mathbb N_0=\sigma_p(\hat N_\omega)$.
+		\emph{Schritt 6: Spektrum und Eigenräume.}
+	Jedes \(n\in\mathbb N_0\) ist ein Eigenwert mit Eigenvektor \(\varphi_n\).
+	Ist \(z\in\mathbb{C}\setminus\mathbb N_0\), so ist \(\hat N_\omega-z\)
+	bijektiv mit beschränkter Inverser
+	\(\varphi_k\mapsto(k-z)^{-1}\varphi_k\), deren Norm
+	\(1/\operatorname{dist}(z,\mathbb N_0)\) ist, also
+	\(z\in\rho(\hat N_\omega)\). Damit ist
+	\(\sigma(\hat N_\omega)=\mathbb N_0=\sigma_p(\hat N_\omega)\).
 	Ist schließlich $\hat N_\omega\psi=n\psi$ mit $\psi=\sum_kc_k\varphi_k$, so folgt
 	$(k-n)c_k=0$ für alle $k$, also $c_k=0$ für $k\neq n$ und $\psi\in\mathbb C\varphi_n$.
 	Die Eigenräume sind somit eindimensional.
 \end{proof} 
 \noindent
-Nach Hilfssatz~\ref{lem:hamilton_sum} haben wir hiermit gezeigt, dass der Hamiltonoperator des freien elektromagnetischen Feldes ein reines Punktspektrum hat
-\begin{corollary}\label{fol:Hfrei-spektrum}
-	Sei $N=|F|-1$, seien $\omega_1,\dots,\omega_N>0$, und sei $\hat H_{\mathrm{frei}}$ mit
-	Definitionsbereich $\mathfrak D_{\mathrm{frei}}=\bigotimes_{j}\Omega_{\omega_j}$ wie in
-	Definition~\ref{def:Hfrei}. Dann ist $\hat H_{\mathrm{frei}}$ wesentlich selbstadjungiert,
-	und für den Abschluss gilt
+\noindent
+Nach Proposition~\ref{prop:reduktion} ist der physikalische
+Hamiltonoperator im stromlosen Fall \(\Jf\equiv0\) unitär äquivalent zur
+Summe unabhängiger harmonischer Oszillatoren in den Modenkoordinaten.
+Damit haben wir gezeigt, dass er ein reines Punktspektrum hat.
+\begin{corollary}\label{fol:Hphys-spektrum}
+	Sei \(\Jf\equiv0\), \(n=|F|-1\), und seien \(\omega_1,\dots,\omega_n\) die
+	Eigenfrequenzen einer Modenbasis. Sei
+	\[
+	\mathfrak D_{\mathrm{frei}}
+	=\operatorname{span}\Bigl\{\,y\mapsto\prod_{j=1}^{n}\psi_j(y_j)\;:\;
+	\psi_j\in\Omega_{\omega_j}\Bigr\}\subseteq L^2(\mathbb{R}^n,\mathbb{C})
+	\]
+	und \(V\) wie in Proposition~\ref{prop:reduktion}. Dann ist
+	\(\hat H_{\mathrm{phys}}\) auf \(V\mathfrak D_{\mathrm{frei}}\) und auf
+	\(\mathcal D_{\mathrm{phys}}\) wesentlich selbstadjungiert, und für den
+	Abschluss gilt
 	\begin{equation}\label{eq:spektrum-frei}
-		\sigma(\hat H_{\mathrm{frei}})=\sigma_p(\hat H_{\mathrm{frei}})
-		=\Bigl\{\sum_{j=1}^{N}\omega_j\bigl(n_j+\tfrac12\bigr):\ n\in\mathbb N_0^{N}\Bigr\}.
+		\sigma(\hat H_{\mathrm{phys}})=\sigma_p(\hat H_{\mathrm{phys}})
+		=\Bigl\{\sum_{j=1}^{n}\omega_j\bigl(m_j+\tfrac12\bigr):\
+		m\in\mathbb N_0^{n}\Bigr\}.
 	\end{equation}
-	Die Eigenräume sind endlichdimensional, die Resolvente ist kompakt. Für
-	$\psi_0\in\mathfrak D_{\mathrm{frei}}$ besitzt die Schrödingergleichung
-	\eqref{eq:KG-Schroedinger}-artig, d.\,h. $i\psi'=\hat H_{\mathrm{frei}}\psi$, $\psi(0)=\psi_0$,
-	genau eine Lösung $\psi\in C^1(\mathbb R,\mathfrak D_{\mathrm{frei}})$.
+	Die Eigenräume sind endlichdimensional, und die Resolvente ist kompakt.
+	Für \(\psi_0\in V\mathfrak D_{\mathrm{frei}}\) besitzt die
+	Schrödingergleichung \eqref{eq:maxwell_schroedinger} mit
+	\(\hat H_{\mathrm{phys}}\), also \(i\psi'=\hat H_{\mathrm{phys}}\psi\),
+	\(\psi(0)=\psi_0\), genau eine Lösung
+	\(\psi\in C^1(\mathbb{R},V\mathfrak D_{\mathrm{frei}})\).
 \end{corollary}
 \begin{proof}
-	Sei $(\varphi^{(j)}_k)_{k\in\mathbb N_0}$ die Orthonormalbasis aus Satz~\ref{thm:tz-spec} zur
-	Frequenz $\omega_j$ und $\Phi_n(q):=\prod_{j}\varphi^{(j)}_{n_j}(q_j)$.\\
+	Da \(V\) unitär ist, genügt es nach Proposition~\ref{prop:reduktion},
+	die Aussagen für
+	\(\hat H_{\mathrm{osz}}=\sum_j\hat h_{\omega_j}\) auf
+	\(\mathfrak D_{\mathrm{frei}}\) zu zeigen, wobei \(\hat h_{\omega_j}\) der
+	Oszillator aus Lemma~\ref{thm:Teilcheanzahl} in der Variablen \(y_j\) ist.
+	Sei \((\varphi^{(j)}_k)_{k\in\mathbb N_0}\) die Orthonormalbasis aus
+	Satz~\ref{thm:tz-spec} zur Frequenz \(\omega_j\) und
+	\(\Phi_m(y):=\prod_{j}\varphi^{(j)}_{m_j}(y_j)\) für \(m\in\mathbb N_0^n\).
 	\\
-	\emph{Basis.} Die $\Phi_n$ sind nach Fubini orthonormal und bilden eine Orthonormalbasis von
-	$L^2(\mathbb R^N,\mathbb C)=\bigotimes_jL^2(\mathbb R,\mathbb C)$ (Reed--Simon~I, Thm.~II.10).\\
 	\\
-	\emph{Eigenvektoren.} Nach Schritt~4 von Satz~\ref{thm:tz-spec} ist $\operatorname{span}\{\varphi^{(j)}_k\}_k=\Omega_{\omega_j}$,
-	also $\operatorname{span}\{\Phi_n\}=\mathfrak D_{\mathrm{frei}}$. Da $\hat h_j$ nur auf die
-	$j$-te Variable wirkt, gilt $\hat H_{\mathrm{frei}}\Phi_n=E_n\Phi_n$ mit
-	$E_n=\sum_j\omega_j(n_j+\frac12)$.\\
+	\emph{Basis.} Die \(\Phi_m\) sind nach Fubini orthonormal und bilden eine
+	Orthonormalbasis von
+	\(L^2(\mathbb{R}^n,\mathbb{C})=\bigotimes_jL^2(\mathbb{R},\mathbb{C})\)
+	(Reed--Simon~I, Thm.~II.10).
 	\\
-	\emph{Symmetrie.} Jedes $\hat h_j$ ist auf $\mathfrak D_{\mathrm{frei}}$ symmetrisch
-	(Satz~\ref{thm:tz-spec} in der Variablen $q_j$, die übrigen Variablen sind nach Fubini Parameter),
-	also auch die Summe.\\
 	\\
-	\emph{Wesentliche Selbstadjungiertheit.}
-	$\hat H_{\mathrm{frei}}$ ist auf $\mathfrak D_{\mathrm{frei}}$ symmetrisch, und nach dem
-	vorigen Schritt ist $\mathfrak D_{\mathrm{frei}}=\operatorname{span}\{\Phi_n:n\in\mathbb N_0^N\}$
-	für eine Orthonormalbasis $(\Phi_n)_n$ von $L^2(\mathbb R^N,\mathbb C)$ aus Eigenvektoren.
-	Ein symmetrischer Operator, dessen Definitionsbereich von einer Orthonormalbasis aus
-	Eigenvektoren aufgespannt wird, ist wesentlich selbstadjungiert
-	(Reed--Simon~I, Thm.~VIII.3: $\operatorname{Bild}(\hat H_{\mathrm{frei}}\pm i)$ enthält alle $\Phi_n$ und ist daher dicht).
-	Der Abschluss ist
+	\emph{Eigenvektoren.} Nach Schritt~4 von Satz~\ref{thm:tz-spec} ist
+	\(\operatorname{span}\{\varphi^{(j)}_k\}_k=\Omega_{\omega_j}\), also
+	\(\operatorname{span}\{\Phi_m\}=\mathfrak D_{\mathrm{frei}}\). Da
+	\(\hat h_{\omega_j}\) nur auf die \(j\)-te Variable wirkt, gilt
+	\(\hat H_{\mathrm{osz}}\Phi_m=E_m\Phi_m\) mit
+	\(E_m=\sum_j\omega_j(m_j+\frac12)\).
+	\\
+	\\
+	\emph{Symmetrie.} Jedes \(\hat h_{\omega_j}\) ist auf
+	\(\mathfrak D_{\mathrm{frei}}\) symmetrisch, nach Satz~\ref{thm:tz-spec}
+	in der Variablen \(y_j\), wobei die übrigen Variablen nach Fubini
+	Parameter sind. Also ist auch die Summe symmetrisch.
+	\\
+	\\
+	\emph{Wesentliche Selbstadjungiertheit.} \(\hat H_{\mathrm{osz}}\) ist auf
+	\(\mathfrak D_{\mathrm{frei}}\) symmetrisch, und
+	\(\mathfrak D_{\mathrm{frei}}=\operatorname{span}\{\Phi_m:m\in\mathbb N_0^n\}\)
+	für eine Orthonormalbasis \((\Phi_m)_m\) aus Eigenvektoren. Ein
+	symmetrischer Operator, dessen Definitionsbereich von einer
+	Orthonormalbasis aus Eigenvektoren aufgespannt wird, ist wesentlich
+	selbstadjungiert (Reed--Simon~I, Thm.~VIII.3:
+	\(\operatorname{Bild}(\hat H_{\mathrm{osz}}\pm i)\) enthält alle \(\Phi_m\)
+	und ist daher dicht). Der Abschluss ist
 	\[
-	D=\Bigl\{\textstyle\sum_nc_n\Phi_n:\ \sum_nE_n^2|c_n|^2<\infty\Bigr\},\qquad
-	\hat H_{\mathrm{frei}}\sum_nc_n\Phi_n=\sum_nE_nc_n\Phi_n .
+	D=\Bigl\{\textstyle\sum_mc_m\Phi_m:\ \sum_mE_m^2|c_m|^2<\infty\Bigr\},\qquad
+	\hat H_{\mathrm{osz}}\sum_mc_m\Phi_m=\sum_mE_mc_m\Phi_m .
 	\]
-	\emph{Spektrum.} Wegen $\omega_j>0$ gilt $E_n\to\infty$ für $|n|\to\infty$, jedes Intervall
-	$[0,E]$ enthält also nur endlich viele $E_n$. Daher ist $\{E_n\}$ abgeschlossen,
-	$\sigma(\hat H_{\mathrm{frei}})=\sigma_p(\hat H_{\mathrm{frei}})=\{E_n\}$, alle Eigenräume sind
-	endlichdimensional und die Resolvente ist kompakt.\\
+	Auf \(V^\dagger\mathcal D_{\mathrm{phys}}\supseteq\mathfrak D_{\mathrm{frei}}\)
+	ist \(V^\dagger\hat H_{\mathrm{phys}}V\) ebenfalls symmetrisch, denn alle
+	Koeffizienten sind reell und die Randterme der partiellen Integration
+	verschwinden. Eine symmetrische Erweiterung eines wesentlich
+	selbstadjungierten Operators ist wesentlich selbstadjungiert, mit
+	demselben Abschluss.
 	\\
-	\emph{Dynamik.} Für $\psi_0\in\mathfrak D_{\mathrm{frei}}$ ist
-	$\psi(t)=\sum_ne^{-iE_nt}\langle\Phi_n,\psi_0\rangle\Phi_n$ eine endliche Summe und löst
-	$i\psi'=\hat H_{\mathrm{frei}}\psi$. Ist $\psi$ eine beliebige Lösung, so folgt aus der Symmetrie
-	$\langle\Phi_n,\psi(t)\rangle=e^{-iE_nt}\langle\Phi_n,\psi_0\rangle$ für alle $n$, und wegen der
-	Vollständigkeit von $(\Phi_n)$ stimmt $\psi$ mit dieser Lösung überein.
+	\\
+	\emph{Spektrum.} Wegen \(\omega_j>0\) ist
+	\(E_m\ge\min_j\omega_j\,|m|\) mit \(|m|=\sum_jm_j\). Jedes Intervall
+	\([0,E]\) enthält also nur endlich viele \(E_m\). Daher ist
+	\(\{E_m\}\) abgeschlossen,
+	\(\sigma(\hat H_{\mathrm{osz}})=\sigma_p(\hat H_{\mathrm{osz}})=\{E_m\}\),
+	alle Eigenräume sind endlichdimensional, und die Resolvente ist kompakt.
+	\\
+	\\
+	\emph{Dynamik.} Für \(\psi_0\in\mathfrak D_{\mathrm{frei}}\) ist
+	\(\psi(t)=\sum_me^{-iE_mt}\langle\Phi_m,\psi_0\rangle\Phi_m\) eine endliche
+	Summe und löst \(i\psi'=\hat H_{\mathrm{osz}}\psi\). Ist \(\psi\) eine
+	beliebige Lösung, so folgt aus der Symmetrie
+	\(\langle\Phi_m,\psi(t)\rangle=e^{-iE_mt}\langle\Phi_m,\psi_0\rangle\)
+	für alle \(m\), und wegen der Vollständigkeit von \((\Phi_m)\) stimmt
+	\(\psi\) mit dieser Lösung überein.
 \end{proof}
 \noindent
-Somit haben wir die Existenz und Eindeutigkeit 
-von Lösungen der zugehörigen Schrödingergleichung zu beliebigen Anfangsbedingungen gezeigt.
+Für Anfangswerte in \(V\mathfrak D_{\mathrm{frei}}\) haben wir damit
+Existenz und Eindeutigkeit von Lösungen der Schrödingergleichung gezeigt.
+Allgemein liefert die Darstellung des Abschlusses zu jedem Anfangswert
+\(\psi_0=V\sum_mc_m\Phi_m\) die Zeitentwicklung
+\[
+\psi(t)=V\sum_m e^{-iE_mt}\,c_m\,\Phi_m .
+\]
+Sie ist stetig in \(t\), und für \(\psi_0\) im Definitionsbereich des
+Abschlusses ist sie stetig differenzierbar und löst
+\(i\psi'=\hat H_{\mathrm{phys}}\psi\).
 \\
 \\
-Wir erkennen, dass das freie elektromagnetische Feld seine Energie nur in 
-ganzzahligen Vielfachen einer bestimmten Frequenz aufnehmen oder abgeben kann. 
-Diese diskreten Anregungen einer Feldmode deuten wir als Teilchen. 
-Der Begriff ``Teilchen'' ist hier jedoch nur in einem engen Sinn zu verstehen: 
-Es handelt sich nicht um punktförmige Objekte, die sich von $a$ nach $b$ 
-bewegen und einen wohldefinierten Ort besitzen, sondern lediglich um Zustände, 
-die die gleiche Diskretheit aufweisen, wie wir sie von Teilchen im klassischen Sinn kennen.
-
+Wir erkennen, dass das freie elektromagnetische Feld in jeder Mode
+Energie nur in ganzzahligen Vielfachen ihrer Eigenfrequenz aufnehmen oder
+abgeben kann. Diese diskreten Anregungen einer Feldmode deuten wir als
+Teilchen. Der Begriff ``Teilchen'' ist hier jedoch nur in einem engen Sinn
+zu verstehen: Es handelt sich nicht um punktförmige Objekte, die sich von
+einem Ort zum anderen bewegen und einen wohldefinierten Ort besitzen,
+sondern lediglich um Zustände, die die gleiche Diskretheit aufweisen, wie
+wir sie von Teilchen im klassischen Sinn kennen.
+\subsection{Beispiel: das Tetraeder}\label{sec:tetraeder_maxwell}
+Wir setzen das Beispiel aus Abschnitt~\ref{sec:tetraeder} fort und
+betrachten das reguläre Tetraeder mit Kantenlänge \(a\) und konstanten
+Parametern \(\epsilon\) und \(\mu\). Sei \(c=1/\sqrt{\epsilon\mu}\) die
+Lichtgeschwindigkeit. Da \(\epsilon\) konstant ist, fallen die beiden
+Komplemente von \(W\) zusammen, und es ist
+\(\mathfrak{K}_{\mathrm{phys}}=\ker(\mathrm{div})\).
+\\
+\\
+\textbf{Die Operatoren.} Mit \(r=a\), \(r_D=a/\sqrt3\) und
+\(\mathbb{A}=\sqrt3\,a^2/4\) aus Abschnitt~\ref{sec:tetraeder} ist
+\[
+\mathrm{rot}_\lambda=\frac{4}{\sqrt3\,a}\,\mathrm{rot},\qquad
+\mathrm{rot}_\lambda\Tl=\frac{\sqrt3}{a}\,\mathrm{rot}^{\mathsf T},\qquad
+L=\frac{4}{\epsilon\mu\,a^2}\,\mathrm{rot}^{\mathsf T}\mathrm{rot}.
+\]
+\textbf{Eichrichtungen und Moden.} Der Raum
+\(W=\operatorname{Bild}(\mathrm{grad}_\lambda)\) hat die Dimension
+\(|V|-1=3\), und \(\mathfrak{K}_{\mathrm{phys}}\) hat die Dimension
+\(|F|-1=3\). Aus Abschnitt~\ref{sec:tetraeder} wissen wir
+\(\mathrm{rot}\,\mathrm{rot}^{\mathsf T}=4I-J\). Für jede Flächenfunktion
+\(g\) mit \(\sum_Ag(A)=0\) ist daher
+\[
+\mathrm{rot}^{\mathsf T}\mathrm{rot}\,\bigl(\mathrm{rot}^{\mathsf T}g\bigr)
+=\mathrm{rot}^{\mathsf T}(4I-J)\,g=4\,\mathrm{rot}^{\mathsf T}g ,
+\]
+und da \(\mathrm{rot}^{\mathsf T}\) auf diesen \(g\) injektiv ist, hat
+\(L\) auf \(\mathfrak{K}_{\mathrm{phys}}\) den dreifachen Eigenwert
+\(\omega^2=16/(\epsilon\mu\,a^2)\). Alle drei Moden haben also dieselbe
+Eigenfrequenz
+\[
+\omega=\frac{4c}{a}.
+\]
+Eine Modenbasis erhält man aus der Orthonormalbasis
+\[
+g_1=\tfrac12(1,1,-1,-1),\qquad
+g_2=\tfrac12(1,-1,1,-1),\qquad
+g_3=\tfrac12(1,-1,-1,1)
+\]
+der Flächenfunktionen mit Summe Null, mit Werten auf
+\(A_1,\dots,A_4\). Wegen
+\(\langle \mathrm{rot}^{\mathsf T}g,\mathrm{rot}^{\mathsf T}g'\rangle_\epsilon
+=\epsilon\,\frac{a^2}{\sqrt3}\,\langle g,(4I-J)\,g'\rangle
+=\frac{4\epsilon a^2}{\sqrt3}\langle g,g'\rangle\) ist
+\[
+f_j=\frac{3^{1/4}}{2a\sqrt{\epsilon}}\;\mathrm{rot}^{\mathsf T}g_j,
+\qquad j=1,2,3,
+\]
+eine Modenbasis. Das Magnetfeld der Mode \(f_j\) ist
+\(\mathrm{rot}_\lambda(f_j)=\frac{16\cdot3^{1/4}}{2\sqrt3\,a^2\sqrt\epsilon}\,g_j\),
+also proportional zu \(g_j\). Es ist auf zwei Dreiecken positiv und auf
+den beiden anderen negativ. Die beiden positiven Dreiecke haben eine Kante
+gemeinsam, ebenso die beiden negativen, und diese zwei Kanten liegen
+einander gegenüber. Jede Mode gehört so zu einem der drei Paare
+gegenüberliegender Kanten, siehe Abbildung~\ref{fig:tetraeder_moden}.
+\begin{figure}[ht]
+	\centering
+	\includegraphics[width=\textwidth]{Abbildungen/tetraeder_moden.pdf}
+	\caption{Die drei Moden des Tetraeders auf der Abwicklung aus
+		Abbildung~\ref{fig:tetraeder}. Angegeben ist das Vorzeichen des
+		Magnetfelds. Fett sind die beiden gegenüberliegenden Kanten, die zu der
+		Mode gehören.}
+	\label{fig:tetraeder_moden}
+\end{figure}
+\\
+\\
+\textbf{Die Quantentheorie.} Der physikalische Hilbertraum ist
+\(\mathfrak{H}_{\mathrm{phys}}\cong L^2(\mathbb{R}^3,\mathbb{C})\), und der
+Hamiltonoperator ist der isotrope dreidimensionale harmonische Oszillator
+\[
+V^\dagger\hat H_{\mathrm{phys}}V
+=\sum_{j=1}^{3}\Bigl(-\frac12\,\frac{\partial^2}{\partial y_j^2}
++\frac12\,\omega^2y_j^2\Bigr).
+\]
+Nach Korollar~\ref{fol:Hphys-spektrum} ist sein Spektrum
+\[
+\sigma(\hat H_{\mathrm{phys}})
+=\Bigl\{\omega\bigl(M+\tfrac32\bigr):M\in\mathbb N_0\Bigr\},
+\]
+wobei \(M=m_1+m_2+m_3\) die Gesamtzahl der Photonen ist. Das Niveau
+\(M\) ist \(\frac{(M+1)(M+2)}{2}\)-fach entartet, so viele Möglichkeiten
+gibt es, \(M\) Photonen auf drei Moden zu verteilen. Der Vakuumzustand hat
+die Energie \(\frac32\omega=6c/a\). Es gibt drei Ein-Photon-Zustände, sechs
+Zwei-Photon-Zustände, und jedes Photon trägt die Energie \(\omega=4c/a\).
+\\
+\\
+Im naiven Hilbertraum \(\mathfrak{H}\) kämen nach
+Korollar~\ref{kor:modenzerlegung} noch \(|V|-1=3\) freie Moden hinzu, die
+reinen Eichfreiheitsgrade. Die sechs Kantenfreiheitsgrade zerfallen also
+in drei Eichrichtungen und drei physikalische Moden.
+\begin{remark}
+	Zum Vergleich: Auf einer Kugel vom Radius \(R\) ist das Magnetfeld in
+	zwei Dimensionen ein Skalar, und seine Eigenschwingungen haben die
+	Frequenzen \(c\sqrt{l(l+1)}/R\) mit der Entartung \(2l+1\). Die Mode
+	\(l=0\), ein konstantes Magnetfeld, ist durch das magnetische
+	Gaußsche Gesetz ausgeschlossen, wie beim Netz die Bedingung
+	\(\sum_A\mathbb{A}(A)\Bf(A)=0\). Die tiefste Mode \(l=1\) ist dreifach
+	entartet, genau wie beim Tetraeder. Die Entartung folgt in beiden
+	Fällen aus der Symmetrie. Die Frequenz selbst ist beim Tetraeder um den
+	Faktor \(\sqrt3\) größer als bei der umschriebenen Kugel mit
+	\(R=a\sqrt6/4\). Bei nur vier Dreiecken ist die Näherung eben grob.
+\end{remark}
 \chapter{Die Klein-Gordon-Gleichung}\label{kap:kleingordon}
 \section{Grundlagen}
 Es verbleibt die Beschreibung von Strom und Ladung, den Quellen des elektromagnetischen Feldes. 
