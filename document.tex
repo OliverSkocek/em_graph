@@ -2775,7 +2775,7 @@ Gaußoperator ist ihr Erzeuger.
 	=-\sum_{k\in E}g_k\,\frac{\partial\psi}{\partial\Af_k}
 	=-\,i\,\bigl\langle g,\hat\Pf\bigr\rangle_{\lambda\mathfrak{K}}\,\psi .
 	\]
-	Nach Proposition~\ref{prop:metr_adj} ist
+	Nach Satz~\ref{prop:metr_adj} ist
 	\(\langle\mathrm{grad}_\lambda\xi,\hat\Pf\rangle_{\lambda\mathfrak{K}}
 	=-\langle\xi,\mathrm{div}_\lambda\hat\Pf\rangle_{\lambda\mathfrak{E}}
 	=\langle\xi,\hat G\rangle_{\lambda\mathfrak{E}}\). Das zeigt die
@@ -2844,7 +2844,7 @@ zu viele Freiheitsgrade. Eichinvariante Funktionen auf
 \(\mathfrak{K}(G)\), sondern über einen Schnitt durch die Eichbahnen.
 Als Schnitt wählen wir den physikalischen Unterraum
 \(\mathfrak{K}_{\mathrm{phys}}=\ker(\mathrm{div}_\lambda\circ\epsilon)\)
-aus Proposition~\ref{prop:phys_unterraum}.
+aus Satz~\ref{prop:phys_unterraum}.
 \\
 \begin{definition}[Physikalischer Hilbertraum]\label{def:phys_hilbertraum}
 	Sei \(G\) ein planares metrisches Netz,
@@ -2961,7 +2961,7 @@ Bemerkung~\ref{bem:frequenzen}.
 	\(\mathfrak{K}(G)\) ausgewertet.
 \end{definition}
 \noindent
-Das ist wohldefiniert: Nach Proposition~\ref{prop:gauss_erzeuger}
+Das ist wohldefiniert: Nach Satz~\ref{prop:gauss_erzeuger}
 vertauscht \(\hat H(t)\) mit den Eichoperatoren, also ist
 \(\hat H(t)\psi\) wieder eichinvariant. Ableitungen und
 \(\mathrm{rot}_\lambda(\Af)\) sind ebenfalls eichinvariant, daher auch
@@ -3079,7 +3079,7 @@ Funktionen ausrechnen. Den Zusammenhang mit dem naiven Hilbertraum
 	\qquad
 	\hat T_W=-\frac12\sum_{i=1}^{|V|-1}\frac{\partial^2}{\partial z_i^2},
 	\]
-	mit \(V\) wie in Proposition~\ref{prop:reduktion}. Für
+	mit \(V\) wie in Satz~\ref{prop:reduktion}. Für
 	\(\xi\in\mathfrak{E}(G)\) wirkt der Eichoperator \(U_\xi\) dabei nur
 	auf den ersten Faktor, als Verschiebung
 	\[
@@ -3095,10 +3095,10 @@ Funktionen ausrechnen. Den Zusammenhang mit dem naiven Hilbertraum
 	Basisvektoren als Spalten, so ist \(B^{\mathsf T}MB=I\), also
 	\(|\det B|=(\det M)^{-1/2}\), und \(\hat U\) ist nach dem
 	Transformationssatz unitär. Dieselbe Rechnung wie im Beweis von
-	Proposition~\ref{prop:reduktion}, jetzt mit allen Basisvektoren, zeigt,
+	Satz~\ref{prop:reduktion}, jetzt mit allen Basisvektoren, zeigt,
 	dass der kinetische Term in den Koordinaten \((z,y)\) gleich
 	\(-\frac12\) mal dem gewöhnlichen Laplace-Operator ist. Magnetischer
-	Term und Stromterm hängen nach Proposition~\ref{prop:reduktion} nur
+	Term und Stromterm hängen nach Satz~\ref{prop:reduktion} nur
 		von \(y\) ab. Schließlich ist für \(\xi\in\mathfrak{E}(G)\)
 	\((U_\xi\psi)(\Af)=\psi(\Af-\mathrm{grad}_\lambda\xi)\), und wegen
 	\(\mathrm{grad}_\lambda\xi\in W\) ändert die Verschiebung um
@@ -3118,7 +3118,7 @@ Oszillatoren.
 \noindent
 Im Folgenden lösen wir nach Dirac'scher Tradition den
 quantenmechanischen harmonischen Oszillator. Nach
-Proposition~\ref{prop:reduktion} zerfällt der physikalische
+Satz~\ref{prop:reduktion} zerfällt der physikalische
 Hamiltonoperator des elektromagnetischen Feldes im stromlosen Fall
 \(\Jf\equiv0\) in unabhängige harmonische Oszillatoren, einen für jede
 Mode \(f_j\), mit den Eigenfrequenzen \(\omega_j\), deren Quadrate die
@@ -3378,7 +3378,7 @@ den Teilchenzahloperator weiter.
 \end{proof} 
 \noindent
 \noindent
-Nach Proposition~\ref{prop:reduktion} ist der physikalische
+Nach Satz~\ref{prop:reduktion} ist der physikalische
 Hamiltonoperator im stromlosen Fall \(\Jf\equiv0\) unitär äquivalent zur
 Summe unabhängiger harmonischer Oszillatoren in den Modenkoordinaten.
 Damit haben wir gezeigt, dass er ein reines Punktspektrum hat.
@@ -3390,7 +3390,7 @@ Damit haben wir gezeigt, dass er ein reines Punktspektrum hat.
 	=\operatorname{span}\Bigl\{\,y\mapsto\prod_{j=1}^{n}\psi_j(y_j)\;:\;
 	\psi_j\in\Omega_{\omega_j}\Bigr\}\subseteq L^2(\mathbb{R}^n,\mathbb{C})
 	\]
-	und \(V\) wie in Proposition~\ref{prop:reduktion}. Dann ist
+	und \(V\) wie in Satz~\ref{prop:reduktion}. Dann ist
 	\(\hat H_{\mathrm{phys}}\) auf \(V\mathfrak D_{\mathrm{frei}}\) und auf
 	\(\mathcal D_{\mathrm{phys}}\) wesentlich selbstadjungiert, und für den
 	Abschluss gilt
@@ -3407,7 +3407,7 @@ Damit haben wir gezeigt, dass er ein reines Punktspektrum hat.
 	\(\psi\in C^1(\mathbb{R},V\mathfrak D_{\mathrm{frei}})\).
 \end{corollary}
 \begin{proof}
-	Da \(V\) unitär ist, genügt es nach Proposition~\ref{prop:reduktion},
+	Da \(V\) unitär ist, genügt es nach Satz~\ref{prop:reduktion},
 	die Aussagen für
 	\(\hat H_{\mathrm{osz}}=\sum_j\hat h_{\omega_j}\) auf
 	\(\mathfrak D_{\mathrm{frei}}\) zu zeigen, wobei \(\hat h_{\omega_j}\) der
@@ -3495,6 +3495,78 @@ zu verstehen: Es handelt sich nicht um punktförmige Objekte, die sich von
 einem Ort zum anderen bewegen und einen wohldefinierten Ort besitzen,
 sondern lediglich um Zustände, die die gleiche Diskretheit aufweisen, wie
 wir sie von Teilchen im klassischen Sinn kennen.
+\\
+\\
+Die Feldoperatoren lassen sich durch die Erzeugungs- und
+Vernichtungsoperatoren der einzelnen Moden ausdrücken. Wir identifizieren
+dazu \(\mathfrak{H}_{\mathrm{phys}}\) über \(V\) mit
+\(L^2(\mathbb{R}^n,\mathbb{C})\) und schreiben die Operatoren ohne \(V\).
+Für jede Mode sei \(\hat a_j\) der Vernichtungsoperator der Frequenz
+\(\omega_j\) aus Definition~\ref{def:Vernichtung}, angewandt auf die
+Variable \(y_j\).
+\\
+\begin{proposition}[Modenentwicklung der Feldoperatoren]\label{prop:modenentwicklung}
+	Auf \(\mathfrak D_{\mathrm{frei}}\) gilt
+	\([\hat a_j,\hat a_l^\dagger]=\delta_{jl}\) und
+	\([\hat a_j,\hat a_l]=0\) für alle \(j,l\), und die Feldoperatoren sind
+	\begin{align}
+		\hat\Bf&=\sum_{j=1}^{n}\frac{1}{\sqrt{2\omega_j}}\,
+		\bigl(\hat a_j+\hat a_j^\dagger\bigr)\,\mathrm{rot}_\lambda(f_j),
+		\label{eq:B_moden}\\
+		\hat\Ef&=i\sum_{j=1}^{n}\sqrt{\frac{\omega_j}{2}}\,
+		\bigl(\hat a_j-\hat a_j^\dagger\bigr)\,f_j .
+		\label{eq:E_moden}
+	\end{align}
+	Der Hamiltonoperator ist im stromlosen Fall
+	\(\hat H_{\mathrm{phys}}=\sum_j\omega_j\bigl(\hat a_j^\dagger\hat a_j+\frac12\bigr)\).
+\end{proposition}
+\begin{proof}
+	Operatoren in verschiedenen Variablen vertauschen, und für \(j=l\) ist
+	es Satz~\ref{thm:vernicht_erzeug}. Aus der Definition von \(\hat a_j\)
+	und \(\hat a_j^\dagger\) folgt
+	\[
+	y_j=\frac{1}{\sqrt{2\omega_j}}\bigl(\hat a_j+\hat a_j^\dagger\bigr),
+	\qquad
+	\frac{\partial}{\partial y_j}=\sqrt{\frac{\omega_j}{2}}\,
+	\bigl(\hat a_j-\hat a_j^\dagger\bigr).
+	\]
+	Nach der Zerlegung in Bemerkung~\ref{bem:modenbasis} ist
+	\(\hat\Bf=\mathrm{rot}_\lambda(\Af)=\sum_jy_j\,\mathrm{rot}_\lambda(f_j)\),
+	und nach Satz~\ref{prop:reduktion} ist
+	\(\hat\Ef=-\epsilon^{-1}\hat\Pf=i\sum_jf_j\,\partial/\partial y_j\).
+	Einsetzen ergibt die beiden Formeln. Die letzte Aussage folgt aus
+	Satz~\ref{prop:reduktion} und Lemma~\ref{thm:Teilcheanzahl}.
+\end{proof}
+\noindent
+Ein Erzeugungsoperator \(\hat a_j^\dagger\) fügt also ein Photon der Mode
+\(f_j\) hinzu. Es trägt die Energie \(\omega_j\), sein elektrisches Feld
+hat das Muster \(f_j\) und sein magnetisches Feld das Muster
+\(\mathrm{rot}_\lambda(f_j)\). Der \textbf{Vakuumzustand} des Feldes ist
+das Produkt der Grundzustände aller Moden,
+\(\Phi_0(y)=\prod_j\varphi_0^{(j)}(y_j)\). Er wird von allen
+Vernichtungsoperatoren annulliert und hat die Energie
+\(\frac12\sum_j\omega_j\).
+\\
+\begin{remark}[Vakuumfluktuationen]
+	Im Vakuum verschwinden die Erwartungswerte der Felder, denn
+	\(\langle\Phi_0,\hat a_j\Phi_0\rangle
+	=\langle\Phi_0,\hat a_j^\dagger\Phi_0\rangle=0\). Ihre Quadrate
+	verschwinden aber nicht: Wegen
+	\(\langle\Phi_0,(\hat a_j\pm\hat a_j^\dagger)^2\Phi_0\rangle=\pm1\) ist
+	\[
+	\bigl\langle\Phi_0,\hat\Bf(A)^2\,\Phi_0\bigr\rangle
+	=\sum_{j=1}^{n}\frac{\mathrm{rot}_\lambda(f_j)(A)^2}{2\omega_j},
+	\qquad
+	\bigl\langle\Phi_0,\hat\Ef(k)^2\,\Phi_0\bigr\rangle
+	=\sum_{j=1}^{n}\frac{\omega_j}{2}\,f_j(k)^2 .
+	\]
+	Das Feld ist im Grundzustand im Mittel Null, schwankt aber. Setzt man
+	diese Werte in die klassische Energie aus Satz~\ref{prop:energie}
+	ein, so erhält man aus dem elektrischen und dem magnetischen Anteil je
+	\(\frac14\sum_j\omega_j\), zusammen also genau die Vakuumenergie
+	\(\frac12\sum_j\omega_j\).
+\end{remark}
+
 \subsection{Beispiel: das Tetraeder}\label{sec:tetraeder_maxwell}
 Wir setzen das Beispiel aus Abschnitt~\ref{sec:tetraeder} fort und
 betrachten das reguläre Tetraeder mit Kantenlänge \(a\) und konstanten
@@ -3553,12 +3625,27 @@ gegenüberliegender Kanten, siehe Abbildung~\ref{fig:tetraeder_moden}.
 \begin{figure}[ht]
 	\centering
 	\includegraphics[width=\textwidth]{Abbildungen/tetraeder_moden.pdf}
-	\caption{Die drei Moden des Tetraeders auf der Abwicklung aus
-		Abbildung~\ref{fig:tetraeder}. Angegeben ist das Vorzeichen des
-		Magnetfelds. Fett sind die beiden gegenüberliegenden Kanten, die zu der
-		Mode gehören.}
+\caption{Die drei Moden des Tetraeders auf der Abwicklung aus
+	Abbildung~\ref{fig:tetraeder}. Die Farbe gibt das Vorzeichen des
+	Magnetfelds an, die Pfeile das elektrische Feld. Es umläuft einen Ring
+	aus vier Kanten und verschwindet auf dem gestrichelten Paar
+	gegenüberliegender Kanten.}
 	\label{fig:tetraeder_moden}
 \end{figure}
+
+Nach Satz~\ref{prop:modenentwicklung} hat das Magnetfeld eines
+Photons der Mode \(f_j\) dieses Vorzeichenmuster.
+\\
+\\
+Der Vektor \(\mathrm{rot}^{\mathsf T}g_j\) ist auf einer Kante \(\pm1\),
+wenn die beiden angrenzenden Dreiecke verschiedene Vorzeichen in \(g_j\)
+haben, und sonst Null. Das elektrische Feld der Mode \(f_j\) lebt daher
+auf den vier Kanten, die nicht zu ihrem Paar gegenüberliegender Kanten
+gehören. Sie bilden einen geschlossenen Ring, der die positiven von den
+negativen Dreiecken trennt, und das elektrische Feld umläuft ihn, für
+\(f_1\) etwa längs \(1\to3\to2\to4\to1\). Das Magnetfeld hat auf den
+beiden Hälften entgegengesetzte Vorzeichen, wie bei einer
+Dipolschwingung.
 \\
 \\
 \textbf{Die Quantentheorie.} Der physikalische Hilbertraum ist
@@ -3581,10 +3668,33 @@ die Energie \(\frac32\omega=6c/a\). Es gibt drei Ein-Photon-Zustände, sechs
 Zwei-Photon-Zustände, und jedes Photon trägt die Energie \(\omega=4c/a\).
 \\
 \\
+Nach Proposition~\ref{prop:modenentwicklung} sind die Feldoperatoren
+\begin{align*}
+	\hat\Bf&=\beta\sum_{j=1}^{3}\bigl(\hat a_j+\hat a_j^\dagger\bigr)\,g_j,
+	&\beta&=\frac{2\sqrt2}{3^{1/4}\,a^{3/2}}\Bigl(\frac{\mu}{\epsilon}\Bigr)^{1/4},\\
+	\hat\Ef&=i\gamma\sum_{j=1}^{3}\bigl(\hat a_j-\hat a_j^\dagger\bigr)\,
+	\mathrm{rot}^{\mathsf T}g_j,
+	&\gamma&=\frac{3^{1/4}}{\sqrt2\,a^{3/2}}\sqrt{\frac{c}{\epsilon}} .
+\end{align*}
+Ein Photon der Mode \(f_j\) hat also das Feldmuster aus
+Abbildung~\ref{fig:tetraeder_moden}. Im Vakuum ist an jedem Dreieck und an
+jeder Kante
+\[
+\bigl\langle\hat\Bf(A)^2\bigr\rangle_{\Phi_0}=\frac{2\sqrt3}{a^3}\sqrt{\frac{\mu}{\epsilon}},
+\qquad
+\bigl\langle\hat\Ef(k)^2\bigr\rangle_{\Phi_0}=\frac{\sqrt3\,c}{\epsilon\,a^3}.
+\]
+Die Fluktuationen sind wegen der Symmetrie überall gleich, und
+elektrischer und magnetischer Anteil tragen je \(3c/a\) zur
+Vakuumenergie \(\frac32\omega=6c/a\) bei.
+\\
+\\
 Im naiven Hilbertraum \(\mathfrak{H}\) kämen nach
 Korollar~\ref{kor:modenzerlegung} noch \(|V|-1=3\) freie Moden hinzu, die
 reinen Eichfreiheitsgrade. Die sechs Kantenfreiheitsgrade zerfallen also
 in drei Eichrichtungen und drei physikalische Moden.
+\\
+\\
 \begin{remark}
 	Zum Vergleich: Auf einer Kugel vom Radius \(R\) ist das Magnetfeld in
 	zwei Dimensionen ein Skalar, und seine Eigenschwingungen haben die
@@ -3597,6 +3707,24 @@ in drei Eichrichtungen und drei physikalische Moden.
 	Faktor \(\sqrt3\) größer als bei der umschriebenen Kugel mit
 	\(R=a\sqrt6/4\). Bei nur vier Dreiecken ist die Näherung eben grob.
 \end{remark}
+\noindent
+Damit ist die Quantentheorie des freien elektromagnetischen Feldes auf
+einem planaren metrischen Netz vollständig. Nach Abtrennung der
+Eichfreiheitsgrade ist das Feld eine Summe unabhängiger harmonischer
+Oszillatoren, einer für jede Eigenschwingung des Netzes, und seine Quanten
+sind die Photonen. Alle Räume, die wir dafür brauchen, sind über einem
+endlichdimensionalen Konfigurationsraum gebildet, und der Hamiltonoperator
+ist selbstadjungiert mit diskretem Spektrum.
+\\
+\\
+Bisher ist das Feld frei: Es gibt keine Ladungen, und der Strom ist von
+außen vorgegeben. Im nächsten Kapitel führen wir ein Materiefeld ein, das
+Klein-Gordon-Feld, und koppeln es an das elektromagnetische Feld. In
+Kapitel~\ref{kap:qed} verbinden wir beide zur skalaren
+Quantenelektrodynamik. Die Modenentwicklung
+\eqref{eq:B_moden}--\eqref{eq:E_moden} ist dabei der Ausgangspunkt: Die
+Kopplung wird zu einer Summe von Termen, in denen Photonen einzelner
+Moden erzeugt oder vernichtet werden.
 \chapter{Die Klein-Gordon-Gleichung}\label{kap:kleingordon}
 \section{Grundlagen}
 Es verbleibt die Beschreibung von Strom und Ladung, den Quellen des elektromagnetischen Feldes. 
