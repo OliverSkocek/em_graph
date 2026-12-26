@@ -1,22 +1,17 @@
 \documentclass[11pt,a4paper,leqno]{report}
-\usepackage{tikz-cd}
-\usepackage{tikz}
-%\usepackage[german]{babel}
-\usepackage{amsmath}
-\usepackage{amsthm}
-\usepackage{comment}
-\usepackage{amssymb}
-\usepackage{float}
-\usepackage{amsfonts}
-\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
-\usepackage{hyperref}
+
+%%%%%%%%%%% Sprache und Schrift %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage[T1]{fontenc}
+\usepackage[ngerman]{babel}
 \usepackage{lmodern}
+\usepackage{microtype}
 \usepackage{parskip}
-%\usepackage{makeidx}
-%\usepackage{graphicx}
-%\graphicspath{{pics/}}
-\usepackage{svg}
+
+%%%%%%%%%%% Mathematik %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{amsfonts}
+\usepackage{amsthm}
 \usepackage{delarray}
 \makeatletter
 \renewcommand*\env@matrix[1][*\c@MaxMatrixCols c]{%
@@ -24,19 +19,19 @@
 	\let\@ifnextchar\new@ifnextchar
 	\array{#1}}
 \makeatother
-\newcommand{\eps}{\varepsilon}
-\newcommand{\R}{\mathbb{R}}
-\newcommand{\C}{\mathbb{C}}
-\newcommand{\Tl}{^{\mathsf T_\lambda}}
-\newcommand{\Ef}{\mathbf{e}}
-\newcommand{\Bf}{\mathbf{b}}
-\newcommand{\Jf}{\mathbf{j}}
-\newcommand{\Af}{\mathbf{a}}
-\newcommand{\Pf}{\boldsymbol\pi}
-%%%%%%%%%%% REST %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\numberwithin{equation}{chapter}
 
-\usepackage[ruled,vlined]{algorithm2e}
+%%%%%%%%%%% Grafik %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usepackage{tikz-cd}
+\usetikzlibrary{babel}
+\usepackage{svg}
 
+%%%%%%%%%%% Sonstiges %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{comment}
+\usepackage[linesnumbered,ruled,vlined]{algorithm2e}
 \SetKwProg{Fn}{Funktion}{:}{}
 \SetKwInOut{Input}{Eingabe}
 \SetKwInOut{Output}{Ausgabe}
@@ -44,72 +39,71 @@
 \SetKw{Do}{mache}
 \SetKw{If}{Falls}
 
-
-
-\DeclareMathOperator{\dom}{dom}
-\DeclareMathOperator{\ran}{ran}
-\newcommand{\re}{\mathrm{Re}}
-
-
-\newcommand{\ul}{\underline}
-\newcommand{\I}{\mathrm{i}}
-\newcommand{\E}{\mathrm{e}}
-
-%\makeindex
-%\setlength{\parindent}{0em} 
-
-
-\newtheorem{theorem}{Theorem}[chapter]
-\newtheorem{conjecture}{Vermutung}[chapter]
-\newtheorem{proposition}{Satz}[chapter]
-\newtheorem{lemma}[theorem]{Hilfssatz}
-\newtheorem{definition}[theorem]{Definition}
-\newtheorem{corollary}[theorem]{Folgerung}
-\newtheorem{remark}[theorem]{Bemerkung}
-
-\renewcommand{\figurename}{Abbildung}
-\numberwithin{equation}{chapter}
-
-
-
 \usepackage{listings}
 \lstset{basicstyle=\ttfamily}
 \lstset{literate=%
-	{\"o}{{\"O}}1
-	{\"a}{{\"A}}1
-	{\"u}{{\"U}}1
-	{\"u}{{\"u}}1
-	{\"a}{{\"a}}1
-	{\"o}{{\"o}}1
+	{ä}{{\"a}}1 {ö}{{\"o}}1 {ü}{{\"u}}1
+	{Ä}{{\"A}}1 {Ö}{{\"O}}1 {Ü}{{\"U}}1
+	{ß}{{\ss}}1
 }
-\renewcommand{\chaptername}{Kapitel}
-\renewcommand{\contentsname}{Inhaltsverzeichnis}
-\renewcommand{\proofname}{Beweis}
 
 \DeclareUnicodeCharacter{202F}{\,}
+
+%%%%%%%%%%% Makros %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\newcommand{\eps}{\varepsilon}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Tl}{^{\mathsf T_\lambda}}
+\newcommand{\Dl}{^{\dagger_\lambda}}
+\newcommand{\Ef}{\mathbf{e}}
+\newcommand{\Bf}{\mathbf{b}}
+\newcommand{\Jf}{\mathbf{j}}
+\newcommand{\Af}{\mathbf{a}}
+\newcommand{\Pf}{\boldsymbol\pi}
+\DeclareMathOperator{\dom}{dom}
+\DeclareMathOperator{\ran}{ran}
+\newcommand{\re}{\mathrm{Re}}
+\newcommand{\ul}{\underline}
+\newcommand{\I}{\mathrm{i}}
+\newcommand{\E}{\mathrm{e}}
+\newcommand{\Leb}{\mathcal L}
+%%%%%%%%%%% Satzumgebungen %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Satz}
+\newtheorem{lemma}[theorem]{Hilfssatz}
+\newtheorem{corollary}[theorem]{Folgerung}
+\newtheorem{conjecture}[theorem]{Vermutung}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Bemerkung}
+
+%%%%%%%%%%% Verweise (zuletzt laden) %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\usepackage{hyperref}
+\usepackage[ngerman,nameinlink]{cleveref}
+\crefname{theorem}{Theorem}{Theoreme}
+\crefname{proposition}{Satz}{Sätze}
+\crefname{lemma}{Hilfssatz}{Hilfssätze}
+\crefname{corollary}{Folgerung}{Folgerungen}
+\crefname{definition}{Definition}{Definitionen}
+\crefname{remark}{Bemerkung}{Bemerkungen}
+\crefname{conjecture}{Vermutung}{Vermutungen}
+
 \begin{document}
-
-
-\begin{titlepage}
-	\vspace*{5cm}
-	\begin{center}
-		\rule{\linewidth}{0.5mm} \\[0.7cm]
-		
-		{\Huge \bfseries Meine kleine Eichtheorie} \\[0.35cm]
-		{\normalsize Feldtheorien auf planaren Graphen von Maxwell bis Quantentheorie} \\[0.7cm]
-		
-		\rule{\linewidth}{0.5mm} \\[4cm]
-	\end{center}
-\end{titlepage}
-
-%\maketitle
-
-
-%\renewcommand{\contentsname}{Contents}
-
-\tableofcontents
-
-\markboth{Contents}{Contents}
+	
+	\begin{titlepage}
+		\vspace*{5cm}
+		\begin{center}
+			\rule{\linewidth}{0.5mm} \\[0.7cm]
+			{\Huge \bfseries Meine kleine Eichtheorie} \\[0.35cm]
+			{\normalsize Feldtheorien auf planaren Graphen von Maxwell bis
+				Quantentheorie} \\[0.7cm]
+			\rule{\linewidth}{0.5mm} \\[4cm]
+		\end{center}
+	\end{titlepage}
+	
+	\tableofcontents
 
 \chapter*{Einführung}
 Dieses Buch entwickelt klassische und quantisierte Feldtheorien auf
@@ -583,12 +577,6 @@ Für die folgende Theorie gehen nur die positiven Zahlen \(h\) und
 werden nicht vorausgesetzt.
 \\
 \\
-Die Definition ist symmetrisch unter Dualisierung: \(h_D\) ist eine
-Höhenfunktion des dualen Netzes \(G^D\), und vertauscht man die Rollen von
-\(h\) und \(h_D\), so tauschen auch \(r\) und \(r_D\) sowie \(\mathbb{A}\)
-und \(\mathbb{A}_D\) die Rollen.
-\\
-\\
 Die Gesamtfläche lässt sich primal wie dual berechnen, denn in jeder der
 drei Summen tritt jede Kante \(e\) genau mit dem Beitrag
 \(\tfrac12\,r(e)\,r_D(e)\) auf:
@@ -600,12 +588,11 @@ Die Definition ist symmetrisch unter Dualisierung: \(h_D\) ist eine
 Höhenfunktion des dualen Netzes \(G^D\), und vertauscht man die Rollen von
 \(h\) und \(h_D\), so tauschen auch \(r\) und \(r_D\) sowie \(\mathbb{A}\)
 und \(\mathbb{A}_D\) die Rollen. Ein metrisches Netz trägt also Längen und
-Flächen sowohl primal als auch dual; insbesondere ordnet \(\mathbb{A}_D\)
+Flächen sowohl primal als auch dual. Insbesondere ordnet \(\mathbb{A}_D\)
 jeder Ecke eine Fläche zu. Das wird bei der physikalischen Deutung der
 Maxwell-Gleichungen wesentlich: Ladungen sitzen auf Ecken und werden mit
 \(\mathbb{A}_D\) zu Dichten, Ströme fließen entlang Kanten und werden mit
 der dualen Länge \(r_D\) gewichtet.
-
 \newpage
 \section{Diskrete Funktionenräume und Operatoren}
 In diesem Abschnitt betrachten wir Funktionen auf Netzen und die Operatoren,
@@ -1199,7 +1186,7 @@ entwickelten graphentheoretischen Methoden formuliert und gelöst.
 Für Gradient und Divergenz benötigen wir nur die Struktur eines Digraphen.
 Sei also $g=(V,E,p,q)$ ein Digraph, $\partial V \subseteq V$ eine
 Teilmenge der Ecken, $\kappa:E \to (0,\infty)$ eine positive
-Kantenfunktion sowie $f,g\in \mathfrak{E}(g)$ Eckfunktionen. Eine Funktion
+Kantenfunktion sowie $f,b\in \mathfrak{E}(g)$ Eckfunktionen. Eine Funktion
 $u\in \mathfrak{E}(g)$ heißt \textbf{Lösung des verallgemeinerten
 	Poisson-Problems}, falls gilt:
 \begin{equation}
@@ -1207,7 +1194,7 @@ $u\in \mathfrak{E}(g)$ heißt \textbf{Lösung des verallgemeinerten
 	\quad x \in V\setminus\partial V,
 \end{equation}
 \begin{equation}
-	u(x) = g(x), \quad x \in \partial V.
+	u(x) = b(x), \quad x \in \partial V.
 \end{equation}
 Die obige Bedingung ist motiviert durch klassische Randwertprobleme aus der
 Theorie der partiellen Differentialgleichungen. Um diesen Zusammenhang im
@@ -1221,17 +1208,18 @@ Laplace-Operator ein.
 	\[
 	\Delta_\kappa : \mathfrak{E}(g) \longrightarrow \mathfrak{E}(g),
 	\qquad
-	\Delta_\kappa(u) := \mathrm{div}\bigl(\kappa\,\mathrm{grad}(u)\bigr).
+	\Delta_\kappa(u) := -\,\mathrm{div}\bigl(\kappa\,\mathrm{grad}(u)\bigr).
 	\]
 \end{definition}
 \noindent
-Das Poisson-Problem lautet damit $-\Delta_\kappa u = f$ auf
-$V\setminus\partial V$ und $u=g$ auf $\partial V$, in Übereinstimmung mit
-der klassischen Form $-\Delta u = f$. Wegen
+Das Poisson-Problem lautet damit $\Delta_\kappa u = f$ auf
+$V\setminus\partial V$ und $u=b$ auf $\partial V$. Es entspricht der
+klassischen Form $-\Delta u = f$. Der diskrete Operator $\Delta_\kappa$
+entspricht also dem kontinuierlichen $-\Delta$. Wir wählen dieses
+Vorzeichen, weil $\Delta_\kappa$ dann positiv semidefinit ist: Wegen
 $\mathrm{div}=-\mathrm{grad}^{\mathsf T}$ ist
-$\langle u, -\Delta_\kappa u\rangle_{\mathfrak{E}}
-=\langle \mathrm{grad}\,u, \kappa\,\mathrm{grad}\,u\rangle_{\mathfrak{K}}\ge 0$,
-also ist $-\Delta_\kappa$ wie $-\Delta$ positiv semidefinit.
+$\langle u, \Delta_\kappa u\rangle_{\mathfrak{E}}
+=\langle \mathrm{grad}\,u, \kappa\,\mathrm{grad}\,u\rangle_{\mathfrak{K}}\ge 0$.
 
 \paragraph{Die Formulierung für elektrische Netzwerke}
 Ein elektrisches Netzwerk lässt sich als Digraph $g=(V,E,p,q)$
@@ -1252,9 +1240,9 @@ I(e) = -\kappa(e)\,\mathrm{grad}(u)(e).
 Nach der Kirchhoffschen Knotenregel ist an jedem Knoten der abfließende
 Strom gleich dem von außen eingespeisten Strom $f(x)$, also
 $\mathrm{div}(I)(x)=f(x)$. Zusammen ergibt das
-$-\mathrm{div}\bigl(\kappa\,\mathrm{grad}(u)\bigr)=f$. An den Knoten in
-$\partial V$, etwa den Polen einer Spannungsquelle, ist das Potential
-durch $g$ vorgegeben.
+$-\mathrm{div}\bigl(\kappa\,\mathrm{grad}(u)\bigr)=f$, also
+$\Delta_\kappa u=f$. An den Knoten in $\partial V$, etwa den Polen einer
+Spannungsquelle, ist das Potential durch $b$ vorgegeben.
 
 \begin{figure}[H]
 	\centering
@@ -1297,12 +1285,12 @@ Theorie entwickelt.
 	\begin{enumerate}
 		\item Für $u\in\mathfrak{E}(g)$ und $x\in V$ ist
 		\[
-		\Delta_\kappa(u)(x) = \sum_{e\ni x}\kappa(e)\,\bigl(u(y_e)-u(x)\bigr),
+		\Delta_\kappa(u)(x) = \sum_{e\ni x}\kappa(e)\,\bigl(u(x)-u(y_e)\bigr),
 		\]
 		wobei $y_e$ die andere Ecke der Kante $e$ bezeichnet. Insbesondere
 		hängt $\Delta_\kappa$ nicht von der Ausrichtung der Kanten ab.
 		\item $\Delta_\kappa$ ist symmetrisch.
-		\item $-\Delta_\kappa$ ist positiv semidefinit.
+		\item $\Delta_\kappa$ ist positiv semidefinit.
 		\item Der Kern von $\Delta_\kappa$ ist der Raum der konstanten
 		Eckfunktionen.
 	\end{enumerate}
@@ -1313,20 +1301,22 @@ Theorie entwickelt.
 	\(q(e)=x\), so ist \(w(e)=\kappa(e)\bigl(u(y_e)-u(x)\bigr)\). Ist
 	\(p(e)=x\), so ist
 	\(-w(e)=-\kappa(e)\bigl(u(x)-u(y_e)\bigr)=\kappa(e)\bigl(u(y_e)-u(x)\bigr)\).
-	In beiden Fällen trägt \(e\) also denselben Summanden bei, und es folgt
-	die Formel in 1. In ihr kommen \(p\) und \(q\) nicht mehr vor.
+	In beiden Fällen trägt \(e\) also denselben Summanden bei, und es ist
+	\(\mathrm{div}(w)(x)=\sum_{e\ni x}\kappa(e)\bigl(u(y_e)-u(x)\bigr)\).
+	Wegen \(\Delta_\kappa(u)=-\mathrm{div}(w)\) folgt die Formel in 1. In
+	ihr kommen \(p\) und \(q\) nicht mehr vor.
 	\\
 	\\
 	Für \(u,v \in \mathfrak{E}(g)\) gilt nach
 	Satz~\ref{prop:adj_div_grad}
 	\[
-	\langle u, -\Delta_\kappa(v)\rangle_{\mathfrak{E}}
+	\langle u, \Delta_\kappa(v)\rangle_{\mathfrak{E}}
 	= \langle \mathrm{grad}(u),\, \kappa\,\mathrm{grad}(v)\rangle_{\mathfrak{K}}.
 	\]
 	Die rechte Seite ist symmetrisch in \(u\) und \(v\), denn \(\kappa\)
 	ist reell. Das zeigt 2. Für \(u=v\) erhält man
 	\[
-	\langle u, -\Delta_\kappa(u)\rangle_{\mathfrak{E}}
+	\langle u, \Delta_\kappa(u)\rangle_{\mathfrak{E}}
 	= \sum_{e\in E}\kappa(e)\,\bigl|\mathrm{grad}(u)(e)\bigr|^2 \;\geq\; 0,
 	\]
 	also 3.
@@ -1341,6 +1331,7 @@ Theorie entwickelt.
 In der kontinuierlichen Theorie des Poisson-Problems spielt die
 \emph{Poincaré-Ungleichung} eine zentrale Rolle. Im Folgenden formulieren
 wir ein diskretes Analogon.
+\\
 \begin{proposition}[Diskrete Poincaré-Ungleichung]\label{prop:poincare}
 	Sei $g=(V,E,p,q)$ ein zusammenhängender Digraph, $\partial V \subseteq V$
 	eine nichtleere Teilmenge der Ecken, $\kappa:E\to (0,\infty)$ eine
@@ -1348,18 +1339,20 @@ wir ein diskretes Analogon.
 	mit $u|_{\partial V} = 0$. Dann gilt
 	\[
 	\langle u, u \rangle_{\mathfrak{E}}
-	\;\leq\; \frac{|V|\,(|V|-1)}{\min_{e\in E} \kappa(e)} \;
-	\langle u, -\Delta_\kappa(u) \rangle_{\mathfrak{E}} .
+	\;\leq\; \frac{\bigl(|V|-|\partial V|\bigr)^2}{\min_{e\in E} \kappa(e)} \;
+	\langle u, \Delta_\kappa(u) \rangle_{\mathfrak{E}} .
 	\]
 \end{proposition}
 \begin{proof}
 	Sei $x \in V \setminus \partial V$. Da $g$ zusammenhängend und
 	$\partial V \neq \emptyset$ ist, gibt es einen Pfad
 	$\gamma=(x_1, \dots, x_n)$ mit paarweise verschiedenen Ecken,
-	$x_1 \in \partial V$ und $x_n = x$. Seine Kanten
-	$e_1,\dots,e_{n-1}$ sind ebenfalls paarweise verschieden, und es ist
-	$n-1 \le |V|-1$. Wegen $u(x_1)=0$ ist nach der Teleskopformel für
-	Pfadsummen
+	$x_1 \in \partial V$ und $x_n = x$. Wir wählen ihn so, dass $x_1$ seine
+	einzige Ecke in $\partial V$ ist. Dazu verkürzt man einen beliebigen
+	solchen Pfad auf das Stück ab seiner letzten Ecke in $\partial V$.
+	Seine Kanten $e_1,\dots,e_{n-1}$ sind ebenfalls paarweise verschieden,
+	und es ist $n-1 \le |V|-|\partial V|$. Wegen $u(x_1)=0$ ist nach der
+	Teleskopformel für Pfadsummen
 	\[
 	u(x) \;=\; S_g(\gamma)\bigl(\mathrm{grad}(u)\bigr)
 	\;=\; \sum_{i=1}^{n-1} \sigma_i \, \mathrm{grad}(u)(e_i)
@@ -1368,22 +1361,24 @@ wir ein diskretes Analogon.
 	Definition~\ref{def:pfadsumme}. Mit der Cauchy-Schwarzschen
 	Ungleichung folgt
 	\begin{align*}
-		|u(x)|^2
-		&=\Bigl|\sum_{i=1}^{n-1} \frac{1}{\sqrt{\kappa(e_i)}}\cdot
-		\sqrt{\kappa(e_i)}\,\sigma_i \,\mathrm{grad}(u)(e_i)\Bigr|^2 \\
+		u(x)^2
+		&=\Bigl(\sum_{i=1}^{n-1} \frac{1}{\sqrt{\kappa(e_i)}}\cdot
+		\sqrt{\kappa(e_i)}\,\sigma_i \,\mathrm{grad}(u)(e_i)\Bigr)^2 \\
 		&\leq
 		\Bigl(\sum_{i=1}^{n-1} \frac{1}{\kappa(e_i)}\Bigr)
-		\Bigl(\sum_{i=1}^{n-1} \kappa(e_i)\,|\mathrm{grad}(u)(e_i)|^2\Bigr)\\
+		\Bigl(\sum_{i=1}^{n-1} \kappa(e_i)\,\mathrm{grad}(u)(e_i)^2\Bigr)\\
 		&\leq
-		\frac{|V|-1}{\min_{e\in E}\kappa(e)}
-		\sum_{e\in E} \kappa(e)\,|\mathrm{grad}(u)(e)|^2
-		= \frac{|V|-1}{\min_{e\in E}\kappa(e)}\,
-		\langle u, -\Delta_\kappa u\rangle_{\mathfrak{E}}.
+		\frac{|V|-|\partial V|}{\min_{e\in E}\kappa(e)}
+		\sum_{e\in E} \kappa(e)\,\mathrm{grad}(u)(e)^2
+		= \frac{|V|-|\partial V|}{\min_{e\in E}\kappa(e)}\,
+		\langle u, \Delta_\kappa u\rangle_{\mathfrak{E}}.
 	\end{align*}
 	Im letzten Schritt haben wir Satz~\ref{prop:gew_lap} benutzt.
-	Für $x\in\partial V$ ist $u(x)=0$, und die Abschätzung gilt trivial.
-	Summation über alle $x\in V$ liefert die Behauptung.
+	Für $x\in\partial V$ ist $u(x)=0$. Summation über die
+	$|V|-|\partial V|$ Ecken in $V\setminus\partial V$ liefert die
+	Behauptung.
 \end{proof}
+\noindent
 \noindent
 Wir haben nun genügend Vorarbeit geleistet, um das zentrale Existenz- und
 Eindeutigkeitsergebnis für das Poisson-Problem zu formulieren.
@@ -1392,7 +1387,7 @@ Eindeutigkeitsergebnis für das Poisson-Problem zu formulieren.
 	Sei $g=(V,E,p,q)$ ein zusammenhängender Digraph,
 	$\kappa:E\to(0,\infty)$ eine positive Kantenfunktion,
 	$\partial V \subseteq V$ eine Teilmenge der Ecken sowie
-	$f,g \in \mathfrak{E}(g)$ Eckfunktionen. Dann gilt:
+	$f,b \in \mathfrak{E}(g)$ Eckfunktionen. Dann gilt:
 	\begin{enumerate}
 		\item Ist $\partial V \neq \emptyset$, so besitzt das
 		Poisson-Problem genau eine Lösung $u \in \mathfrak{E}(g)$.
@@ -1405,26 +1400,27 @@ Eindeutigkeitsergebnis für das Poisson-Problem zu formulieren.
 \begin{proof}
 	\emph{Fall $\partial V \neq \emptyset$.} Sei $I = V\setminus\partial V$
 	die Menge der inneren Ecken. Ist $I=\emptyset$, so stellt die
-	Poisson-Gleichung keine Bedingung, und $u=g$ ist die einzige Lösung.
+	Poisson-Gleichung keine Bedingung, und $u=b$ ist die einzige Lösung.
 	Sei also $I\neq\emptyset$.
 	\\
 	\\
-	Sei $\tilde g\in\mathfrak{E}(g)$ gleich $g$ auf $\partial V$ und $0$ auf
-	$I$. Jede Funktion $u$ mit $u|_{\partial V}=g$ schreibt sich eindeutig
-	als $u=\tilde g+\hat w$, wobei $\hat w$ auf $\partial V$ verschwindet
+	Sei $\tilde b\in\mathfrak{E}(g)$ gleich $b$ auf $\partial V$ und $0$ auf
+	$I$. Jede Funktion $u$ mit $u|_{\partial V}=b$ schreibt sich eindeutig
+	als $u=\tilde b+\hat w$, wobei $\hat w$ auf $\partial V$ verschwindet
 	und auf $I$ mit $w=u|_I$ übereinstimmt. Sei $L$ die Matrix, die aus
-	$-\Delta_\kappa$ durch Streichen der Zeilen und Spalten zu den Ecken in
-	$\partial V$ entsteht. Dann ist $(-\Delta_\kappa \hat w)|_I = Lw$, und
+	$\Delta_\kappa$ durch Streichen der Zeilen und Spalten zu den Ecken in
+	$\partial V$ entsteht. Dann ist $(\Delta_\kappa \hat w)|_I = Lw$, und
 	$u$ löst das Poisson-Problem genau dann, wenn
 	\[
-	L w = f|_I + (\Delta_\kappa \tilde g)|_I .
+	L w = f|_I - (\Delta_\kappa \tilde b)|_I .
 	\]
-	Es genügt also zu zeigen, dass $L$ invertierbar ist. Da $\hat w$ auf
-	$\partial V$ verschwindet, gilt nach der Poincaré-Ungleichung
-	(Satz~\ref{prop:poincare})
+	Es genügt also zu zeigen, dass $L$ invertierbar ist. Als
+	Hauptuntermatrix der symmetrischen Matrix $\Delta_\kappa$ ist $L$
+	symmetrisch. Da $\hat w$ auf $\partial V$ verschwindet, gilt nach der
+	Poincaré-Ungleichung (Satz~\ref{prop:poincare})
 	\[
 	\langle w, L w\rangle
-	= \langle \hat w, -\Delta_\kappa \hat w\rangle_{\mathfrak{E}}
+	= \langle \hat w, \Delta_\kappa \hat w\rangle_{\mathfrak{E}}
 	\;\ge\; c\,\langle \hat w, \hat w\rangle_{\mathfrak{E}}
 	= c\,\langle w, w\rangle,
 	\qquad
@@ -1434,7 +1430,7 @@ Eindeutigkeitsergebnis für das Poisson-Problem zu formulieren.
 	\\
 	\\
 	\emph{Fall $\partial V = \emptyset$.} Die Gleichung lautet
-	$-\Delta_\kappa u = f$ auf ganz $V$. Nach
+	$\Delta_\kappa u = f$ auf ganz $V$. Nach
 	Satz~\ref{prop:gew_lap} ist $\Delta_\kappa$ symmetrisch, also
 	ist $\operatorname{Bild}(\Delta_\kappa)=\ker(\Delta_\kappa)^\perp$, und
 	der Kern besteht aus den konstanten Funktionen. Eine Lösung existiert
@@ -1446,8 +1442,9 @@ Eindeutigkeitsergebnis für das Poisson-Problem zu formulieren.
 Für ein elektrisches Netzwerk ohne vorgegebene Potentiale besagt Teil 2,
 dass der insgesamt eingespeiste Strom verschwinden muss. Der Beweis von
 Teil 1 liefert zudem die Abschätzung $\|L^{-1}\|\le 1/c$. Die Lösung hängt
-also stetig von $f$ und $g$ ab, und die Konstante ist explizit.
-\noindent
+also stetig von $f$ und $b$ ab, und die Konstante ist explizit.
+\\
+\\
 Zur Veranschaulichung des Theorems übersetzen wir den Stromkreis aus
 Abbildung~\ref{fig:stromkreis} in unseren Formalismus, siehe
 Abbildung~\ref{fig:elektro}.
@@ -1462,7 +1459,7 @@ Die Ecken sind die Knoten \(1,2,3,4\), die Kanten die fünf Widerstände.
 Wir messen Widerstände in Ohm, Potentiale in Volt und Ströme in Ampere.
 Die Spannungsquelle ist kein Leiter und daher keine Kante. Sie wird
 allein durch die Randbedingung dargestellt: \(\partial V=\{2,3\}\) mit
-\(g(2)=5\) und \(g(3)=0\). Da kein Strom von außen eingespeist wird, ist
+\(b(2)=5\) und \(b(3)=0\). Da kein Strom von außen eingespeist wird, ist
 \(f\equiv 0\).
 \\
 \\
@@ -1483,10 +1480,10 @@ dieser Ausrichtung ist
 \qquad
 \kappa=\frac{1}{94000}\,(188,\;94,\;47,\;20,\;235),
 \]
-und \(-\Delta_\kappa=\mathrm{grad}^{\mathsf T}\,\mathrm{diag}(\kappa)\,\mathrm{grad}\)
+und \(\Delta_\kappa=\mathrm{grad}^{\mathsf T}\,\mathrm{diag}(\kappa)\,\mathrm{grad}\)
 ergibt
 \[
--\Delta_\kappa = \frac{1}{94000}
+\Delta_\kappa = \frac{1}{94000}
 \begin{pmatrix}
 	329 & -188 & -94 & -47\\
 	-188 & 423 & 0 & -235\\
@@ -1497,7 +1494,7 @@ ergibt
 Jede Zeilensumme ist Null, wie es nach Satz~\ref{prop:gew_lap}
 sein muss. Wie im Beweis von Theorem~\ref{thm:poisson} streichen wir die
 Zeilen und Spalten zu den Randknoten \(2\) und \(3\). Die rechte Seite ist
-\(f|_I+(\Delta_\kappa\tilde g)|_I\), und nach Multiplikation mit
+\(f|_I-(\Delta_\kappa\tilde b)|_I\), und nach Multiplikation mit
 \(94000\) erhalten wir das System
 \[
 \begin{pmatrix}
@@ -1532,21 +1529,21 @@ An den Knoten \(1\) und \(4\) ist die Kirchhoffsche Knotenregel erfüllt,
 und die Quelle liefert insgesamt \(\tfrac{235}{53}\,\mathrm{mA}\approx
 4{,}43\,\mathrm{mA}\).
 \\
-\\
-\section{Das Poisson-Problem auf metrischen Netzen}\label{sec:metr_poisson}
+\\\section{Das Poisson-Problem auf metrischen Netzen}\label{sec:metr_poisson}
 Bisher haben wir das Poisson-Problem auf Digraphen mit beliebigen
 Leitwerten betrachtet. Die Elektrostatik aus der Einleitung dieses
 Kapitels verlangt dagegen eine Geometrie. Auf einem metrischen Netz liegt
 sie mit den Operatoren aus Kapitel~1 bereits vor, und es zeigt sich, dass
 beide Formulierungen zusammenfallen.
+\\
 \begin{proposition}\label{prop:metr_poisson}
 	Sei $G=(V,E,F,p,q,h,h_D)$ ein metrisches Netz, $\partial V\subseteq V$
-	und $\rho,g\in\mathfrak{E}(G)$. Eine Eckfunktion $u$ erfüllt
+	und $\rho,b\in\mathfrak{E}(G)$. Eine Eckfunktion $u$ erfüllt
 	\begin{equation}\label{eq:metr_poisson}
 		-\mathrm{div}_\lambda\,\mathrm{grad}_\lambda(u)(x) = \rho(x),
 		\quad x\in V\setminus\partial V,
 		\qquad
-		u(x)=g(x), \quad x\in\partial V,
+		u(x)=b(x), \quad x\in\partial V,
 	\end{equation}
 	genau dann, wenn $u$ das verallgemeinerte Poisson-Problem auf dem
 	Digraphen $(V,E,p,q)$ mit dem Leitwert $\kappa=r_D/r$ und der
@@ -1564,15 +1561,15 @@ beide Formulierungen zusammenfallen.
 	\[
 	-\mathrm{div}_\lambda\,\mathrm{grad}_\lambda(u)
 	= -\mathbb{A}_D^{-1}\,\mathrm{div}\bigl(r_D\,r^{-1}\,\mathrm{grad}(u)\bigr)
-	= \mathbb{A}_D^{-1}\bigl(-\Delta_\kappa u\bigr)
+	= \mathbb{A}_D^{-1}\,\Delta_\kappa u
 	\quad\text{mit } \kappa=r_D/r .
 	\]
 	Da $\mathbb{A}_D(x)>0$ ist, ist die Gleichung an der Ecke $x$
-	äquivalent zu $-\Delta_\kappa(u)(x)=\mathbb{A}_D(x)\rho(x)$. Der
+	äquivalent zu $\Delta_\kappa(u)(x)=\mathbb{A}_D(x)\rho(x)$. Der
 	Digraph eines Netzes ist zusammenhängend, und $\kappa$ ist positiv.
-	Also folgen 1 und 2 aus Theorem~\ref{thm:poisson}, wobei die
-	Bedingung $f\perp\mathbf 1$ dort hier
-	$\sum_{x}\mathbb{A}_D(x)\rho(x)=0$ lautet.
+	Also folgen 1 und 2 aus Theorem~\ref{thm:poisson}. Die Bedingung
+	$f\perp\mathbf 1$ aus dem Theorem lautet hier
+	$\sum_{x}\mathbb{A}_D(x)\rho(x)=0$.
 \end{proof}
 \noindent
 Die Satz hat eine anschauliche Deutung. $\mathbb{A}_D(x)\rho(x)$
@@ -1585,10 +1582,15 @@ geschlossenen Fläche ohne geerdete Ecken die Gesamtladung verschwinden
 muss.
 \\
 \\
-Nach Satz~\ref{prop:metr_adj} ist
-$-\mathrm{div}_\lambda\,\mathrm{grad}_\lambda
-=\mathrm{grad}_\lambda\Tl\,\mathrm{grad}_\lambda$. Der metrische
-Laplace-Operator ist daher symmetrisch und positiv semidefinit bezüglich
+Wir nennen
+\[
+\Delta_\lambda := -\,\mathrm{div}_\lambda\,\mathrm{grad}_\lambda
+= \mathbb{A}_D^{-1}\,\Delta_{r_D/r}
+\]
+den \textbf{metrischen Laplace-Operator}. Nach
+Satz~\ref{prop:metr_adj} ist
+$\Delta_\lambda=\mathrm{grad}_\lambda\Tl\,\mathrm{grad}_\lambda$. Er ist
+daher symmetrisch und positiv semidefinit bezüglich
 $\langle\cdot,\cdot\rangle_{\lambda\mathfrak{E}}$, als gewöhnliche Matrix
 im Allgemeinen aber nicht symmetrisch.
 
@@ -1598,10 +1600,10 @@ reguläre Tetraeder mit Kantenlänge $a$ ist $\kappa=r_D/r=1/\sqrt3$ auf
 allen Kanten. Da jede Ecke mit jeder anderen verbunden ist, folgt aus
 Satz~\ref{prop:gew_lap}
 \[
--\Delta_\kappa=\frac{1}{\sqrt3}\,(4I-J),
+\Delta_\kappa=\frac{1}{\sqrt3}\,(4I-J),
 \]
 wobei $J$ die Matrix aus lauter Einsen ist. Wir erden die Ecke $4$, also
-$\partial V=\{4\}$ und $g=0$, und bringen an der Ecke $1$ die Ladung $Q$
+$\partial V=\{4\}$ und $b=0$, und bringen an der Ecke $1$ die Ladung $Q$
 an, also $\mathbb{A}_D\rho=Q\,\delta_1$. Wegen der Symmetrie ist
 $u(2)=u(3)$, und das reduzierte System für $u(1)$ und $u(2)$ lautet
 \[
@@ -3668,7 +3670,7 @@ die Energie \(\frac32\omega=6c/a\). Es gibt drei Ein-Photon-Zustände, sechs
 Zwei-Photon-Zustände, und jedes Photon trägt die Energie \(\omega=4c/a\).
 \\
 \\
-Nach Proposition~\ref{prop:modenentwicklung} sind die Feldoperatoren
+Nach Satz~\ref{prop:modenentwicklung} sind die Feldoperatoren
 \begin{align*}
 	\hat\Bf&=\beta\sum_{j=1}^{3}\bigl(\hat a_j+\hat a_j^\dagger\bigr)\,g_j,
 	&\beta&=\frac{2\sqrt2}{3^{1/4}\,a^{3/2}}\Bigl(\frac{\mu}{\epsilon}\Bigr)^{1/4},\\
@@ -3727,106 +3729,176 @@ Kopplung wird zu einer Summe von Termen, in denen Photonen einzelner
 Moden erzeugt oder vernichtet werden.
 \chapter{Die Klein-Gordon-Gleichung}\label{kap:kleingordon}
 \section{Grundlagen}
-Es verbleibt die Beschreibung von Strom und Ladung, den Quellen des elektromagnetischen Feldes. 
-In der klassischen Theorie folgt für beide Größen eine Kontinuitätsgleichung direkt aus den 
-Maxwell-Gleichungen. Es müssen jedoch noch Gleichungen formuliert werden, welche die Dynamik 
-von Strom und Ladung selbst in Abhängigkeit vom elektromagnetischen Feld beschreiben.\\
+Es verbleibt die Beschreibung von Strom und Ladung, den Quellen des
+elektromagnetischen Feldes. In der klassischen Theorie folgt für beide
+Größen eine Kontinuitätsgleichung direkt aus den Maxwell-Gleichungen. Es
+müssen jedoch noch Gleichungen formuliert werden, welche die Dynamik von
+Strom und Ladung selbst in Abhängigkeit vom elektromagnetischen Feld
+beschreiben.
 \\
-Der einfachste Ansatz wäre das Ohmsche Gesetz \(j = \sigma e\). Wir verwenden jedoch eine 
-diskrete Version der Klein-Gordon-Gleichung, um näher an die Quantenelektrodynamik zu kommen. 
+\\
+Der einfachste Ansatz wäre das Ohmsche Gesetz \(\Jf = \sigma \Ef\). Wir
+verwenden jedoch eine diskrete Version der Klein-Gordon-Gleichung, um näher
+an die Quantenelektrodynamik zu kommen.
 \\
 \\
 Zur Formulierung führen wir zunächst den Eichgradienten ein.
-\begin{definition}[Eichgradient und Eich-Laplace-Operator]
-	Sei \(G\) ein planares Netz, \(a \in \mathfrak{K}(G)\) eine Kantenfunktion und 
-	\(\Phi \in \mathfrak{E}_\mathbb{C}(G)\) eine komplexe Eckfunktion. Der \textbf{Eichgradient} 
-	ist für jede Kante \(e \in E\) definiert durch:
+\\
+\begin{definition}[Eichgradient]\label{def:eichgradient}
+	Sei \(G\) ein Netz, \(\Af \in \mathfrak{K}(G)\) eine reelle
+	Kantenfunktion und \(\Phi \in \mathfrak{E}_\mathbb{C}(G)\) eine
+	komplexe Eckenfunktion. Der \textbf{Eichgradient} ist für jede Kante
+	\(e \in E\) definiert durch
 	\begin{equation}
-		\mathrm{grad}^a(\Phi)(e) := \Phi(p(e)) - \Phi(q(e)) e^{i a(e)}.
+		\mathrm{grad}^{\Af}(\Phi)(e) := \Phi(p(e)) - \Phi(q(e))\, e^{i \Af(e)}.
 	\end{equation}
-	Falls \(G\) zusätzlich ein metrisches Netz mit Metrik \(r : E \to \mathbb{R}_{>0}\) ist, 
-	dann nennen wir mit
+	Ist \(G\) ein metrisches Netz, so heißt
 	\begin{equation}
-	(\frac{1}{r}\mathrm{grad}^{a r}\Phi)(e) = \frac{1}{r(e)}(\Phi(p(e)) - \Phi(q(e)) e^{i a(e)r(e)})
+		\mathrm{grad}_\lambda^{\Af}(\Phi)(e)
+		:= \frac{1}{r(e)}\Bigl(\Phi(p(e)) - \Phi(q(e))\, e^{i \Af(e)\,r(e)}\Bigr)
 	\end{equation}
-	den metrischen Eichgradieten.
+	der \textbf{metrische Eichgradient}.
 \end{definition}
-\begin{remark}\label{rem:Eichgradient-Kern}
-	Sei \(G\) ein planares Netz und \(a \in \mathfrak{K}(G)\) eine Kantenfunktion. 
-	Dann hat der Eichgradient \(\mathrm{grad}^{a}\) genau dann einen nichttrivialen Kern, 
-	wenn
-	\begin{equation}\label{eq:Eichgradient-Kernbedingung}
-		a \in \operatorname{Bild}(\mathrm{grad})+2\pi n.
-	\end{equation}
-	für $n\in\mathbb{Z}^E$.
-\end{remark}
-\begin{lemma}\label{lem:eichgradient}
-	Sei $G$ ein planares Netz, $a \in \mathfrak{K}(G)$ eine reelle Kantenfunktion und $\xi \in \mathfrak{E}(G)$ eine reelle Eckfunktion. \\
-	\\
-	Dann gilt für jede komplexe Eckfunktion $\Phi \in \mathfrak{E}_\mathbb{C}(G)$ und jede Kante $e \in E$:
+\noindent
+Für \(\Af=0\) sind das der Gradient und der metrische Gradient aus
+Kapitel~\ref{kap:netze}. Der Faktor \(e^{i\Af(e)r(e)}\) transportiert den
+Wert von \(\Phi\) längs der Kante \(e\) von \(q(e)\) nach \(p(e)\), bevor
+die Differenz gebildet wird. Im Kontinuum wird daraus die kovariante
+Ableitung \(\nabla-iA\).
+\\
+\begin{lemma}[Eichkovarianz]\label{lem:eichgradient}
+	Sei \(G\) ein Netz, \(\Af \in \mathfrak{K}(G)\) eine reelle
+	Kantenfunktion und \(\xi \in \mathfrak{E}(G)\) eine reelle Eckenfunktion.
+	Dann gilt für jede komplexe Eckenfunktion
+	\(\Phi \in \mathfrak{E}_\mathbb{C}(G)\) und jede Kante \(e \in E\)
 	\begin{equation}
-		\mathrm{grad}^{\,a + \mathrm{grad}(\xi)}\bigl(e^{i\xi}\Phi\bigr)(e)
-		= e^{i\xi(p(e))}\, \mathrm{grad}^{\,a}(\Phi)(e).
+		\mathrm{grad}^{\,\Af + \mathrm{grad}(\xi)}\bigl(e^{i\xi}\Phi\bigr)(e)
+		= e^{i\xi(p(e))}\, \mathrm{grad}^{\,\Af}(\Phi)(e).
 	\end{equation}
+	Ist \(G\) metrisch, so gilt ebenso
+	\(\mathrm{grad}_\lambda^{\,\Af + \mathrm{grad}_\lambda(\xi)}\bigl(e^{i\xi}\Phi\bigr)(e)
+	= e^{i\xi(p(e))}\, \mathrm{grad}_\lambda^{\,\Af}(\Phi)(e)\).
 \end{lemma}
 \begin{proof}
-	Sei $e \in E$, dann gilt:
+	Sei \(e \in E\). Dann gilt
 	\begin{align*}
-		\mathrm{grad}^{\,a + \mathrm{grad}(\xi)}\!\bigl(e^{i\xi}\Phi\bigr)(e)
+		\mathrm{grad}^{\,\Af + \mathrm{grad}(\xi)}\bigl(e^{i\xi}\Phi\bigr)(e)
 		&= e^{i\xi(p(e))}\Phi(p(e))
-		- e^{i\xi(q(e))}\Phi(q(e))\, e^{i(a + \mathrm{grad}(\xi))(e)} \\[4pt]
-		&= e^{i\xi(p(e))}\!\left(\Phi(p(e)) - \Phi(q(e))\, e^{i a(e)}\right) \\[4pt]
-		&= e^{i\xi(p(e))}\, \mathrm{grad}^{\,a}(\Phi)(e).
+		- e^{i\xi(q(e))}\Phi(q(e))\, e^{i(\Af + \mathrm{grad}(\xi))(e)} \\[4pt]
+		&= e^{i\xi(p(e))}\Bigl(\Phi(p(e)) - \Phi(q(e))\, e^{i \Af(e)}\Bigr) \\[4pt]
+		&= e^{i\xi(p(e))}\, \mathrm{grad}^{\,\Af}(\Phi)(e).
 	\end{align*}
-\end{proof} 
-\begin{remark}
-	Sei \(G\) ein planares Netz und \(a \in \mathfrak{K}(G)\) eine Kantenfunktion, dann lässt sich analog zur Divergenz die Adjungierte des Eichgradienten schreiben als
-	\[
-	(\mathrm{grad}^{a})^\dagger\Phi(x) = \sum_{\substack{e\in E \\ p(e)=x}}\Phi(e) \;-\!
-	\sum_{\substack{e\in E \\ q(e)=x}}\Phi(e)e^ {-ia(e)}.\
-	\]
-	Wir definieren daher die \textbf{Eichdivergenz} als \(\mathrm{div}^a=-(\mathrm{grad}^{a})^\dagger\).\\
+	Für die metrische Fassung ersetzt man \(\Af(e)\) durch
+	\(\Af(e)\,r(e)\) und benutzt
+	\(r(e)\,\mathrm{grad}_\lambda(\xi)(e)=\xi(p(e))-\xi(q(e))\).
+\end{proof}
+\begin{remark}\label{rem:Eichgradient-Kern}
+	Der Eichgradient \(\mathrm{grad}^{\Af}\) hat genau dann einen
+	nichttrivialen Kern, wenn
+	\begin{equation}\label{eq:Eichgradient-Kernbedingung}
+		\Af \in \operatorname{Bild}(\mathrm{grad})+2\pi\,\mathbb{Z}^E ,
+	\end{equation}
+	und der Kern ist dann eindimensional. Ist nämlich
+	\(\Af=\mathrm{grad}(\xi)+2\pi n\) mit \(n\in\mathbb{Z}^E\), so ist
+	\(\mathrm{grad}^{\Af}=\mathrm{grad}^{\mathrm{grad}(\xi)}\), und nach
+	Lemma~\ref{lem:eichgradient} liegt \(e^{i\xi}\) im Kern. Ist
+	umgekehrt \(\mathrm{grad}^{\Af}\Phi=0\), so ist
+	\(\Phi(p(e))=\Phi(q(e))\,e^{i\Af(e)}\) für alle Kanten. Da \(G\)
+	zusammenhängend ist, hat \(|\Phi|\) überall denselben Wert, und \(\Phi\)
+	ist durch seinen Wert an einer Ecke bestimmt. Schreibt man
+	\(\Phi=|\Phi|\,e^{i\xi}\) mit \(\Phi\neq0\), so ist
+	\(\Af(e)-\mathrm{grad}(\xi)(e)\in2\pi\mathbb{Z}\).
 	\\
-	Falls $G$ ein planares metrisches Netz ist gilt für die Adjunktion bezüglich der metrischen Skalarprodukte analog zu Satz~\ref{prop:metr_adj}
+	\\
+	Auf einem planaren Netz ist das gleichwertig dazu, dass der Fluss durch
+	jedes Element quantisiert ist, \(\mathrm{rot}(\Af)(A)\in2\pi\mathbb{Z}\)
+	für alle \(A\in F\). Denn dann gibt es ein \(n\in\mathbb{Z}^E\) mit
+	\(\mathrm{rot}(2\pi n)=\mathrm{rot}(\Af)\), und nach dem de-Rham-Satz
+	liegt \(\Af-2\pi n\) im Bild von \(\mathrm{grad}\).
+\end{remark}
+\noindent
+\begin{remark}
+	Sei \(G\) ein Netz und \(\Af \in \mathfrak{K}(G)\) eine reelle
+	Kantenfunktion. Bezüglich der komplexen Skalarprodukte
+	\(\langle u,v\rangle=\sum \overline{u}\,v\), die im ersten Argument
+	antilinear sind, lässt sich analog zur Divergenz die Adjungierte des
+	Eichgradienten schreiben als
 	\[
-	\frac{\mathrm{div}^ar_D}{\mathbb{A}_D} = - (r^{-1}\mathrm{grad}^{a})^\dagger
+	\bigl(\mathrm{grad}^{\Af}\bigr)^\dagger\Psi(x)
+	= \sum_{\substack{e\in E \\ p(e)=x}}\Psi(e)
+	\;-\sum_{\substack{e\in E \\ q(e)=x}}e^{-i\Af(e)}\,\Psi(e),
+	\qquad \Psi\in\mathfrak{K}_\mathbb{C}(G).
+	\]
+	Wir definieren daher die \textbf{Eichdivergenz} als
+	\(\mathrm{div}^{\Af}:=-\bigl(\mathrm{grad}^{\Af}\bigr)^\dagger\).
+	Für \(\Af=0\) ist das die Divergenz.
+	\\
+	\\
+	Ist \(G\) ein metrisches Netz, so setzen wir die metrischen
+	Skalarprodukte aus Kapitel~\ref{kap:netze} auf komplexe Funktionen
+	fort, das heißt
+	\(\langle u,v\rangle_\lambda=\sum_{x\in V}\mathbb{A}_D(x)\,
+	\overline{u(x)}\,v(x)\) für Eckenfunktionen und
+	\(\langle u,v\rangle_\lambda=\sum_{e\in E}r(e)\,r_D(e)\,
+	\overline{u(e)}\,v(e)\) für Kantenfunktionen.
+	Analog zu \(\Tl\) bezeichnet \(\Dl\) die Adjungierte bezüglich dieser
+	Skalarprodukte. Dann gilt analog zu
+	Satz~\ref{prop:metr_adj}
+	\[
+	\bigl(\mathrm{grad}_\lambda^{\Af}\bigr)\Dl = -\,\mathrm{div}_\lambda^{\Af},
+	\qquad
+	\mathrm{div}_\lambda^{\Af}
+	:=\mathbb{A}_D^{-1}\,\mathrm{div}^{\Af r}\,r_D .
 	\]
 \end{remark}
 \begin{definition}[Eich-Laplace-Operator]\label{def:eich_lap}
-	Sei \(G\) ein planares metrisches Netz mit Metrik \(r : E \to \mathbb{R}_{>0}\), \(a \in \mathfrak{K}(G)\) eine Kantenfunktion und 
-	\(\Phi \in \mathfrak{E}_\mathbb{C}(G)\) eine komplexe Eckfunktion, dann heißt
+	Sei \(G\) ein metrisches Netz, \(\Af \in \mathfrak{K}(G)\) eine reelle
+	Kantenfunktion und \(\Phi \in \mathfrak{E}_\mathbb{C}(G)\) eine
+	komplexe Eckenfunktion. Dann heißt
 	\begin{equation}
-		\Delta^a_r(\Phi)(v) := -\left(\frac{\mathrm{div}^{a r}}{\mathbb{A}_D}r_D \left(\frac{1}{r} \mathrm{grad}^{a r}(\Phi)\right)\right)(v)
+		\Delta_\lambda^{\Af}\Phi
+		:= -\,\mathrm{div}_\lambda^{\Af}\,\mathrm{grad}_\lambda^{\Af}\Phi
+		= -\,\mathbb{A}_D^{-1}\,\mathrm{div}^{\Af r}\Bigl(\frac{r_D}{r}\,
+		\mathrm{grad}^{\Af r}\Phi\Bigr)
 	\end{equation}
-	der \textbf{\(a\)-gewichtete Eich-Laplace-Operator} an der Ecke \(v \in V\).
+	der \textbf{metrische Eich-Laplace-Operator}.
 \end{definition}
 \begin{remark}
-	Der \(a\)-gewichtete Eich-Laplace-Operator lässt sich explizit als
+	Der metrische Eich-Laplace-Operator lässt sich explizit als
 	\begin{equation}
-		\Delta^a_r(\Phi)(x)
-		= \mathbb{A}_D^{-1}\Bigg(
-		\sum_{\substack{e\in E\\ p(e)=x}} \frac{r_D}{r}(e)\bigl(\Phi(x)-e^{iar(e)}\Phi(q(e))\bigr)
-		-\sum_{\substack{e\in E\\ q(e)=x}} \frac{r_D}{r}(e)\bigl(e^{-iar(e)}\Phi(p(e))-\Phi(x)\bigr)
-		\Bigg)
+		\begin{aligned}
+			\Delta_\lambda^{\Af}\Phi(x)
+			= \mathbb{A}_D(x)^{-1}\Bigg(
+			&\sum_{\substack{e\in E\\ q(e)=x}} \frac{r_D}{r}(e)
+			\Bigl(\Phi(x)-e^{-i\Af(e)r(e)}\,\Phi(p(e))\Bigr)\\
+			+&\sum_{\substack{e\in E\\ p(e)=x}} \frac{r_D}{r}(e)
+			\Bigl(\Phi(x)-e^{i\Af(e)r(e)}\,\Phi(q(e))\Bigr)
+			\Bigg)
+		\end{aligned}
 	\end{equation}
-	schreiben.\\
+	schreiben. Jede Kante an \(x\) trägt also \(\Phi(x)\) minus den zu
+	\(x\) transportierten Wert am anderen Ende bei.
+	\\
 	\\
 	Der Operator ist unabhängig von der Wahl der Kantenorientierung:
 	Dreht man die Ausrichtung einer einzelnen Kante \(e\) um, so wechselt
-	\(a(e)\) sein Vorzeichen, da die Phase \(a\) relativ zur Kantenrichtung
-	definiert ist. Der Beitrag der gedrehten Kante geht damit von einer
-	Teilsumme in die andere über und bleibt dabei unverändert.
+	\(\Af(e)\) sein Vorzeichen, da die Phase \(\Af\) relativ zur
+	Kantenrichtung definiert ist. Der Beitrag der gedrehten Kante geht damit
+	von einer Teilsumme in die andere über und bleibt dabei unverändert.
 \end{remark}
+\noindent
 \begin{definition}[Klein-Gordon-Gleichung]\label{def:klein_gordon}
-	Sei \(G\) ein planares metrisches Netz mit Metrik \(r : E \to \mathbb{R}_{>0}\), 
-	\(m > 0\) eine reelle Zahl, \(a \in C^1(\mathbb{R}, \mathfrak{K}(G))\), 
-	\(\phi \in C^1(\mathbb{R}, \mathfrak{E}(G))\), sowie \(\Phi_0, v_0 \in \mathfrak{E}_\mathbb{C}(G)\) 
-	Anfangsdaten. Dann heißt \(\Phi \in C^2(\mathbb{R}, \mathfrak{E}_\mathbb{C}(G))\) eine 
-	\textbf{Lösung der Klein-Gordon-Gleichung}, wenn für alle \(t \in \mathbb{R}\) gilt:
+	Sei \(G\) ein metrisches Netz, \(m > 0\) eine reelle Zahl,
+	\(\Af \in C^1(\mathbb{R}, \mathfrak{K}(G))\),
+	\(\phi \in C^1(\mathbb{R}, \mathfrak{E}(G))\), sowie
+	\(\Phi_0, v_0 \in \mathfrak{E}_\mathbb{C}(G)\) Anfangsdaten. Dann heißt
+	\(\Phi \in C^2(\mathbb{R}, \mathfrak{E}_\mathbb{C}(G))\) eine
+	\textbf{Lösung der Klein-Gordon-Gleichung}, wenn für alle
+	\(t \in \mathbb{R}\) gilt:
 	\begin{equation}\label{eq:klein_gordon}
 		\left(\frac{\partial}{\partial t} + i\phi(t)\right)
 		\left(\frac{\partial}{\partial t} + i\phi(t)\right)\Phi(t)
-		+ \Delta_r^{\,a(t)} \Phi(t) + m^2 \Phi(t) = 0.
+		+ \Delta_\lambda^{\Af(t)} \Phi(t) + m^2 \Phi(t) = 0.
 	\end{equation}
 	Die Anfangsbedingungen lauten:
 	\begin{align}
@@ -3835,158 +3907,166 @@ Zur Formulierung führen wir zunächst den Eichgradienten ein.
 	\end{align}
 \end{definition}
 \noindent
-Das Feld \(\Phi\) ist keine Messgröße, und wir werden in Kürze sehen, wie sich die 
-Stromdichte und die Ladungsdichte der Materie aus \(\Phi\) ableiten lassen.\\
+Das Feld \(\Phi\) ist keine Messgröße, und wir werden in Kürze sehen, wie
+sich die Stromdichte und die Ladungsdichte der Materie aus \(\Phi\)
+ableiten lassen.
 \\
-Die Klein-Gordon-Gleichung ist so konstruiert, dass jede Lösung durch Multiplikation 
-mit einer lokalen Phase \emph{erneut} eine Lösung einer
-Klein-Gordon-Gleichung bleibt. Diese Transformation beinhaltet die Eichtransformation 
-der Maxwell-Theorie, geht jedoch über diese hinaus. Die \textbf{erweiterte Eichtransformation} 
-ermöglicht die Kopplung des Klein-Gordon-Feldes an die Felder der Maxwell-Theorie.
+\\
+Die Klein-Gordon-Gleichung ist so konstruiert, dass jede Lösung nach
+Multiplikation mit einer lokalen Phase wieder eine Lösung einer
+Klein-Gordon-Gleichung ist. Diese Transformation beinhaltet die
+Eichtransformation der Maxwell-Theorie, geht jedoch über diese hinaus. Die
+\textbf{erweiterte Eichtransformation} ermöglicht die Kopplung des
+Klein-Gordon-Feldes an die Felder der Maxwell-Theorie.
 \begin{definition}[Erweiterte Eichtransformation]\label{def:erw_eich}
-	Seien \(\phi\), \(r\) und \(a\) wie in Definition~\ref{def:klein_gordon} gegeben, 
-	und sei \(\xi \in C^1(\mathbb{R}, \mathfrak{E}(G))\). Dann heißt die Abbildung
+	Seien \(\phi\) und \(\Af\) wie in Definition~\ref{def:klein_gordon}
+	gegeben, und sei \(\xi \in C^2(\mathbb{R}, \mathfrak{E}(G))\). Dann
+	heißt die Abbildung
 	\begin{equation}\label{eq:erw_eich}
 		\gamma_\xi
 		\begin{pmatrix}
 			\phi \\[4pt]
-			a \\[4pt]
+			\Af \\[4pt]
 			\Phi
 		\end{pmatrix}
 		=
 		\begin{pmatrix}
 			\phi - \xi' \\[4pt]
-			a + \frac{1}{r}\,\mathrm{grad}(\xi) \\[4pt]
+			\Af + \mathrm{grad}_\lambda(\xi) \\[4pt]
 			e^{i\xi}\Phi
 		\end{pmatrix}
 	\end{equation}
 	die zu \(\xi\) gehörende \textbf{erweiterte Eichtransformation}.
 \end{definition}
 \begin{proposition}[Eichinvarianz der Klein-Gordon-Gleichung]\label{prop:eichinvarianz_kg}
-	Sei \(G\) ein planares metrisches Netz, \(m > 0\) eine reelle Zahl, 
-	\(a \in C^1(\mathbb{R}, \mathfrak{K}(G))\), 
-	\(\phi \in C^1(\mathbb{R}, \mathfrak{E}(G))\), 
-	\(\xi \in C^1(\mathbb{R}, \mathfrak{E}(G))\), 
-	und sei \(\Phi \in C^2(\mathbb{R}, \mathfrak{E}_\mathbb{C}(G))\) eine Lösung der 
-	Klein-Gordon-Gleichung~\eqref{eq:klein_gordon}: 
-	\begin{equation}\label{eq:eichinv_ursprung} 
+	Sei \(G\) ein metrisches Netz, \(m > 0\) eine reelle Zahl,
+	\(\Af \in C^1(\mathbb{R}, \mathfrak{K}(G))\),
+	\(\phi \in C^1(\mathbb{R}, \mathfrak{E}(G))\),
+	\(\xi \in C^2(\mathbb{R}, \mathfrak{E}(G))\),
+	und sei \(\Phi \in C^2(\mathbb{R}, \mathfrak{E}_\mathbb{C}(G))\) eine
+	Lösung der Klein-Gordon-Gleichung~\eqref{eq:klein_gordon}:
+	\begin{equation}\label{eq:eichinv_ursprung}
 		\left(\frac{\partial}{\partial t} + i\phi(t)\right)
 		\left(\frac{\partial}{\partial t} + i\phi(t)\right)\Phi(t)
-		+ \Delta_r^{\,a(t)}\Phi(t) + m^2\Phi(t) = 0.
+		+ \Delta_\lambda^{\Af(t)}\Phi(t) + m^2\Phi(t) = 0.
 	\end{equation}
-	Dann ist auch das durch die erweiterte Eichtransformation~\eqref{eq:erw_eich}
+	Dann ist auch das durch die erweiterte
+	Eichtransformation~\eqref{eq:erw_eich}
 	\begin{equation}\label{eq:eich_transformierte}
 		\begin{pmatrix}
 			\tilde{\phi} \\[4pt]
-			\tilde{a} \\[4pt]
+			\tilde{\Af} \\[4pt]
 			\tilde{\Phi}
 		\end{pmatrix}
 		=
 		\gamma_\xi
 		\begin{pmatrix}
 			\phi \\[4pt]
-			a \\[4pt]
+			\Af \\[4pt]
 			\Phi
 		\end{pmatrix}
 	\end{equation}
-	definierte Tripel ebenfalls eine Lösung der Klein-Gordon-Gleichung:
+	definierte Tripel eine Lösung der Klein-Gordon-Gleichung:
 	\begin{equation}\label{eq:eichinv_transformierte}
 		\left(\frac{\partial}{\partial t} + i\tilde{\phi}(t)\right)
 		\left(\frac{\partial}{\partial t} + i\tilde{\phi}(t)\right)
 		\tilde{\Phi}(t)
-		+ \Delta_r^{\,\tilde{a}(t)}\tilde{\Phi}(t)
+		+ \Delta_\lambda^{\tilde{\Af}(t)}\tilde{\Phi}(t)
 		+ m^2\tilde{\Phi}(t) = 0.
 	\end{equation}
 \end{proposition}
 
 \begin{proof}
-	Sei \(u \in \mathfrak{E}_\mathbb{C}(G)\) eine komplexe Eckfunktion. Dann gilt:
+	Sei \(u \in \mathfrak{E}_\mathbb{C}(G)\) eine komplexe Eckfunktion. Da
+	die Multiplikation mit \(e^{i\xi}\) bezüglich
+	\(\langle\cdot,\cdot\rangle_{\lambda\mathfrak{E}}\) die Adjungierte
+	\(e^{-i\xi}\) hat, gilt
+	\[
+	\langle u, e^{i\xi}\, \Delta_\lambda^{\Af}(\Phi) \rangle_{\lambda\mathfrak{E}}
+	= \langle \mathrm{grad}_\lambda^{\Af}(e^{-i\xi}u),\,
+	\mathrm{grad}_\lambda^{\Af}(\Phi) \rangle_{\lambda\mathfrak{K}}.
+	\]
+	Wir multiplizieren beide Argumente des Skalarprodukts mit der
+	Kantenfunktion \(e^{i\xi\circ p}\), deren Betrag \(1\) ist, und wenden
+	Hilfssatz~\ref{lem:eichgradient} an:
 	\begin{align*}
-		\langle u, e^{i\xi}\, \Delta_r^{\,a}(\Phi) \rangle_{\lambda\mathfrak{E}}
-		&= \langle r^{-1}\,\mathrm{grad}^{a r}(e^{-i\xi}u),\, 
-		r^{-1}\,\mathrm{grad}^{a r}(\Phi) \rangle_{\lambda\mathfrak{K}}.
+		\langle \mathrm{grad}_\lambda^{\Af}(e^{-i\xi}u),\,
+		\mathrm{grad}_\lambda^{\Af}(\Phi) \rangle_{\lambda\mathfrak{K}}
+		&= \langle e^{i\xi\circ p}\,\mathrm{grad}_\lambda^{\Af}(e^{-i\xi}u),\,
+		e^{i\xi\circ p}\,\mathrm{grad}_\lambda^{\Af}(\Phi) \rangle_{\lambda\mathfrak{K}}\\
+		&= \langle \mathrm{grad}_\lambda^{\tilde\Af}(u),\,
+		\mathrm{grad}_\lambda^{\tilde\Af}(e^{i\xi}\Phi) \rangle_{\lambda\mathfrak{K}} \\
+		&= \langle u,\, \Delta_\lambda^{\tilde\Af}(e^{i\xi}\Phi) \rangle_{\lambda\mathfrak{E}},
 	\end{align*}
-	Wir erweitern nun den Ausdruck im Skalarprodukt mit \(e^{i\xi(p(e))}\) und wenden 
-	Hilfssatz~\ref{lem:eichgradient} an: 
-	\begin{align*}
-		&\langle r^{-1}\,e^{i\xi(p(e))}\,\mathrm{grad}^{a r}(e^{-i\xi}u),\, 
-		r^{-1}\,e^{i\xi(p(e))}\,\mathrm{grad}^{\,a r}(\Phi) \rangle_{\lambda\mathfrak{K}}\\
-		&= \langle r^{-1}\,\mathrm{grad}^{(a + r^{-1}\mathrm{grad}(\xi))r}u,\, 
-		r^{-1}\,\mathrm{grad}^{(a + r^{-1}\mathrm{grad}(\xi))r}\Phi \rangle_{\lambda\mathfrak{K}} \\
-		&= \langle u,\, \Delta_r^{\,a + r^{-1}\mathrm{grad}(\xi)}(e^{i\xi}\Phi) \rangle_{\lambda\mathfrak{E}}.
-	\end{align*}
-	Damit folgt:
-	\begin{equation*}
-		\langle u,\, e^{i\xi}\,\Delta_r^{\,a}(\Phi)
-		- \Delta_r^{\,a + r^{-1}\mathrm{grad}(\xi)}(e^{i\xi}\Phi) \rangle_{\lambda\mathfrak{E}} = 0.
-	\end{equation*}
-	Da \(u\) beliebig war, gilt somit:
+	mit \(\tilde\Af=\Af+\mathrm{grad}_\lambda(\xi)\). Da \(u\) beliebig
+	war, folgt
 	\begin{equation}\label{eq:eichinv_delta}
-		e^{i\xi}\,\Delta_r^{\,a}(\Phi)
-		= \Delta_r^{\,a + r^{-1}\mathrm{grad}(\xi)}(e^{i\xi}\Phi).
+		e^{i\xi}\,\Delta_\lambda^{\Af}(\Phi)
+		= \Delta_\lambda^{\tilde\Af}(e^{i\xi}\Phi).
 	\end{equation}
-	Außerdem zeigt eine direkte Rechnung, dass:
+	Für die Zeitableitung gilt für jedes
+	\(\Psi \in C^1(\mathbb{R}, \mathfrak{E}_\mathbb{C}(G))\)
+	\[
+	\left(\frac{\partial}{\partial t} + i\bigl(\phi - \xi'\bigr)\right)
+	\bigl(e^{i\xi}\Psi\bigr)
+	= e^{i\xi}\bigl(i\xi'\Psi + \Psi' + i\phi\Psi - i\xi'\Psi\bigr)
+	= e^{i\xi}\left(\frac{\partial}{\partial t} + i\phi\right)\Psi .
+	\]
+	Zweimal angewandt, zuerst auf \(\Psi=\Phi\) und dann auf
+	\(\Psi=(\partial_t+i\phi)\Phi\), ergibt das
 	\begin{equation}\label{eq:eichinv_time}
-		\left(\frac{\partial}{\partial t}
-		+ i\bigl(\phi - \xi'\bigr)\right)
-		\left(\frac{\partial}{\partial t}
-		+ i\bigl(\phi - \xi'\bigr)\right)\tilde{\Phi}
+		\left(\frac{\partial}{\partial t} + i\tilde\phi\right)
+		\left(\frac{\partial}{\partial t} + i\tilde\phi\right)\tilde{\Phi}
 		= e^{i\xi}
 		\left(\frac{\partial}{\partial t} + i\phi\right)
-		\left(\frac{\partial}{\partial t} + i\phi\right)\Phi,
+		\left(\frac{\partial}{\partial t} + i\phi\right)\Phi .
 	\end{equation}
-	wobei \(\tilde{\Phi} = e^{i\xi}\Phi\). Setzt man \eqref{eq:eichinv_delta} und 
-	\eqref{eq:eichinv_time} in die Gleichung~\eqref{eq:eichinv_ursprung} ein, so erhält 
-	man unmittelbar die transformierte Gleichung~\eqref{eq:eichinv_transformierte}. 
-	Damit ist die Aussage gezeigt.\qedhere
+	Multipliziert man \eqref{eq:eichinv_ursprung} mit \(e^{i\xi}\) und
+	setzt \eqref{eq:eichinv_delta} und \eqref{eq:eichinv_time} ein, so
+	erhält man die transformierte Gleichung~\eqref{eq:eichinv_transformierte}.
 \end{proof}
 \noindent
-Wir können uns somit, wie bereits in der Maxwell-Theorie, ohne Beschränkung der 
-Allgemeinheit auf den Fall \(\phi \equiv 0\) beschränken und werden dies von nun an 
-so tun, um eine hamiltonsche Formulierung der Theorie zu erhalten.\\
+Wir können uns somit, wie bereits in der Maxwell-Theorie, ohne
+Beschränkung der Allgemeinheit auf den Fall \(\phi \equiv 0\) beschränken
+und werden dies von nun an so tun, um eine hamiltonsche Formulierung der
+Theorie zu erhalten.
 \\
-Betrachten wir nun einige grundlegende Eigenschaften der Gleichung, insbesondere 
-Erhaltungsgrößen und die physikalische Interpretation der Lösungen.
+\\
+Betrachten wir nun einige grundlegende Eigenschaften der Gleichung,
+insbesondere Erhaltungsgrößen und die physikalische Interpretation der
+Lösungen.
 \begin{proposition}[Kontinuitätsgleichung]\label{prop:kontinuitaet}
-	Sei $G$ ein planares metrisches Netz, $m > 0$ eine reelle Zahl, 
-	$a \in C^1(\mathbb{R}, \mathfrak{K}(G))$, 
-	und sei $\Phi \in C^2(\mathbb{R}, \mathfrak{E}_\mathbb{C}(G))$ 
-	eine Lösung der Klein-Gordon-Gleichung~\eqref{eq:klein_gordon} 
-	mit Anfangsdaten \(\Phi(0)=\Phi_0\) und \(\Phi'(0)=v_0\).
-	Dann erfüllen die Größen 
-	\emph{Ladungsdichte} $q \in C^1(\mathbb{R}, \mathfrak{E}(G))$ 
-	und \emph{Stromdichte} $j \in C^1(\mathbb{R}, \mathfrak{K}(G))$ die Kontinuitätsgleichung
-	\begin{equation}\label{eq:kg_kontinuitaet}
-		q'(t) + \frac{\mathrm{div}}{\mathbb{A}_D}(r_Dj(t)) = 0.
-	\end{equation}
-	\\
-	Hierbei sind $q$ und $j$ durch
+	Sei $G$ ein metrisches Netz, $\Af \in C^1(\mathbb{R}, \mathfrak{K}(G))$,
+	und sei $\Phi \in C^2(\mathbb{R}, \mathfrak{E}_\mathbb{C}(G))$ eine
+	Lösung der Klein-Gordon-Gleichung~\eqref{eq:klein_gordon} mit
+	$\phi\equiv0$. Wir definieren die \textbf{Ladungsdichte}
+	$\rho \in C^1(\mathbb{R}, \mathfrak{E}(G))$ und die
+	\textbf{Stromdichte} $\Jf \in C^1(\mathbb{R}, \mathfrak{K}(G))$ durch
 	\begin{align}
-		q(t) &= \Im\!\bigl(\Phi(t)\,\overline{\Phi'(t)}\bigr), \label{eq:kg_qdef}\\[4pt]
-		j(e,t) &= -\Im\!\left(
-		\frac{1}{r(e)}\,
+		\rho(t) &= \Im\bigl(\Phi(t)\,\overline{\Phi'(t)}\bigr), \label{eq:kg_qdef}\\[4pt]
+		\Jf(e,t) &= -\frac{1}{r(e)}\,\Im\Bigl(
 		\overline{\Phi(p(e),t)}\,
 		\Phi(q(e),t)\,
-		e^{\,i\,a(e)r(e)}
-		\right) \label{eq:kg_jedge}
+		e^{\,i\Af(e,t)r(e)}
+		\Bigr). \label{eq:kg_jedge}
 	\end{align}
-	definiert.
+	Dann gilt die Kontinuitätsgleichung
+	\begin{equation}\label{eq:kg_kontinuitaet}
+		\rho'(t) + \mathrm{div}_\lambda\,\Jf(t)
+		= \rho'(t) + \frac{\mathrm{div}}{\mathbb{A}_D}\bigl(r_D\,\Jf(t)\bigr) = 0.
+	\end{equation}
 \end{proposition}
-\noindent
-
 \begin{proof}
-	Wir beginnen mit der linken Seite der Kontinuitätsgleichung~\eqref{eq:kg_kontinuitaet}. \\
-	\\
-	Mit der Definition~\eqref{eq:kg_qdef} gilt
+	Wir lassen das Argument \(t\) weg. Mit der Definition~\eqref{eq:kg_qdef}
+	gilt
 	\begin{align*}
-		q'(t)
-		&= \bigl(\Im\!\bigl(\Phi\,\overline{\Phi'}\bigr))'(t) 
-		= \!\left(
-		\frac{\Phi\,\overline{\Phi}'-\overline{\Phi}\,\Phi'}{2i}(t)
-		\right)' \\[4pt]
-		&= \frac{1}{2i}
+		\rho'
+		&= \left(
+		\frac{\Phi\,\overline{\Phi}'-\overline{\Phi}\,\Phi'}{2i}
+		\right)'
+		= \frac{1}{2i}
 		\bigl(
-		\Phi'\,\overline{\Phi}' + \Phi\,\overline{\Phi}'' 
+		\Phi'\,\overline{\Phi}' + \Phi\,\overline{\Phi}''
 		- \overline{\Phi}'\,\Phi' - \overline{\Phi}\,\Phi''
 		\bigr)
 		= \frac{1}{2i}
@@ -3994,336 +4074,292 @@ Erhaltungsgrößen und die physikalische Interpretation der Lösungen.
 		\Phi\,\overline{\Phi''} - \overline{\Phi}\,\Phi''
 		\bigr).
 	\end{align*}
-	\\
 	Mit der Klein-Gordon-Gleichung
+	\(\Phi'' = -\Delta_\lambda^{\Af}(\Phi) - m^2\Phi\) heben sich die
+	Massenterme weg, und man erhält
 	\[
-	\Phi'' = -\Delta_r^{\,a}(\Phi) - m^2\Phi
+	\rho'
+	= \frac{1}{2i}
+	\Bigl(\overline{\Phi}\,\Delta_\lambda^{\Af}(\Phi)
+	-\Phi\,\overline{\Delta_\lambda^{\Af}(\Phi)}\Bigr)
+	= \Im\bigl(\overline{\Phi}\,\Delta_\lambda^{\Af}(\Phi)\bigr).
 	\]
-	erhält man
+	Wir schreiben die rechte Seite als Divergenz. Sei \(x \in V\) und
+	\(\psi \in \mathfrak{E}_\mathbb{C}(G)\) definiert durch
+	\(\psi(y) = \Phi(x)\,\delta_{x,y}\). Wegen
+	\(\langle\mathrm{grad}_\lambda^{\Af}u,\mathrm{grad}_\lambda^{\Af}v\rangle_{\lambda\mathfrak{K}}
+	=\langle\mathrm{grad}^{\Af r}u,\tfrac{r_D}{r}\,\mathrm{grad}^{\Af r}v\rangle_{\mathfrak{K}}\)
+	gilt
 	\begin{align*}
-		q'
-		&= \frac{1}{2i}
-		\bigl(\overline{\Phi}\,\Delta_r^{\,a}(\Phi)-\Phi\,\overline{\Delta_r^{\,a}(\Phi)}\bigr)
-		= \Im\!\bigl(\overline{\Phi}\,\Delta_r^{\,a}(\Phi)\bigr).\label{eq:ausdruck1}
-	\end{align*}
-	\noindent
-	Die Ableitung \(q'\) liegt im Bild der Divergenz. Nach dem de'Rham Komplex Theorem liegt eine Eckfunktion genau dann im Bild der Divergenz falls die Summe über alle Ecken gleich Null ist. Dies ist leicht zu zeigen
-	\[
-	\sum_{v \in V} \mathbb{A}_D(v)\Im\!\bigl(\overline{\Phi}\,\Delta_r^{\,a}(\Phi)\bigr)
-	= \Im\!\bigl(\langle \Phi, \Delta_r^{\,a}(\Phi) \rangle_{\lambda\mathfrak{E}}\bigr) = 0,
-	\]	
-	denn \(\Delta_r^{\,a}\) ist selbstadjungiert bezüglich $\langle.,.\rangle_{\lambda\mathfrak{E}}$ und der Erwartungswert ist daher reell.  \\
-	\\
-	Es folgt, dass eine Kantenfunktion \(j \in \mathfrak{K}(G)\) existiert mit
-	\[
-	q'(t) = -\,\frac{\mathrm{div}}{\mathbb{A}_D}(r_Dj(t)).
-	\]
-	Wir bestimmen diese explizit. Sei \(x \in V\) und definiere \(\psi \in \mathfrak{E}(G)\) durch
-	\[
-	\psi(y) = \Phi(x)\,\delta_{x,y}.
-	\]
-	Dann gilt für die Divergenz des Stromes:
-	\begin{align*} 
-		\Im\!\bigl(\overline{\Phi(x)}\,\Delta_r^{\,a} \Phi(x)\bigr)
-		&= \mathbb{A}_D(x)^{-1}\Im\!\bigl(\langle \psi,\, \Delta_r^{\,a}(\Phi)\rangle_{\lambda\mathfrak{E}}\bigr)
-		= \mathbb{A}_D(x)^{-1}\Im\!\bigl(\langle \mathrm{grad}^{\,ar}(\psi),\, 
-		\tfrac{r_D}{r}\mathrm{grad}^{\,ar}(\Phi) \rangle_{\lambda\mathfrak{K}}\bigr) \\[4pt]
-		&=\mathbb{A}_D(x)^{-1}\Im\!\left(
+		\Im\bigl(\overline{\Phi(x)}\,\Delta_\lambda^{\Af} \Phi(x)\bigr)
+		&= \mathbb{A}_D(x)^{-1}\Im\bigl(\langle \psi,\,
+		\Delta_\lambda^{\Af}(\Phi)\rangle_{\lambda\mathfrak{E}}\bigr)
+		= \mathbb{A}_D(x)^{-1}\Im\bigl(\langle \mathrm{grad}^{\Af r}(\psi),\,
+		\tfrac{r_D}{r}\,\mathrm{grad}^{\Af r}(\Phi) \rangle_{\mathfrak{K}}\bigr) \\[4pt]
+		&=\mathbb{A}_D(x)^{-1}\Im\Biggl(
 		\sum_{\substack{e\in E \\ q(e)=x}}
 		\frac{r_D}{r}\,
 		\overline{\Phi(p(e))}\,
 		\Phi(q(e))\,
-		e^{i a(e)r(e)}
-		\right. \\[2pt]
-		&\hspace{3.5cm}\left.
-		- 
+		e^{i \Af(e)r(e)}
+		\\[2pt]
+		&\hspace{3.5cm}
+		-
 		\sum_{\substack{e\in E \\ p(e)=x}}
 		\frac{r_D}{r}\,
 		\overline{\Phi(p(e))}\,
 		\Phi(q(e))\,
-		e^{i a(e)r(e)} 
-		\right) \\[4pt]
-		&= \frac{\mathrm{div}}{\mathbb{A}_D}\!\left(
-		\Im\!\left(
+		e^{i \Af(e)r(e)}
+		\Biggr) \\[4pt]
+		&= \frac{\mathrm{div}}{\mathbb{A}_D}\Bigl(
 		\frac{r_D}{r}\,
-		\overline{\Phi(p(e))}\,
-		\Phi(q(e))\,
-		e^{i a(e)r(e)}
-		\right)
-		\right)(x).
+		\Im\bigl(
+		\overline{\Phi(p(\cdot))}\,
+		\Phi(q(\cdot))\,
+		e^{i \Af r}
+		\bigr)
+		\Bigr)(x)
+		= -\frac{\mathrm{div}}{\mathbb{A}_D}\bigl(r_D\,\Jf\bigr)(x).
 	\end{align*}
-	\\
-	Damit ergibt sich der gesuchte Ausdruck
-	\[
-	q'(t) = -\,\frac{\mathrm{div}}{\mathbb{A}_D}(r_Dj(t)), \qquad
-	j(e,t) = -\Im\!\left(
-	\frac{1}{r(e)}\,
-	\overline{\Phi(p(e),t)}\,
-	\Phi(q(e),t)\,
-	e^{i a(e)r(e)}
-	\right),
-	\]
-	und somit die Kontinuitätsgleichung~\eqref{eq:kg_kontinuitaet}.
+	Im dritten Schritt tragen nur die Kanten an \(x\) bei. Die Terme
+	\(|\Phi(x)|^2\) sind reell und fallen beim Imaginärteil weg. Damit ist
+	\(\rho' = -\mathrm{div}_\lambda\Jf\), also die
+	Kontinuitätsgleichung~\eqref{eq:kg_kontinuitaet}.
 \end{proof}
 \noindent
-\noindent
-Die Ladungsdichte \(q\) und die Stromdichte \(j\) sind die \textbf{Messgrößen} 
-der Klein-Gordon-Theorie, während \(\Phi\), analog zu den Potentialen der 
-Maxwell-Theorie, keine unmittelbar beobachtbare Größe ist.\\
+Dass sich \(\rho'\) überhaupt als Divergenz schreiben lässt, sieht man
+auch ohne die explizite Rechnung. Das Bild von \(\mathrm{div}_\lambda\)
+besteht genau aus den Eckenfunktionen \(f\) mit
+\(\sum_{x}\mathbb{A}_D(x)f(x)=0\), und es ist
+\[
+\sum_{x \in V} \mathbb{A}_D(x)\,\rho'(x)
+= \Im\bigl\langle \Phi, \Delta_\lambda^{\Af}(\Phi) \rangle_{\lambda\mathfrak{E}} = 0,
+\]
+denn \(\Delta_\lambda^{\Af}\) ist selbstadjungiert bezüglich
+\(\langle\cdot,\cdot\rangle_{\lambda\mathfrak{E}}\). Die Gesamtladung
+\(\sum_x\mathbb{A}_D(x)\rho(x)\) ist also erhalten.
 \\
-Wir vergewissern uns zunächst, dass die durch \eqref{eq:kg_qdef} und 
-\eqref{eq:kg_jedge} definierten Größen \(q\) und \(j\) unter der erweiterten 
-Eichtransformation aus Definition~\ref{def:erw_eich} invariant sind.\footnote{Da wir hier 
-	$\phi \equiv 0$ annehmen, ist $\xi$ zeitlich konstant.} 
-\begin{corollary}\label{cor:eichinvarianz_qj}
-		Sei \(G\) ein planares metrisches Netz mit Metrik \(r : E \to \mathbb{R}_{>0}\), \(m>0\), 
-		\(a\in C^1(\mathbb R,\mathfrak K(G))\), 
-		\(\Phi\in C^2(\mathbb R,\mathfrak E_{\mathbb C}(G))\) und 
-		\(\xi\in\mathfrak E(G)\). \\
-		\\
-		Dann bleiben die durch \eqref{eq:kg_qdef} und \eqref{eq:kg_jedge} definierten 
-		Ladungsdichte
-		\[
-		q=\Im(\Phi\,\overline{\Phi'})
-		\]
-		und Stromdichte
-		\[
-		j(e)=-\Im\!\left(
-		\frac1{r(e)}\,
-		\overline{\Phi(p(e))}\,
-		\Phi(q(e))\,
-		e^{ia(e)r(e)}
-		\right)
-		\]
-		unter der erweiterten Eichtransformation \(\gamma_\xi\) aus 
-		Definition~\ref{def:erw_eich} invariant, das heißt
-		\[
-		\tilde q=q,
-		\qquad
-		\tilde j=j.
-		\]
-	\end{corollary}
+\\
+Die Ladungsdichte \(\rho\) und die Stromdichte \(\Jf\) sind die
+\textbf{Messgrößen} der Klein-Gordon-Theorie, während \(\Phi\), analog zu
+den Potentialen der Maxwell-Theorie, keine unmittelbar beobachtbare Größe
+ist.
+\\
+\\
+Wir vergewissern uns zunächst, dass die durch \eqref{eq:kg_qdef} und
+\eqref{eq:kg_jedge} definierten Größen \(\rho\) und \(\Jf\) unter der
+erweiterten Eichtransformation aus Definition~\ref{def:erw_eich}
+invariant sind.\footnote{Da wir hier $\phi \equiv 0$ annehmen, ist $\xi$
+	zeitlich konstant.}
+\begin{lemma}\label{cor:eichinvarianz_qj}
+	Sei \(G\) ein metrisches Netz,
+	\(\Af\in C^1(\mathbb R,\mathfrak K(G))\),
+	\(\Phi\in C^2(\mathbb R,\mathfrak E_{\mathbb C}(G))\) und
+	\(\xi\in\mathfrak E(G)\). Dann sind die durch \eqref{eq:kg_qdef} und
+	\eqref{eq:kg_jedge} definierte Ladungsdichte \(\rho\) und Stromdichte
+	\(\Jf\) unter der erweiterten Eichtransformation \(\gamma_\xi\) aus
+	Definition~\ref{def:erw_eich} invariant, das heißt
+	\[
+	\tilde\rho=\rho,
+	\qquad
+	\tilde\Jf=\Jf.
+	\]
+\end{lemma}
 \begin{proof}
-	Da \(\xi\) zeitlich konstant ist, gilt für \(\tilde\Phi=e^{i\xi}\Phi\):
+	Da \(\xi\) zeitlich konstant ist, gilt für \(\tilde\Phi=e^{i\xi}\Phi\)
 	\[
 	\tilde\Phi'=e^{i\xi}\Phi'.
 	\]
 	Somit folgt
 	\[
-	\tilde q
-	=\Im\!\left(\tilde\Phi\,\overline{\tilde\Phi'}\right)
-	=\Im\!\left(e^{i\xi}\Phi\,\overline{e^{i\xi}\Phi'}\right)
+	\tilde \rho
+	=\Im\bigl(\tilde\Phi\,\overline{\tilde\Phi'}\bigr)
+	=\Im\bigl(e^{i\xi}\Phi\,\overline{e^{i\xi}\Phi'}\bigr)
 	=\Im(\Phi\,\overline{\Phi'})
-	=q.
+	=\rho.
 	\]
 	Für die Stromdichte gilt nach Definition~\ref{def:erw_eich}
+	\(\tilde\Af=\Af+\mathrm{grad}_\lambda(\xi)\), und daher ist
 	\[
-	\tilde a=a+\frac1r\operatorname{grad}(\xi),
-	\]
-	und daher ist
-	\[
-	\tilde a(e)r(e)
-	=a(e)r(e)+\operatorname{grad}(\xi)(e)
-	=a(e)r(e)+\xi(p(e))-\xi(q(e)).
+	\tilde\Af(e)r(e)
+	=\Af(e)r(e)+\mathrm{grad}(\xi)(e)
+	=\Af(e)r(e)+\xi(p(e))-\xi(q(e)).
 	\]
 	Einsetzen ergibt
 	\[
 	\begin{aligned}
-		\tilde j(e)
-		&=-\Im\!\left(
-		\frac1{r(e)}
-		\overline{\tilde\Phi(p(e))}
-		\tilde\Phi(q(e))
-		e^{i\tilde a(e)r(e)}
-		\right)\\
-		&=-\Im\!\left(
-		\frac1{r(e)}
-		\overline{e^{i\xi(p(e))}\Phi(p(e))}
-		e^{i\xi(q(e))}\Phi(q(e))
-		e^{i(a(e)r(e)+\xi(p(e))-\xi(q(e)))}
-		\right)\\
-		&=-\Im\!\left(
-		\frac1{r(e)}
-		\overline{\Phi(p(e))}\Phi(q(e))
-		e^{ia(e)r(e)}
-		\right)\\
-		&=j(e).
+		\tilde\Jf(e)
+		&=-\frac1{r(e)}\Im\Bigl(
+		\overline{\tilde\Phi(p(e))}\,
+		\tilde\Phi(q(e))\,
+		e^{i\tilde\Af(e)r(e)}
+		\Bigr)\\
+		&=-\frac1{r(e)}\Im\Bigl(
+		\overline{e^{i\xi(p(e))}\Phi(p(e))}\,
+		e^{i\xi(q(e))}\Phi(q(e))\,
+		e^{i(\Af(e)r(e)+\xi(p(e))-\xi(q(e)))}
+		\Bigr)\\
+		&=-\frac1{r(e)}\Im\Bigl(
+		\overline{\Phi(p(e))}\,\Phi(q(e))\,
+		e^{i\Af(e)r(e)}
+		\Bigr)
+		=\Jf(e).
 	\end{aligned}
 	\]
-	Somit sind \(q\) und \(j\) eichinvariant.
+	Somit sind \(\rho\) und \(\Jf\) eichinvariant.
 \end{proof}
 \noindent
-Um das Thema Ladung und Strom abzuschließen, 
-betrachten wir nun eine spezielle Transformation, die sogenannte 
-\textbf{Ladungskonjugation}, 
-welche die Vorzeichen von Ladung $q$ und Strom $j$ invertiert.
+Um das Thema Ladung und Strom abzuschließen, betrachten wir nun eine
+spezielle Transformation, die sogenannte \textbf{Ladungskonjugation},
+welche die Vorzeichen von Ladung \(\rho\) und Strom \(\Jf\) umkehrt.
 \begin{proposition}[Ladungskonjugation]\label{prop:ladungskonjugation}
-	Sei \(G\) ein planares metrisches Netz mit Metrik \(r : E \to \mathbb{R}_{>0}\), \(m>0\) eine reelle Zahl
-	und $a \in C^1(\mathbb{R}, \mathfrak{K}(G))$ wie in Definition~\ref{def:klein_gordon}. \\
-	\\
-	Ist $\Phi \in C^2(\mathbb{R}, \mathfrak{E}_\mathbb{C}(G))$ eine Lösung der 
+	Sei \(G\) ein metrisches Netz, \(m>0\) eine reelle Zahl und
+	\(\Af \in C^1(\mathbb{R}, \mathfrak{K}(G))\) wie in
+	Definition~\ref{def:klein_gordon}. Ist
+	\(\Phi \in C^2(\mathbb{R}, \mathfrak{E}_\mathbb{C}(G))\) eine Lösung der
 	Klein-Gordon-Gleichung
-	\begin{equation}\label{eq:kg_phi} 
+	\begin{equation}\label{eq:kg_phi}
 		\frac{\partial^2}{\partial t^2}\Phi
-		+ \Delta_r^{\,a}\Phi
+		+ \Delta_\lambda^{\Af}\Phi
 		+ m^2 \Phi = 0,
 	\end{equation}
-	so ist auch die komplex konjugierte Funktion $\overline{\Phi}$ eine Lösung der 
-	\emph{komplex‑konjugierten Klein-Gordon-Gleichung}
+	so ist die komplex konjugierte Funktion \(\overline{\Phi}\) eine Lösung
+	der \emph{komplex konjugierten Klein-Gordon-Gleichung}
 	\begin{equation}\label{eq:kg_phikonj}
 		\frac{\partial^2}{\partial t^2}\overline{\Phi}
-		+ \Delta_r^{\,-a}\overline{\Phi}
+		+ \Delta_\lambda^{-\Af}\overline{\Phi}
 		+ m^2 \overline{\Phi} = 0.
 	\end{equation}
-	\\
-	Für die in~\eqref{eq:kg_qdef} und~\eqref{eq:kg_jedge} definierten Größen gilt:
+	Für die in~\eqref{eq:kg_qdef} und~\eqref{eq:kg_jedge} definierten
+	Größen gilt
 	\begin{align}
-		q_{\Phi} &= -\,q_{\overline{\Phi}}, \label{eq:ladung_invertiert}\\[4pt]
-		j_{\Phi}^{\,a} &= -\,j_{\overline{\Phi}}^{\,-a}. \label{eq:strom_invertiert}
+		\rho_{\Phi} &= -\,\rho_{\overline{\Phi}}, \label{eq:ladung_invertiert}\\[4pt]
+		\Jf_{\Phi}^{\Af} &= -\,\Jf_{\overline{\Phi}}^{-\Af}. \label{eq:strom_invertiert}
 	\end{align}
 \end{proposition}
 \begin{proof}
-	Um zu zeigen, dass $\overline{\Phi}$ 
-	\eqref{eq:kg_phikonj} erfüllt, wenden wir die komplexe Konjugation 
-	auf die Gleichung~\eqref{eq:kg_phi} an. \\
-	\\
-	Da die partiellen Ableitungen linear und reell sind, gilt
+	Um zu zeigen, dass \(\overline{\Phi}\) die
+	Gleichung~\eqref{eq:kg_phikonj} erfüllt, wenden wir die komplexe
+	Konjugation auf die Gleichung~\eqref{eq:kg_phi} an. Da die
+	Zeitableitung reell ist, gilt
+	\(\overline{\Phi''} = \overline{\Phi}''\). Aus der expliziten Form des
+	Eich-Laplace-Operators folgt
 	\[
-	\overline{\Phi''} 
-	= \overline{\Phi}''.
+	\overline{\Delta_\lambda^{\Af}(\Phi)}
+	= \Delta_\lambda^{-\Af}(\overline{\Phi}),
 	\]
-	Zudem folgt aus der Definition des Eich‑Laplace‑Operators
+	denn die Gewichte \(r_D/r\) und \(\mathbb{A}_D\) sind reell, und die
+	Konjugation kehrt das Vorzeichen der Phasen \(e^{i\Af(e)r(e)}\) um.
+	Eingesetzt in~\eqref{eq:kg_phi} ergibt sich
+	Gleichung~\eqref{eq:kg_phikonj}.
+	\\
+	\\
+	Für die Umkehrung von Ladung und Strom genügen einfache Umformungen.
+	Für die in~\eqref{eq:kg_qdef} definierte Ladung gilt
 	\[
-	\overline{\Delta_r^{\,a}(\Phi)} 
-	= \Delta_r^{\,-a}(\overline{\Phi}),
+	\rho_{\overline{\Phi}}
+	=  \Im\bigl(\overline{\Phi}\,\overline{\overline{\Phi}'}\bigr)
+	=  \Im\bigl(\overline{\Phi\,\overline{\Phi}'}\bigr)
+	=  -\,\Im(\Phi\,\overline{\Phi}')
+	= -\,\rho_{\Phi}.
 	\]
-	da die Komplexkonjugation das Vorzeichen der Phasen $e^{ia(e)}$ umkehrt. 
-	Eingesetzt in~\eqref{eq:kg_phi} ergibt sich sofort Gleichung~\eqref{eq:kg_phikonj}. \\
-	\\
-	Für die Inversion von Ladung und Strom genügen einfache Umformungen. 
-	Für die in~\eqref{eq:kg_qdef} definierte Ladung gilt:
-	\begin{equation*}
-		q_{\overline{\Phi}}
-		=  \Im(\overline{\Phi}\,\overline{\overline{\Phi}}')
-		=  \Im\!\bigl(\overline{\Phi\,\overline{\Phi}'}\bigr)
-		=  -\,\Im(\Phi\,\overline{\Phi}')
-		= -\,q_{\Phi}.
-	\end{equation*}
-	\\
-	Für den Strom~\eqref{eq:kg_jedge} beachten wir, 
-	dass Konjugation und Phaseninversion \(a \mapsto -a\) bewirkt:
+	Für den Strom~\eqref{eq:kg_jedge} gilt
 	\begin{align*}
-		j_{\overline{\Phi}}^{-a}(e) 
-		&= -\,\Im\!\left(
-		\frac{1}{r(e)}\,
+		\Jf_{\overline{\Phi}}^{-\Af}(e)
+		&= -\frac{1}{r(e)}\,\Im\Bigl(
 		\overline{\overline{\Phi(p(e))}}\,
 		\overline{\Phi(q(e))}\,
-		e^{-i a(e)r(e)}
-		\right) \\[4pt]
-		&= +\,\Im\!\left(
-		\frac{1}{r(e)}\,
+		e^{-i \Af(e)r(e)}
+		\Bigr)
+		= -\frac{1}{r(e)}\,\Im\Bigl(
+		\overline{\overline{\Phi(p(e))}\,
+			\Phi(q(e))\,
+			e^{i \Af(e)r(e)}}
+		\Bigr) \\[4pt]
+		&= \frac{1}{r(e)}\,\Im\Bigl(
 		\overline{\Phi(p(e))}\,
 		\Phi(q(e))\,
-		e^{i a(e)r(e)} 
-		\right)
-		= -\,j_{\Phi}^{\,a}(e).
+		e^{i \Af(e)r(e)}
+		\Bigr)
+		= -\,\Jf_{\Phi}^{\Af}(e).
 	\end{align*}
-	Damit gilt 
-	$q_{\overline{\Phi}} = -q_{\Phi}$ 
-	und 
-	$j_{\overline{\Phi}}^{-a} = -j_{\Phi}^{\,a}$,
-	womit die Behauptung gezeigt ist.
+	Damit ist die Behauptung gezeigt.
 \end{proof}
 \noindent
-Das Klein-Gordon-Feld besitzt analog zur Maxwell-Theorie
-eine zugehörige Energiefunktion, welche das System vollständig beschreibt. 
-Es gilt ein Energieerhaltungssatz, sofern das Eichpotential $a$ zeitunabhängig ist.
-\begin{proposition}[Hamiltonsche Formulierung und Energieerhaltung]
-	\label{prop:kg_hamilton}
-	Sei \(G\) ein planares metrisches Netz mit Metrik 
-	\(r:E\to\mathbb{R}_{>0}\), \(m>0\), \(a\in\mathfrak{K}(G)\) und 
-	\(\Phi_0,v_0\in\mathfrak{E}_{\mathbb C}(G)\). 
-	\\
-	\\
-	Seien \(\Phi,\pi\in C^1(\mathbb{R},\mathfrak{E}_{\mathbb C}(G))\), wobei
-	\[
-	\Phi=\Phi_R+i\Phi_I,
-	\qquad
-	\pi=\pi_R+i\pi_I.
-	\]
-	Die \textbf{Hamilton-Funktion} der Klein-Gordon-Theorie ist
+Die Konjugation führt also ein Teilchen im Feld \(\Af\) in ein Teilchen
+entgegengesetzter Ladung im Feld \(-\Af\) über. Da die Kopplung an
+\(-\Af\) dasselbe ist wie die Kopplung einer entgegengesetzten Ladung an
+\(\Af\), beschreibt \(\overline{\Phi}\) das Antiteilchen im selben
+elektromagnetischen Feld.
+\\
+\\
+Das Klein-Gordon-Feld besitzt analog zur Maxwell-Theorie eine zugehörige
+Energiefunktion, welche das System vollständig beschreibt. Es gilt ein
+Energieerhaltungssatz, sofern das Eichpotential \(\Af\) zeitunabhängig
+ist.
+\begin{proposition}[Hamiltonsche Formulierung]\label{prop:kg_hamilton}
+	Sei \(G\) ein metrisches Netz, \(m>0\) und
+	\(\Af\in C^1(\mathbb{R},\mathfrak{K}(G))\). Für
+	\(\Phi,\pi\in\mathfrak{E}_{\mathbb C}(G)\) und \(t\in\mathbb{R}\) ist die
+	\textbf{Hamilton-Funktion} der Klein-Gordon-Theorie
 	\begin{equation}\label{eq:kg_hamilton}
-		H(\Phi,\pi)
+		H(\Phi,\pi,t)
 		=
 		\frac12\left(
 		\left\langle\frac{\pi}{\mathbb A_D},
 		\frac{\pi}{\mathbb A_D}\right\rangle_{\lambda\mathfrak E}
 		+
-		\left\langle\Phi,(\Delta_r^a+m^2)\Phi\right\rangle_{\lambda\mathfrak E}
+		\left\langle\Phi,\bigl(\Delta_\lambda^{\Af(t)}+m^2\bigr)\Phi\right\rangle_{\lambda\mathfrak E}
 		\right).
 	\end{equation}
-	Dann ist \(\Phi\) genau dann eine Lösung der Klein-Gordon-Gleichung mit
-	\[
-	\pi=\mathbb A_D\Phi',
-	\]
-	wenn \((\Phi,\pi)\) die Hamilton-Gleichungen
+	Dann ist \(\Phi\in C^2(\mathbb{R},\mathfrak{E}_{\mathbb C}(G))\) genau
+	dann eine Lösung der Klein-Gordon-Gleichung mit
+	\(\pi=\mathbb A_D\Phi'\), wenn \((\Phi,\pi)\) die Hamilton-Gleichungen
 	\begin{align}
 		\Phi' &= 2\frac{\partial H}{\partial\overline\pi},
 		\label{eq:kg_ham_eq1}\\
 		\pi' &= -2\frac{\partial H}{\partial\overline\Phi}
 		\label{eq:kg_ham_eq2}
 	\end{align}
-	erfüllt.
-	Hierbei sind die Ableitungen im Sinne des Wirtinger-Kalküls zu verstehen.
+	erfüllt. Hierbei sind die Ableitungen im Sinne des Wirtinger-Kalküls zu
+	verstehen.
 \end{proposition}
+\noindent
+Schreibt man \(\Phi=\Phi_R+i\Phi_I\) und \(\pi=\pi_R+i\pi_I\), so ist
+\(2\,\partial/\partial\overline z=\partial/\partial z_R+i\,\partial/\partial z_I\).
+Die Gleichungen \eqref{eq:kg_ham_eq1} und \eqref{eq:kg_ham_eq2} sind daher
+genau die reellen Hamilton-Gleichungen für die Paare
+\((\Phi_R,\pi_R)\) und \((\Phi_I,\pi_I)\). Das erklärt den Faktor \(2\).
 \begin{proof}
-	Wir berechnen zunächst die Wirtinger-Ableitungen der Hamilton-Funktion 
-	\eqref{eq:kg_hamilton}. Wegen
+	Sei \(t\in\mathbb{R}\) fest und \(L=\Delta_\lambda^{\Af(t)}+m^2\). Dann
+	ist
 	\[
-	\left\langle\frac{\pi}{\mathbb A_D},
-	\frac{\pi}{\mathbb A_D}\right\rangle_{\lambda\mathfrak E}
-	=
-	\left\langle\pi,
-	\frac{\pi}{\mathbb A_D}\right\rangle_{\mathfrak E},
+	H(\Phi,\pi,t)
+	=\frac12\sum_{x\in V}\frac{\overline{\pi(x)}\,\pi(x)}{\mathbb A_D(x)}
+	+\frac12\sum_{x\in V}\mathbb A_D(x)\,\overline{\Phi(x)}\,(L\Phi)(x),
 	\]
-	folgt
+	und daher
 	\[
 	\frac{\partial H}{\partial\overline\pi}
-	=
-	\frac12\frac{\pi}{\mathbb A_D}.
+	=\frac12\,\frac{\pi}{\mathbb A_D},
+	\qquad
+	\frac{\partial H}{\partial\overline\Phi}
+	=\frac12\,\mathbb A_D\,L\Phi .
 	\]
-	Die erste Hamilton-Gleichung \eqref{eq:kg_ham_eq1} liefert daher
-	\[
-	\Phi'
-	=
-	2\frac{\partial H}{\partial\overline\pi}
-	=
-	\frac{\pi}{\mathbb A_D},
-	\]
-	also
-	\[
-	\pi=\mathbb A_D\Phi'.
-	\]
-	Die zweite Hamilton-Gleichung \eqref{eq:kg_ham_eq2} ergibt
-	\[
-	\pi'
-	=
-	-2\frac{\partial H}{\partial\overline\Phi}
-	=
-	-\mathbb{A}_D(\Delta_r^a+m^2)\Phi.
-	\]
-	Da \(\pi=\mathbb A_D\Phi'\) und \(\mathbb A_D\) zeitunabhängig ist, folgt
+	Die erste Hamilton-Gleichung \eqref{eq:kg_ham_eq1} lautet daher
+	\(\Phi'=\pi/\mathbb A_D\), also \(\pi=\mathbb A_D\Phi'\). Die zweite
+	Hamilton-Gleichung \eqref{eq:kg_ham_eq2} lautet
+	\(\pi'=-\mathbb{A}_D L\Phi\). Da \(\mathbb A_D\) zeitunabhängig ist,
+	folgt
 	\[
 	\Phi''
 	=
-	-(\Delta_r^a+m^2)\Phi.
+	-\bigl(\Delta_\lambda^{\Af}+m^2\bigr)\Phi.
 	\]
-	Dies ist genau die Klein-Gordon-Gleichung \eqref{eq:klein_gordon} für \(\phi\equiv0\).
-	\\
-	\\
-	Umgekehrt folgt aus einer Lösung \(\Phi\) der Klein-Gordon-Gleichung mit 
-	\(\pi=\mathbb A_D\Phi'\) unmittelbar, dass die beiden Hamilton-Gleichungen 
-	erfüllt sind.
+	Dies ist genau die Klein-Gordon-Gleichung~\eqref{eq:klein_gordon} für
+	\(\phi\equiv0\). Umgekehrt folgt aus einer Lösung \(\Phi\) der
+	Klein-Gordon-Gleichung mit \(\pi=\mathbb A_D\Phi'\) unmittelbar, dass
+	die beiden Hamilton-Gleichungen erfüllt sind.
 \end{proof}
 \iffalse
 TODO Existenz Lösungen: m+\omega, teilchen abhängig von feld, 
@@ -4334,73 +4370,98 @@ TODO charge and current in classical electrodynamics (following QED Hamiltonian)
 TODO Noether current
 \fi
 \begin{corollary}[Energieerhaltung]\label{cor:kg_energieerhaltung}
-	Sei $G$ ein planares metrisches Netz mit Metrik $r : E \to \mathbb{R}_{>0}$, 
-	$m > 0$ eine reelle Zahl, 
-	$a \in C^1(\mathbb{R}, \mathfrak{K}(G))$, 
-	$\Phi_0, v_0 \in \mathfrak{E}_\mathbb{C}(G)$ Anfangsdaten 
-	und $\Phi \in C^1(\mathbb{R}, \mathfrak{E}_\mathbb{C}(G))$ 
-	eine Lösung der Klein-Gordon-Gleichung. \\
-	\\
-	Setze $\pi=\mathbb A_D\Phi'$. Dann gilt für die Hamilton-Funktion 
-	$H(\Phi, \pi)$ aus~\eqref{eq:kg_hamilton}:
+	Sei \(G\) ein metrisches Netz, \(m > 0\) eine reelle Zahl,
+	\(\Af \in C^1(\mathbb{R}, \mathfrak{K}(G))\) und
+	\(\Phi \in C^2(\mathbb{R}, \mathfrak{E}_\mathbb{C}(G))\) eine Lösung der
+	Klein-Gordon-Gleichung. Setze \(\pi=\mathbb A_D\Phi'\). Dann gilt für
+	die Hamilton-Funktion aus~\eqref{eq:kg_hamilton}
 	\begin{equation}\label{eq:kg_energieableitung}
-		\frac{\mathrm{d}}{\mathrm{d}t} H(\Phi(t), \pi(t), t) 
+		\frac{\mathrm{d}}{\mathrm{d}t} H(\Phi(t), \pi(t), t)
 		= \frac{\partial H}{\partial t}(\Phi(t), \pi(t), t).
 	\end{equation}
-	Insbesondere folgt daraus:
-	\[
-	\frac{\mathrm{d}}{\mathrm{d}t} H(\Phi(t), \pi(t)) = 0,
-	\]
-	falls das Potential $a(t)$ keine explizite Zeitabhängigkeit besitzt.
+	Insbesondere ist \(H(\Phi(t), \pi(t))\) zeitlich konstant, falls das
+	Potential \(\Af\) nicht von der Zeit abhängt.
 \end{corollary}
 \begin{proof}
-	Sei $t \in \mathbb{R}$. Dann gilt nach der Kettenregel:
-	\begin{align*}
-		\frac{\mathrm{d}}{\mathrm{d}t} H(\Phi(t), \pi(t), t)
-		&= 
-		\frac{\partial H}{\partial \Phi}\,\Phi'
-		+ \frac{\partial H}{\partial \overline{\Phi}}\,\overline{\Phi}'
-		+ \frac{\partial H}{\partial \pi}\,\pi'
-		+ \frac{\partial H}{\partial \overline{\pi}}\,\overline{\pi}'
-		+ \frac{\partial H}{\partial t}.
-	\end{align*}
-	\\
-	Verwenden wir nun die Hamiltonschen Bewegungsgleichungen
-	\[
-	\frac{1}{2}\,\Phi' = \frac{\partial H}{\partial \overline{\pi}},
-	\qquad
-	\frac{1}{2}\,\pi' = -\,\frac{\partial H}{\partial \overline{\Phi}},
-	\]
-	so folgt
-	\begin{align*}
-		\frac{\mathrm{d}}{\mathrm{d}t} H(\Phi(t), \pi(t), t)
-		&= 
-		-\,\frac{1}{2}\,\pi'\,\overline{\Phi}'
-		-\,\frac{1}{2}\,\overline{\pi}'\,\Phi'
-		+ \frac{1}{2}\,\Phi'\,\overline{\pi}'
-		+ \frac{1}{2}\,\overline{\Phi}'\,\pi'
-		+ \frac{\partial H}{\partial t}.
-	\end{align*}
-	\\
-	Die Kreuzterme heben sich gegenseitig auf, sodass schließlich
+	Sei \(t \in \mathbb{R}\). Nach der Kettenregel gilt, summiert über
+	alle Ecken,
 	\[
 	\frac{\mathrm{d}}{\mathrm{d}t} H(\Phi(t), \pi(t), t)
-	= \frac{\partial H}{\partial t}(\Phi(t), \pi(t), t)
+	=
+	\frac{\partial H}{\partial \Phi}\,\Phi'
+	+ \frac{\partial H}{\partial \overline{\Phi}}\,\overline{\Phi}'
+	+ \frac{\partial H}{\partial \pi}\,\pi'
+	+ \frac{\partial H}{\partial \overline{\pi}}\,\overline{\pi}'
+	+ \frac{\partial H}{\partial t}.
 	\]
-	gilt, was die Behauptung zeigt.
+	Da \(H\) reell ist, gilt
+	\(\partial H/\partial\Phi=\overline{\partial H/\partial\overline\Phi}\)
+	und ebenso für \(\pi\). Mit den Hamilton-Gleichungen
+	\[
+	\frac{\partial H}{\partial \overline{\pi}} = \frac{1}{2}\,\Phi',
+	\qquad
+	\frac{\partial H}{\partial \overline{\Phi}} = -\,\frac{1}{2}\,\pi'
+	\]
+	folgt
+	\[
+	\frac{\mathrm{d}}{\mathrm{d}t} H(\Phi(t), \pi(t), t)
+	=
+	-\,\frac{1}{2}\,\overline{\pi}'\,\Phi'
+	-\,\frac{1}{2}\,\pi'\,\overline{\Phi}'
+	+ \frac{1}{2}\,\overline{\Phi}'\,\pi'
+	+ \frac{1}{2}\,\Phi'\,\overline{\pi}'
+	+ \frac{\partial H}{\partial t}
+	= \frac{\partial H}{\partial t}.
+	\]
 \end{proof}
 \noindent
-Abschließend bemerken wir, dass sich die Klein-Gordon-Gleichung 
-in eine Schrödinger-Form umschreiben lässt. 
+\begin{remark}\label{rem:kg_leistung}
+	Die explizite Zeitabhängigkeit der Hamilton-Funktion lässt sich
+	berechnen. Sie steckt nur im Eichgradienten, denn nach
+	Definition~\ref{def:eich_lap} ist
+	\[
+	\bigl\langle\Phi,\Delta_\lambda^{\Af}\Phi\bigr\rangle_{\lambda\mathfrak E}
+	=\bigl\|\mathrm{grad}_\lambda^{\Af}\Phi\bigr\|^2_{\lambda\mathfrak K}
+	=\sum_{e\in E}r(e)\,r_D(e)\,\bigl|g(e)\bigr|^2
+	\]
+	mit
+	\[
+	g(e)=\frac{1}{r(e)}\Bigl(\Phi(p(e))-e^{i\Af(e)r(e)}\,\Phi(q(e))\Bigr).
+	\]
+	Es ist \(\partial_{\Af(e)}\,g(e)=-i\,e^{i\Af(e)r(e)}\,\Phi(q(e))\) und
+	daher
+	\begin{align*}
+		\partial_{\Af(e)}\bigl|g(e)\bigr|^2
+		&=2\,\Re\Bigl(\overline{g(e)}\;\partial_{\Af(e)}\,g(e)\Bigr)\\
+		&=\frac{2}{r(e)}\,\Im\Bigl(\overline{\Phi(p(e))}\,\Phi(q(e))\,
+		e^{i\Af(e)r(e)}\Bigr)
+		=-2\,\Jf(e),
+	\end{align*}
+	denn der Summand \(|\Phi(q(e))|^2\) ist reell. Mit der Kettenregel
+	folgt
+	\begin{align*}
+		\frac{\partial H}{\partial t}
+		&= -\sum_{e\in E}r(e)\,r_D(e)\,\Jf(e)\,\Af'(e)\\
+		&= -\langle \Jf,\Af'\rangle_{\lambda\mathfrak K}
+		= \langle \Jf,\Ef\rangle_{\lambda\mathfrak K},
+	\end{align*}
+	denn für \(\phi\equiv0\) ist \(\Ef=-\Af'\). Das ist das Gegenstück zur
+	Energiebilanz der Maxwell-Theorie. Die Energie, die das
+	elektromagnetische Feld an einen Strom \(\Jf\) abgibt, ist genau die
+	Energie, die das Klein-Gordon-Feld gewinnt.
+\end{remark}
+\noindent
+Abschließend bemerken wir, dass sich die Klein-Gordon-Gleichung in eine
+Schrödinger-Form umschreiben lässt.
 \begin{lemma}\label{lem:schroedingerform}
-	Sei $L$ eine positiv semidefinite lineare Abbildung auf $V = \mathbb{C}^n$ 
-	($n \geq 1$), $m > 0$ und $u \in C^2(\mathbb{R}, V)$ eine Lösung der Gleichung
+	Sei \(V\) ein endlichdimensionaler komplexer Hilbertraum, \(L\) ein
+	selbstadjungierter, positiv semidefiniter Operator auf \(V\), \(m > 0\)
+	und \(u \in C^2(\mathbb{R}, V)\) eine Lösung der Gleichung
 	\begin{equation}\label{eq:kg_abstrakt}
 		u'' + L u + m^2 u = 0.
 	\end{equation}
-	\\
-	Dann existiert ein selbstadjungierter linearer Operator $H$ auf $V \oplus V$, 
-	sodass
+	Dann existiert ein selbstadjungierter Operator \(K\) auf
+	\(V \oplus V\), sodass
 	\begin{equation}\label{eq:psi_def}
 		\psi = \begin{pmatrix}
 			u \\[4pt]
@@ -4410,285 +4471,343 @@ in eine Schrödinger-Form umschreiben lässt.
 	\end{equation}
 	eine Lösung der Schrödinger-Gleichung
 	\begin{equation}\label{eq:schroedinger}
-		i \partial_t \psi = H \psi
+		i \partial_t \psi = K \psi
 	\end{equation}
-	ist. \\
-	\\
-	Umgekehrt ist die erste Komponente einer Lösung 
-	$\psi \in C^2(\mathbb{R}, V) \times C^1(\mathbb{R}, V)$ 
-	der Gleichung~\eqref{eq:schroedinger} ebenfalls eine Lösung 
-	der Gleichung~\eqref{eq:kg_abstrakt}.
+	ist. Umgekehrt ist die erste Komponente einer Lösung
+	\(\psi \in C^2(\mathbb{R}, V) \times C^1(\mathbb{R}, V)\) der
+	Gleichung~\eqref{eq:schroedinger} eine Lösung der
+	Gleichung~\eqref{eq:kg_abstrakt}.
 \end{lemma}
 \begin{proof}
-	Sei $u\in C^2(\mathbb{R}, V)$ Lösung von \eqref{eq:kg_abstrakt}, dann starten wir mit 
-	\begin{align*}
-		u^{\prime \prime} + Lu + m^2u=
-		(L^\frac{1}{2} - i\frac{\partial}{\partial t})(L^\frac{1}{2} + i\frac{\partial}{\partial t})u + m^2 u=0\\
-		((L^\frac{1}{2} - i\frac{\partial}{\partial t})/m)((L^\frac{1}{2} + i\frac{\partial}{\partial t})/m)u + u=0
-	\end{align*}
-	Wir definieren nun $\phi = (L^\frac{1}{2} + i \frac{\partial}{\partial t})u/m$ und erhalten
-	\begin{equation*}
-		((L^\frac{1}{2} - i\frac{\partial}{\partial t})/m)\phi + u=0
-	\end{equation*}
-	Dies f\"uhrt zum Gleichungssystem
+	Sei \(u\in C^2(\mathbb{R}, V)\) eine Lösung von \eqref{eq:kg_abstrakt}.
+	Da \(L\) nicht von der Zeit abhängt, gilt
+	\[
+	u'' + Lu + m^2u
+	=\bigl(L^{1/2} - i\partial_t\bigr)\bigl(L^{1/2} + i\partial_t\bigr)u + m^2 u ,
+	\]
+	also
+	\[
+	\frac1m\bigl(L^{1/2} - i\partial_t\bigr)\,
+	\frac1m\bigl(L^{1/2} + i\partial_t\bigr)u + u=0 .
+	\]
+	Wir definieren
+	\(\chi = \frac1m\bigl(L^{1/2} + i \partial_t\bigr)u\) und erhalten
+	\(\frac1m\bigl(L^{1/2} - i\partial_t\bigr)\chi + u=0\). Zusammen mit der
+	Definition von \(\chi\) führt dies zum Gleichungssystem
 	\begin{align}
-		i \frac{\partial u}{\partial t} &= -L^\frac{1}{2}u + m\phi\label{eq:schroedinger_u}\\
-		i\frac{\partial\phi}{\partial t}&=L^\frac{1}{2}\phi + mu\label{eq:schroedinger_phi}
+		i \partial_t u &= -L^{1/2}u + m\chi, \label{eq:schroedinger_u}\\
+		i \partial_t \chi &= L^{1/2}\chi + m u. \label{eq:schroedinger_phi}
 	\end{align}
-	 Wir definieren weiters
-	 \begin{equation*}
-	 	H=\begin{pmatrix}
-	 		-L^\frac{1}{2} & m \\ 
-	 		m & L^\frac{1}{2}
-	 	\end{pmatrix}, \psi =\begin{pmatrix}
-	 	u \\ \phi
- 	\end{pmatrix}
-	 \end{equation*}
-	 und erhalten \eqref{eq:schroedinger}.
-	 \begin{equation}
-	 	i\frac{\partial\psi}{\partial t} = H\psi
-	 \end{equation}
- 	$H$ ist selbstadjungiert, da $m$ reel ist und $L$ positiv semidefinit ist.\\
- 	\\
- 	Sei umgekehrt $\psi =\begin{pmatrix} u \\ \phi\end{pmatrix}\in C^2(\mathbb{R},V)\times C^1(\mathbb{R},V)$ eine L\"osung von \eqref{eq:schroedinger}. Wenden wir zun\"achst  $(L^\frac{1}{2}-i \frac{\partial}{\partial t})/m$ auf \eqref{eq:schroedinger_u} an
- 	\begin{equation*}
- 		(L^\frac{1}{2}-i \frac{\partial}{\partial t})/m(i \frac{\partial u}{\partial t} + L^\frac{1}{2}u) = (L^\frac{1}{2}-i \frac{\partial}{\partial t})\phi
- 	\end{equation*}
- 	Anschlie\ss{}end verwenden wir \eqref{eq:schroedinger_phi} 
- 	\begin{equation*}
- 		L^\frac{1}{2}\phi - i\frac{\partial\phi}{\partial t} =-mu
- 	\end{equation*}
- 	und erhalten das gesuchte Resultat. 
- 	\begin{align*}
- 		(Lu+\frac{\partial^2u}{\partial t^2})/m &=-mu\\
- 		u^{\prime\prime} + Lu+m^2 u&= 0
- 	\end{align*}
-\end{proof}
-\begin{proposition}[Schrödinger-Form der Klein-Gordon-Gleichung]
-	Sei $G$ ein planeres metrisches Netz mit Metrik $r:E\to\mathbb{R}_{>0}$, $m>0$, $a\in\mathfrak{K}(G)$, 
-	$\Phi_0,v_0\in\mathfrak{E}_\mathbb{C}(G)$. \\
+	Mit
+	\[
+	K=\begin{pmatrix}
+		-L^{1/2} & m \\
+		m & L^{1/2}
+	\end{pmatrix},
+	\qquad
+	\psi =\begin{pmatrix}
+		u \\ \chi
+	\end{pmatrix}
+	\]
+	ist das genau \eqref{eq:schroedinger}. \(K\) ist selbstadjungiert, da
+	\(m\) reell und \(L^{1/2}\) selbstadjungiert ist.
 	\\
-	Dann existiert selbstadjungierter $H$ auf $\mathfrak{E}_\mathbb{C}(G)\oplus\mathfrak{E}_\mathbb{C}(G)$, sodass 
-	die Klein-Gordon-Gleichung mit Anfangsbedingungen
+	\\
+	Sei umgekehrt
+	\(\psi =\begin{pmatrix} u \\ \chi\end{pmatrix}\in C^2(\mathbb{R},V)\times C^1(\mathbb{R},V)\)
+	eine Lösung von \eqref{eq:schroedinger}. Nach
+	\eqref{eq:schroedinger_u} ist
+	\(\chi=\frac1m\bigl(L^{1/2}+i\partial_t\bigr)u\). Wenden wir
+	\(\frac1m\bigl(L^{1/2}-i \partial_t\bigr)\) darauf an und verwenden
+	\eqref{eq:schroedinger_phi} in der Form
+	\(\bigl(L^{1/2} - i\partial_t\bigr)\chi =-mu\), so erhalten wir
+	\[
+	\frac{1}{m^2}\bigl(Lu+u''\bigr)=\frac1m\bigl(L^{1/2}-i\partial_t\bigr)\chi=-u ,
+	\]
+	also \(u'' + Lu+m^2 u= 0\).
+\end{proof}
+\noindent
+Wegen
+\[
+K^2=\begin{pmatrix}
+	L+m^2 & 0\\
+	0 & L+m^2
+\end{pmatrix}
+\]
+hat \(K\) die Eigenwerte \(\pm\sqrt{\lambda+m^2}\), wobei \(\lambda\) die
+Eigenwerte von \(L\) durchläuft. Die Lösungen zerfallen also in Anteile
+positiver und negativer Frequenz.
+\begin{proposition}[Schrödinger-Form der Klein-Gordon-Gleichung]\label{prop:kg_schroedinger}
+	Sei \(G\) ein metrisches Netz, \(m>0\), \(\Af\in\mathfrak{K}(G)\) und
+	\(\Phi_0,v_0\in\mathfrak{E}_\mathbb{C}(G)\). Mit
+	\(L=\Delta_\lambda^{\Af}\) und
+	\[
+	K=\begin{pmatrix}
+		-L^{1/2} & m \\
+		m & L^{1/2}
+	\end{pmatrix},
+	\qquad
+	\psi_0=\begin{pmatrix}
+		\Phi_0\\[2pt]
+		\frac1m\bigl(L^{1/2}\Phi_0+i v_0\bigr)
+	\end{pmatrix}
+	\]
+	ist die Klein-Gordon-Gleichung mit Anfangsbedingungen
 	\begin{align}
-		\partial_t^2\Phi + \Delta_r^a\Phi + m^2 \Phi &= 0,\\
-		\Phi(0) &= \Phi_0, \quad \Phi'(0) = v_0,
+		\partial_t^2\Phi + \Delta_\lambda^{\Af}\Phi + m^2 \Phi &= 0,\\
+		\Phi(0) = \Phi_0, \quad \Phi'(0) &= v_0,
 	\end{align}
-	äquivalent ist zu
+	äquivalent zu
 	\begin{equation*}
-		i\partial_t\psi(t) = H\psi(t), \quad \psi(0) = \psi_0,
+		i\partial_t\psi(t) = K\psi(t), \quad \psi(0) = \psi_0 ,
 	\end{equation*}
-	wobei $\psi_0$ aus $\Phi_0,v_0$ via \eqref{eq:psi_def} konstruiert wird.
-	\\
-	Die Lösung ist normerhaltend: $\|\psi(t)\| = \|\psi_0\|$.
+	wobei \(\Phi\) die erste Komponente von \(\psi\) ist. Die Lösung ist
+	\(\psi(t)=e^{-iKt}\psi_0\), und sie ist normerhaltend bezüglich des
+	metrischen Skalarprodukts auf
+	\(\mathfrak{E}_\mathbb{C}(G)\oplus\mathfrak{E}_\mathbb{C}(G)\):
+	\(\|\psi(t)\| = \|\psi_0\|\).
 \end{proposition}
 \begin{proof}
-	Der lineare Operator $L = \Delta_r^a:\mathfrak{E}_\mathbb{C}(G)\to\mathfrak{E}_\mathbb{C}(G)$ 
-	ist positiv semidefinit bezüglich des metrischen Skalarprodukts.\\
+	Der Operator \(L = \Delta_\lambda^{\Af}\) ist selbstadjungiert und
+	positiv semidefinit bezüglich
+	\(\langle\cdot,\cdot\rangle_{\lambda\mathfrak E}\), denn
+	\(\langle\Phi,L\Phi\rangle_{\lambda\mathfrak E}
+	=\|\mathrm{grad}_\lambda^{\Af}\Phi\|_{\lambda\mathfrak K}^2\ge0\).
+	Daher können wir Hilfssatz~\ref{lem:schroedingerform} auf den
+	Hilbertraum
+	\(\bigl(\mathfrak{E}_\mathbb{C}(G),\langle\cdot,\cdot\rangle_{\lambda\mathfrak E}\bigr)\)
+	anwenden. Er liefert die Äquivalenz der beiden Gleichungen.
 	\\
-	Daher können wir Hilfsatz~\ref{lem:schroedingerform} anwenden und finden eine äquivalente Schrödinger-Form 
-	mit Lösung 
-	\begin{equation*}
-		\psi(t) = e^{-i H t}\psi_0,
-	\end{equation*} 
-	wobei $\psi_0$ aus den Anfangsdaten $\Phi_0,v_0$ via \eqref{eq:psi_def} konstruiert wird.
+	\\
+	Für die Anfangswerte ist \(\psi(0)=\psi_0\) nach \eqref{eq:psi_def}
+	gleichbedeutend mit \(\Phi(0)=\Phi_0\) und
+	\(\frac1m\bigl(L^{1/2}\Phi_0+i\Phi'(0)\bigr)=\frac1m\bigl(L^{1/2}\Phi_0+i v_0\bigr)\),
+	also mit \(\Phi'(0)=v_0\). Die Gleichung \(i\partial_t\psi=K\psi\) ist
+	eine lineare Differentialgleichung mit konstanten Koeffizienten, ihre
+	eindeutige Lösung ist \(\psi(t)=e^{-iKt}\psi_0\). Da \(K\)
+	selbstadjungiert ist, ist \(e^{-iKt}\) unitär, und die Norm bleibt
+	erhalten.
 \end{proof}
 \noindent
-Wegen der Selbstadjungiertheit von $H$ ist die Zeitentwicklung normerhaltend: $\|\psi(t)\| = \|\psi(0)\|$. 
+Die erhaltene Norm \(\|\psi\|\) ist trotz der Schrödinger-Form keine
+Wahrscheinlichkeit. Eine Wahrscheinlichkeit verlangt eine nichtnegative
+Dichte an den Ecken, die einer Kontinuitätsgleichung genügt. Die Norm
+leistet das nicht. Mit der Energie
+\(E=\frac12\bigl(\|\Phi'\|^2_{\lambda\mathfrak E}
++\langle\Phi,(L+m^2)\Phi\rangle_{\lambda\mathfrak E}\bigr)\) ist
+\[
+m^2\|\psi\|^2 = 2E - 2\,\Im\bigl\langle L^{1/2}\Phi,\Phi'\bigr\rangle_{\lambda\mathfrak E} .
+\]
+Der zweite Term enthält \(L^{1/2}\), einen Operator, der auch weit
+entfernte Ecken koppelt. Die Norm lässt sich daher nicht als Summe über
+die Ecken schreiben, deren Summanden nur vom Feld in der Nähe abhängen.
 \\
 \\
-Dies induziert eine nichtnegative Wahrscheinlichkeitsdichte 
-$$
-\rho = \overline{\psi}\psi, \quad \sum_{v\in V} \rho(v) = \text{konstant},
-$$
-mit zugehöriger Kontinuitätsgleichung.
+Die lokale Größe, die einer Kontinuitätsgleichung genügt, ist die
+Ladungsdichte \(\rho\) aus Satz~\ref{prop:kontinuitaet}, mit der
+erhaltenen Gesamtladung
+\[
+\sum_{x\in V}\mathbb A_D(x)\rho(x)=-\Im\langle\Phi,\Phi'\rangle_{\lambda\mathfrak E}.
+\]
+Sie kann aber beide Vorzeichen haben, wie die Ladungskonjugation zeigt.
+Eine Deutung von \(\Phi\) als Wellenfunktion eines einzelnen Teilchens
+ist daher nicht möglich. Die Teilchen treten erst nach der Quantisierung
+auf. Dort wird die Ladung zu einem Operator, dessen Eigenwerte die Zahl
+der Teilchen minus die Zahl der Antiteilchen zählen.
 \\
 \\
-Der Operator $H$ ist jedoch indefinit mit spektraler Symmetrie um $0$.
-\begin{proposition}
-	Sei $L$ eine positiv semidefinite lineare Abbildung in $V=\mathbb{C}^n$ ($n\geq 1$), und $m>0$, dann ist das Spektrum des selbstadjungierten lineare Operators
-	\begin{equation}
-		H=\begin{pmatrix}
-			-L^\frac{1}{2} & m \\ 
-			m & L^\frac{1}{2}
-		\end{pmatrix}
-	\end{equation} 
-	gegeben durch 
-		\begin{equation}
-		\sigma(H)= \{\pm\sqrt{\lambda+m^2}:\lambda\in \sigma(L)\}
-	\end{equation} 
+\noindent
+Der Operator \(K\) ist indefinit, und sein Spektrum ist symmetrisch
+um \(0\).
+\begin{proposition}\label{prop:spektrum_K}
+	Sei \(V\) ein endlichdimensionaler komplexer Hilbertraum, \(L\) ein
+	selbstadjungierter, positiv semidefiniter Operator auf \(V\) und
+	\(m>0\). Dann ist das Spektrum des selbstadjungierten Operators
+	\[
+	K=\begin{pmatrix}
+		-L^{1/2} & m \\
+		m & L^{1/2}
+	\end{pmatrix}
+	\]
+	auf \(V\oplus V\) gegeben durch
+	\[
+	\sigma(K)= \bigl\{\pm\sqrt{\lambda+m^2}:\lambda\in \sigma(L)\bigr\}.
+	\]
 \end{proposition}
 \begin{proof}
-	Sei $u\in V$ und $\omega\in \mathbb{R}_{\geq 0}$ sodass $Lu = \omega^2 u$. Des weiteren seien $a_\pm\in\mathbb{C}$ freie Parameter, die wir im Laufe der Konstruktion der Eigenvektoren 
-	\begin{equation*}
-		v_\pm=\begin{pmatrix}
-			u \\ a_\pm u
-		\end{pmatrix}
-	\end{equation*}
-	festlegen werden.\\
-	\\
-	Wenden wir die Matrix $H$ auf $v_\pm$ an und fordern, dass es sich beim Resultat um einen Eigenvektor handelt, was zu folgendem Gleichungssystem führt
+	Sei \(u\in V\setminus\{0\}\) und \(\omega\ge0\) mit
+	\(Lu = \omega^2 u\), also \(L^{1/2}u=\omega u\). Wir suchen
+	Eigenvektoren der Form
+	\[
+	v_\pm=\begin{pmatrix}
+		u \\ a_\pm u
+	\end{pmatrix},
+	\qquad a_\pm\in\mathbb{C},
+	\]
+	zu den Eigenwerten \(\mu_\pm=\pm\sqrt{\omega^2+m^2}\). Die Gleichung
+	\(Kv_\pm=\mu_\pm v_\pm\) ist gleichbedeutend mit
 	\begin{align*}
-		-\omega + a_\pm m &= \pm\sqrt{\omega^2 + m^2}\\
-		m + a_\pm\omega &= \pm\sqrt{\omega^2 + m^2}a_\pm
+		-\omega + a_\pm m &= \mu_\pm,\\
+		m + a_\pm\omega &= \mu_\pm\,a_\pm .
 	\end{align*}
-	Es gibt eine eindeutige Lösung
-	\begin{equation*}
-		a_\pm = \frac{m}{\pm\sqrt{\omega^2 + m^2}-\omega}
-	\end{equation*} 
-	Durch diese Konstruktion erhalten wir zu jedem Eigenvektor von $L$ zwei Eigenvektoren $v_\pm$ von $H$. Es gilt
-	\begin{equation*}
-		\langle v_-, v_+\rangle=0 
-	\end{equation*}
-	Im allgemeinen Fall gilt für zwei Eigenvektoren $u_1$, $u_2$ von $L$, falls sie orthogonal sind, dass die vier daraus nach obiger Konstruktion erzeugten Eigenvektoren von $H$ paarweise orthogonal sind. Dies gilt insbesondere auch falls $u_1$ und $u_2$ zum selben Eigenwert gehören.\\
+	Aus der zweiten Gleichung folgt
+	\[
+	a_\pm = \frac{m}{\mu_\pm-\omega},
+	\]
+	wobei der Nenner wegen \(m>0\) nicht verschwindet. Wegen
+	\((\mu_\pm-\omega)(\mu_\pm+\omega)=m^2\) ist dann auch die erste
+	Gleichung erfüllt. Zu jedem Eigenvektor von \(L\) erhalten wir so zwei
+	Eigenvektoren \(v_\pm\) von \(K\). Wegen \(a_+a_-=-1\) gilt
+	\(\langle v_-, v_+\rangle=\|u\|^2(1+a_-a_+)=0\).
 	\\
-	Da $L$ selbstadjungiert ist, erhalten wir eine vollständige Orthogonalbasis $(u_i)_{i=1}^n$ und durch obige Konstruktion erhalten wir ein Orthogonalsystem $(v_{i\pm})_{i=1}^n$ aus $2n$ Vektoren und damit eine Orthogonalbasis zu $V\times V$.
+	\\
+	Sind \(u_1\) und \(u_2\) orthogonale Eigenvektoren von \(L\), so sind
+	die vier daraus konstruierten Eigenvektoren von \(K\) paarweise
+	orthogonal, auch wenn \(u_1\) und \(u_2\) zum selben Eigenwert gehören.
+	Da \(L\) selbstadjungiert ist, gibt es eine Orthogonalbasis
+	\((u_i)_{i=1}^n\) aus Eigenvektoren von \(L\). Die Konstruktion liefert
+	ein Orthogonalsystem \((v_{i\pm})_{i=1}^n\) aus \(2n\) Eigenvektoren
+	von \(K\), also eine Orthogonalbasis von \(V\oplus V\). Damit hat \(K\)
+	genau die angegebenen Eigenwerte.
 \end{proof}
 \noindent
-Untersuchen wir als n\"achstes die Voraussetzung $m>0$ im Hilfssatz~\ref{lem:schroedingerform} wenn $L$ einen nicht trivialen Kern hat.
-Betrachte hierzu die Differentialgleichung \eqref{eq:kg_abstrakt} mit $m=0$
+Die Eigenwerte von \(K\) sind Frequenzen, keine Energien. Die Energie
+\(E\) einer klassischen Lösung ist stets nichtnegativ. Die negativen
+Frequenzen gehören, wie die Ladungskonjugation zeigt, zu Lösungen
+entgegengesetzter Ladung.
+\\
+\\
+Untersuchen wir als Nächstes die Voraussetzung \(m>0\) in
+Hilfssatz~\ref{lem:schroedingerform}, wenn \(L\) einen nichttrivialen Kern
+hat. Betrachte hierzu die Differentialgleichung \eqref{eq:kg_abstrakt}
+mit \(m=0\),
 \begin{equation}
-	u^{\prime \prime} + Lu =0
+	u'' + Lu =0 ,
 \end{equation}
-und transformiere sie in die analoge Differentialgleichung erster Ordnung
-\begin{equation}
+und transformiere sie mit \(\chi=u'\) in die Differentialgleichung erster
+Ordnung
+\begin{equation}\label{eq:kg_m0}
 	\begin{pmatrix}
-		u  \\ \phi 
-	\end{pmatrix}^\prime=
+		u  \\ \chi
+	\end{pmatrix}'=
+	B
 	\begin{pmatrix}
-		0 & \mathbb{I} \\ 
-		L & 0
-	\end{pmatrix}
-	\begin{pmatrix}
-		u  \\ \phi 
-	\end{pmatrix}
+		u  \\ \chi
+	\end{pmatrix},
+	\qquad
+	B=\begin{pmatrix}
+		0 & \mathbb{I} \\
+		-L & 0
+	\end{pmatrix}.
 \end{equation}
-Wir werden zeigen, dass es keine lineare Koordinatentransformation gibt, sodass es eine positive hermitsche Form gibt, die unter der Zeitentwicklung unver\"andert bleibt.
-\begin{proposition}
-	Sei $L$ eine positiv semidefinite lineare Abbildung in $V=\mathbb{C}^n$($n\geq 1$) mit nicht trivialem Kern, dann gibt es keine lineare Abbildung $J$ in $V\times V$ sodass
-	\begin{equation}
-		A=J^{-1}\begin{pmatrix}
-			0 & \mathbb{I} \\ 
-			L & 0
-		\end{pmatrix}J=J^{-1}BJ\label{eq:jaco}
-	\end{equation}
-	ein selbstadjungierter Operator bez\"uglich einer positiven hermitschen Form $Q$ ist.
+Wir zeigen, dass es dann keine positive hermitesche Form gibt, die unter
+der Zeitentwicklung unverändert bleibt. Insbesondere gibt es keine lineare
+Koordinatentransformation, die \eqref{eq:kg_m0} in eine
+Schrödinger-Gleichung mit selbstadjungiertem Operator überführt.
+\begin{proposition}\label{prop:kein_m0}
+	Sei \(V\) ein endlichdimensionaler komplexer Vektorraum und \(L\) eine
+	lineare Abbildung auf \(V\) mit nichttrivialem Kern. Dann gibt es
+	keine positiv definite hermitesche Form \(Q\) auf \(V\oplus V\), sodass
+	\(Q(\psi(t),\psi(t))\) für jede Lösung \(\psi\) von \eqref{eq:kg_m0}
+	zeitlich konstant ist.
 \end{proposition}
 \begin{proof}
-	Sei $Q$ eine positive hermitsche Form, dann gilt f\"ur $\phi$, $\psi\in V\times V$
-	\begin{align*}
-	\langle\phi, A\psi\rangle_Q &= \langle\phi, QA\psi\rangle = \langle A^\dagger Q\phi, \psi\rangle\\&=\langle QQ^{-1}A^\dagger Q\phi, \psi\rangle=\langle Q^{-1}A^\dagger Q\phi, Q\psi\rangle	\end{align*}
-Es folgt, dass $A$ bez\"uglich $Q$ genau dann selbstadjungiert ist wenn
-\begin{equation*}
-	Q^{-1}A^\dagger Q = A
-\end{equation*}
-Wir setzen \eqref{eq:jaco} in diesen Ausdruck ein und formen um
-\begin{align*}
-	QJ^{-1}BJ&=J^\dagger B^\dagger J^{\dagger-1}Q\\
-	Q^{\frac{1}{2}}J^{-1}BJQ^{-\frac{1}{2}}&=Q^{-\frac{1}{2}}J^\dagger B^\dagger J^{\dagger-1}Q^{\frac{1}{2}}\\
-	(JQ^{-\frac{1}{2}})^{-1}B(JQ^{-\frac{1}{2}})&=
-	(JQ^{-\frac{1}{2}})^\dagger B^\dagger(JQ^{-\frac{1}{2}})^{\dagger-1}
-\end{align*}
-Hiermit haben wir gezeigt, dass es ausreicht die Aussage f\"ur $Q=\mathbb{I}$ zu beweisen.\\
-\\
-Als n\"achstes zeigen wir, dass f\"ur jeden Eigenwert $\lambda$ von $B$ gilt, dass $\lambda^2$ Eigenwert von $L$ ist. Wir verwenden hierf\"ur das charakteristische Polynom.
-\begin{align*}
-	p_{B}(\omega)p_{B}(-\omega)&= \det(B-\omega)\det(B+\omega)=\det(B^2-\omega^2)\\
-	&=\det(\begin{pmatrix}
-		0 & \mathbb{I} \\ 
-		L & 0
-	\end{pmatrix}^2-\omega^2)=\det(\begin{pmatrix}
-	L & 0 \\ 
-	0 & L
-\end{pmatrix}-\omega^2)\\
-&= \det(L-\omega^2)^2=p_{L}(\omega^2)^2
-\end{align*}
-Betrachten wir die Faktorisierung $p_{B}(\omega)=a\prod_{i=1}^{2n}(\omega-x_i)$ und $p_{L}(\omega)=b\prod_{i=1}^n(\omega-y_i)$, wobei $(x_i)_{i=1}^{2n}$ und $(y_i)_{i=1}^n$ die Eigenwerte von $B$ respektive $L$ sind entsprechend ihrer algebraischen Vielfachheit sind.\\
-\\
-Durch Vergleich der linearen Faktoren
-\begin{align*}
-	p_{B}(\omega)p_{B}(-\omega)&=p_{L}(\omega^2)^2\\
-	a^2\prod_{i=1}^{2n}(\omega-x_i)^2 &= b^2\prod_{i=1}^n(\omega^2-y_i)^2\\
-	a^2\prod_{i=1}^{2n}(\omega-x_i)^2 &= b^2\prod_{i=1}^n((\omega-\sqrt{y_i})(\omega+\sqrt{y_i}))^2
-\end{align*}
-k\"onnen wir alle Eigenwerte von $B$ mit samt ihrer Vielfachheit mit Eigenwerten von $L$ identifizieren. Insbesondere ist die algebraische Vielfachheit des Eigenwerts Null von $B$ das Doppelte der algebraischen Vielfachheit des Eigenwerts Null von $L$.\\
-\\
-Es gilt aber f\"ur die geometrische Vielfachheit
-\begin{equation*}
-	\dim(\text{kern}(B))=\dim(\text{kern}(L))
-\end{equation*}
-Um dies zu sehen sei $v=\begin{pmatrix}
-	v_1  \\ v_2
-\end{pmatrix}\in\text{kern}(B)$ und durch Anwendung von $B$ sehen wir
-\begin{align*}
-	v_2 &= 0\\
-	Lv_1&= 0
-\end{align*}
-und k\"onnen den Kern von $B$ mit dem Kern von $L$ identifizieren.\\
-\\
-Die geometrische Vielfachheit ist damit echt kleiner als die algebraische Vielfachheit und somit gibt es keine \"Ahnlichkeitstransformation die $B$ in eine selbstadjungierte Matrix transformiert.
+	Sei \(u_0\in\ker L\) mit \(u_0\neq0\). Dann ist
+	\[
+	\psi(t)=\begin{pmatrix} t\,u_0 \\ u_0\end{pmatrix}
+	\]
+	eine Lösung von \eqref{eq:kg_m0}, denn \((t\,u_0)'=u_0\) und
+	\(u_0'=0=-L(t\,u_0)\). Angenommen, \(Q\) ist eine positiv definite
+	hermitesche Form mit \(Q(\psi(t),\psi(t))=Q(\psi(0),\psi(0))\) für alle
+	\(t\). Da alle Normen auf \(V\oplus V\) äquivalent sind, gibt es ein
+	\(c>0\) mit \(Q(\psi,\psi)\ge c\,\|\psi\|^2\) für eine beliebige feste
+	Norm. Dann wäre \(\|\psi(t)\|\) beschränkt. Es ist aber
+	\(\|\psi(t)\|\ge |t|\,\|u_0\|-\|u_0\|\to\infty\). Das ist ein
+	Widerspruch.
 \end{proof}
 \noindent
-Falls die Voraussetzung $m>0$ im Hilfssatz~\ref{lem:schroedingerform} nicht erfüllt ist und $L$ 
-einen nicht-trivialen Kern besitzt, existiert keine unter der Klein-Gordon- Zeitentwicklung 
-erhaltene Wahrscheinlichkeitsdichte. Dies ist im Fall der Klein-Gordon-Gleichung genau dann der Fall wenn (siehe \ref{rem:Eichgradient-Kern})
+Ohne Masse gibt es also, sobald \(L\) einen nichttrivialen Kern besitzt,
+nicht einmal eine erhaltene positive Norm. Die Nullmode wächst linear in
+der Zeit, da keine Rückstellkraft auf sie wirkt. Für den
+Eich-Laplace-Operator ist das nach Bemerkung~\ref{rem:Eichgradient-Kern}
+genau dann der Fall, wenn
 \begin{equation}
-	ar \in \operatorname{Bild}(\mathrm{grad}) + 2\pi n
+	\Af r \in \operatorname{Bild}(\mathrm{grad}) + 2\pi\,\mathbb{Z}^E .
 \end{equation}
-für $n\in\mathbb{Z}^E$.
 \iffalse
-Da die Definition einer Wahrscheinlichkeit in dem Fall unm\"oglich ist, gibt es keine M\"oglichkeit , dass die Assoziation mit einem Knoten(Ort) nicht m\"oglich ist.
+Da die Definition einer Wahrscheinlichkeit in dem Fall unm\"oglich ist,
+gibt es keine M\"oglichkeit , dass die Assoziation mit einem Knoten(Ort)
+nicht m\"oglich ist.
 \\
 \\
 Es gibt daher keine Ein-Photon Schr\"odingergleichung!
 \fi
+\noindent
+Damit sind die Quellen der Maxwell-Theorie bestimmt. Die Ladungsdichte
+\(\rho\) und die Stromdichte \(\Jf\) des Klein-Gordon-Feldes sind
+eichinvariant und erfüllen die Kontinuitätsgleichung
+\(\rho'+\mathrm{div}_\lambda\Jf=0\), also genau die Bedingung, unter der
+die Maxwell-Gleichungen aus Kapitel~\ref{kap:maxwell} mit Quellen
+widerspruchsfrei sind. 
+\\
+\\
+Außerdem gewinnt das Klein-Gordon-Feld nach
+Bemerkung~\ref{rem:kg_leistung} die Energie
+\(\langle\Jf,\Ef\rangle_{\lambda\mathfrak K}\) pro Zeit, und genau diese
+Energie verliert das elektromagnetische Feld nach der Energiebilanz der
+Maxwell-Theorie, wenn \(\Jf\) dort als Strom eingesetzt wird. Setzt man
+\(\rho\) und \(\Jf\) als Quellen in die Maxwell-Gleichungen ein, so
+erhält man ein gekoppeltes System mit erhaltener Gesamtenergie. Bevor wir
+dieses System in Kapitel~\ref{kap:qed} quantisieren, quantisieren wir im
+nächsten Abschnitt das Klein-Gordon-Feld in einem festen äußeren Feld
+\(\Af\).
 \newpage
 
 \section{Quantentheorie des Klein-Gordon-Feldes}
-Die Quantisierung der Klein-Gordon-Theorie erfolgt analog zur Quantisierung
-der Maxwell-Theorie. Zunächst definieren wir den zugehörigen Hilbertraum.
-
+Die Quantisierung der Klein-Gordon-Theorie erfolgt analog zur
+Quantisierung der Maxwell-Theorie. Zunächst definieren wir den
+zugehörigen Hilbertraum.
 \begin{definition}[Hilbertraum der Klein-Gordon-Theorie]
 	\label{def:KG-Hilbertraum}
-	Sei $G$ ein planares Netz. Der \textbf{Hilbertraum der quantisierten
-		Klein-Gordon-Theorie} ist der Raum der quadratintegrierbaren, komplexwertigen
-	Funktionen auf $\mathfrak{E}_{\mathbb C}(G)$:
+	Sei \(G\) ein Netz. Der \textbf{Hilbertraum der quantisierten
+		Klein-Gordon-Theorie} ist der Raum der quadratintegrierbaren,
+	komplexwertigen Funktionen auf \(\mathfrak{E}_{\mathbb C}(G)\):
 	\[
-	\mathfrak H_{KG}(G)
+	\mathfrak h_{\mathrm{KG}}(G)
 	=
 	L^2\bigl(\mathfrak E_{\mathbb C}(G),\mathbb C;\lambda\bigr),
 	\]
-	wobei $\lambda$ das Lebesgue-Maß auf $\mathfrak E_{\mathbb C}(G)$ bezeichnet.
-	\\
-	\\
-	Das Skalarprodukt ist gegeben durch
+	wobei \(\lambda\) das Lebesgue-Maß auf
+	\(\mathfrak E_{\mathbb C}(G)\cong\mathbb R^{2|V|}\) bezeichnet. Das
+	Skalarprodukt ist gegeben durch
 	\begin{equation}
 		\label{eq:KG-Hilbertraum-Skalarprodukt}
-		\langle \phi,\xi\rangle_{\mathfrak H_{KG}}
+		\langle \psi,\chi\rangle_{\mathfrak h_{\mathrm{KG}}}
 		=
 		\int_{\mathfrak E_{\mathbb C}(G)}
-		\overline{\phi(x)}\,\xi(x)\,d\lambda(x)
+		\overline{\psi(\Phi)}\,\chi(\Phi)\,d\lambda(\Phi)
 	\end{equation}
-	für alle $\phi,\xi\in\mathfrak H_{KG}(G)$.
+	für alle \(\psi,\chi\in\mathfrak h_{\mathrm{KG}}(G)\).
 \end{definition}
 \noindent
-Als Nächstes definieren wir die Feldoperatoren der Klein-Gordon-Theorie. 
-Eine Betrachtung der Hamilton-Funktion der Klein-Gordon-Theorie liefert dann, 
-analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
+Als Nächstes definieren wir die Feldoperatoren der
+Klein-Gordon-Theorie. Eine Betrachtung der Hamilton-Funktion der
+Klein-Gordon-Theorie liefert dann, analog zum elektromagnetischen Feld,
+die zugehörige Schrödinger-Gleichung.
 \begin{definition}[Feldoperatoren und Hamiltonoperator des Klein-Gordon-Feldes]
 	\label{def:KG-Feldoperatoren}
-	Sei $G$ ein planares metrisches Netz, $m>0$ eine reelle Zahl,
-	sowie $r:E\to\mathbb R_{>0}$ und $a\in\mathfrak K(G)$ Kantenfunktionen.
+	Sei \(G\) ein metrisches Netz, \(m>0\) eine reelle Zahl und
+	\(\Af\in\mathfrak K(G)\). Für
+	\(\Phi=\Phi_R+i\Phi_I\in\mathfrak E_{\mathbb C}(G)\) mit
+	\(\Phi_R,\Phi_I\in\mathfrak E(G)\) schreiben wir
+	\(\Phi_\sharp:=(\Phi_R,\Phi_I)\in\mathbb R^{2|V|}\), und für
+	Multiindizes \(\alpha=(\alpha_j)_{j\in V}\),
+	\(\beta=(\beta_j)_{j\in V}\in\mathbb N_0^V\) sei
+	\(\Phi_R^\alpha\Phi_I^\beta:=\prod_{j\in V}\Phi_R(j)^{\alpha_j}\Phi_I(j)^{\beta_j}\).
 	\\
 	\\
-	Für $\Phi=\Phi_R+i\Phi_I\in\mathfrak E_{\mathbb C}(G)$ mit
-	$\Phi_R,\Phi_I\in\mathfrak E(G)$ schreiben wir
-	$\Phi_\sharp:=(\Phi_R,\Phi_I)\in\mathbb R^{2|V|}$, und für Multiindizes
-	$\alpha=(\alpha_j)_{j\in V}$, $\beta=(\beta_j)_{j\in V}\in\mathbb N_0^V$ sei
-	$\Phi_R^\alpha\Phi_I^\beta:=\prod_{j\in V}\Phi_R(j)^{\alpha_j}\Phi_I(j)^{\beta_j}$.
-	\\
-	\\
-	Der \textbf{Hermite-Polynomraum des Klein-Gordon-Feldes} ist definiert als
+	Der \textbf{Hermite-Polynomraum des Klein-Gordon-Feldes} ist
+	definiert als
 	\begin{equation}
 		\mathfrak D_{\mathrm{KG}}
 		=
@@ -4697,7 +4816,7 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 		\;:\;
 		\alpha,\beta\in\mathbb N_0^V,\;M\in\mathcal M
 		\bigr\}
-		\subseteq\mathfrak H_{\mathrm{KG}}(G),
+		\subseteq\mathfrak h_{\mathrm{KG}}(G),
 		\label{eq:KG-Hermite-Raum}
 	\end{equation}
 	mit
@@ -4708,58 +4827,59 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 		e^{-\frac12\langle\Phi_\sharp,\,M\Phi_\sharp\rangle},
 		\label{eq:KG-Gauss}
 	\end{equation}
-	wobei $\mathcal M$ die Menge der reellen, symmetrischen, positiv definiten
-	$2|V|\times2|V|$-Matrizen bezeichnet.
-	Der Raum $\mathfrak D_{\mathrm{KG}}$ ist dicht in $\mathfrak H_{\mathrm{KG}}(G)$
-	(wie in Bemerkung~\ref{bem: rl_op}), invariant unter jeder invertierbaren linearen
-	Koordinatentransformation $\Phi\mapsto T\Phi$ (dabei geht $M$ in
-	$T^{\mathsf T}MT$ über) und unter Multiplikation mit Polynomen
-	sowie unter partiellen Ableitungen.\\
+	wobei \(\mathcal M\) die Menge der reellen, symmetrischen, positiv
+	definiten \(2|V|\times2|V|\)-Matrizen bezeichnet. Der Raum
+	\(\mathfrak D_{\mathrm{KG}}\) ist dicht in
+	\(\mathfrak h_{\mathrm{KG}}(G)\) (wie in
+	Bemerkung~\ref{bem:hermite_raum}), invariant unter jeder invertierbaren
+	linearen Koordinatentransformation \(\Phi\mapsto T\Phi\) (dabei geht
+	\(M\) in \(T^{\mathsf T}MT\) über) und unter Multiplikation mit
+	Polynomen sowie unter partiellen Ableitungen.
 	\\
-	Für jede Ecke $j\in V$ sind der Realteil
-	$\hat\Phi_R(j):\mathfrak D_{\mathrm{KG}}\to\mathfrak D_{\mathrm{KG}}$
+	\\
+	Für jede Ecke \(j\in V\) sind der Realteil
+	\(\hat\Phi_R(j):\mathfrak D_{\mathrm{KG}}\to\mathfrak D_{\mathrm{KG}}\)
 	und der Imaginärteil
-	$\hat\Phi_I(j):\mathfrak D_{\mathrm{KG}}\to\mathfrak D_{\mathrm{KG}}$
+	\(\hat\Phi_I(j):\mathfrak D_{\mathrm{KG}}\to\mathfrak D_{\mathrm{KG}}\)
 	des \textbf{Klein-Gordon-Feldoperators}
-	$\hat\Phi(j)=\hat\Phi_R(j)+i\hat\Phi_I(j)$
-	definiert durch
+	\(\hat\Phi(j)=\hat\Phi_R(j)+i\hat\Phi_I(j)\) definiert durch
 	\begin{align}
 		\hat\Phi_R(j):\psi
-		\longmapsto
-		\bigl(\Phi\mapsto\Phi_R(j)\psi(\Phi)\bigr),
+		&\longmapsto
+		\bigl(\Phi\mapsto\Phi_R(j)\,\psi(\Phi)\bigr),
 		\label{eq:KG-PhiR-op}\\
 		\hat\Phi_I(j):\psi
-		\longmapsto
-		\bigl(\Phi\mapsto\Phi_I(j)\psi(\Phi)\bigr),
+		&\longmapsto
+		\bigl(\Phi\mapsto\Phi_I(j)\,\psi(\Phi)\bigr),
 		\label{eq:KG-PhiI-op}
 	\end{align}
-	für alle $\psi\in\mathfrak D_{\mathrm{KG}}$.\\
-	\\
-	Analog sind die \textbf{kanonisch konjugierten Impulsoperatoren}
-	$\hat\pi_{\Phi_R}(j)$, $\hat\pi_{\Phi_I}(j)$ definiert durch
+	für alle \(\psi\in\mathfrak D_{\mathrm{KG}}\). Analog sind die
+	\textbf{kanonisch konjugierten Impulsoperatoren}
+	\(\hat\pi_{\Phi_R}(j)\), \(\hat\pi_{\Phi_I}(j)\) definiert durch
 	\begin{align}
 		\hat\pi_{\Phi_R}(j):\psi
-		\longmapsto
-		\bigl(\Phi\mapsto
-		-i\frac{\partial\psi}{\partial\Phi_R(j)}(\Phi)\bigr),
+		&\longmapsto
+		\Bigl(\Phi\mapsto
+		-i\frac{\partial\psi}{\partial\Phi_R(j)}(\Phi)\Bigr),
 		\label{eq:KG-piR-op}\\
 		\hat\pi_{\Phi_I}(j):\psi
-		\longmapsto
-		\bigl(\Phi\mapsto
-		-i\frac{\partial\psi}{\partial\Phi_I(j)}(\Phi)\bigr),
+		&\longmapsto
+		\Bigl(\Phi\mapsto
+		-i\frac{\partial\psi}{\partial\Phi_I(j)}(\Phi)\Bigr),
 		\label{eq:KG-piI-op}
 	\end{align}
-	für alle $\psi\in\mathfrak D_{\mathrm{KG}}$ und $j\in V$.
-	Wir schreiben kurz $\hat\pi_\Phi(j):=\hat\pi_{\Phi_R}(j)+i\hat\pi_{\Phi_I}(j)$;
-	im Folgenden treten nur $\hat\pi_{\Phi_R}(j)^2$ und $\hat\pi_{\Phi_I}(j)^2$ auf.\\
+	für alle \(\psi\in\mathfrak D_{\mathrm{KG}}\) und \(j\in V\). Wir
+	schreiben kurz
+	\(\hat\pi_\Phi(j):=\hat\pi_{\Phi_R}(j)+i\hat\pi_{\Phi_I}(j)\). Im
+	Folgenden treten nur \(\hat\pi_{\Phi_R}(j)^2\) und
+	\(\hat\pi_{\Phi_I}(j)^2\) auf. Die Operatoren \(\hat\Phi_R(j)\) und
+	\(\hat\Phi_I(j)\) sind Multiplikationsoperatoren, während
+	\(\hat\pi_{\Phi_R}(j)\) und \(\hat\pi_{\Phi_I}(j)\) als partielle
+	Ableitungen nach den Feldkomponenten wirken.
 	\\
-	Die Operatoren $\hat\Phi_R(j)$ und $\hat\Phi_I(j)$ sind
-	Multiplikationsoperatoren, während $\hat\pi_{\Phi_R}(j)$ und
-	$\hat\pi_{\Phi_I}(j)$ als partielle Ableitungen nach den
-	Feldkomponenten wirken.\\
 	\\
 	Der \textbf{Hamiltonoperator des Klein-Gordon-Feldes}
-	$\hat H_{\mathrm{KG}}:\mathfrak D_{\mathrm{KG}}\to\mathfrak D_{\mathrm{KG}}$
+	\(\hat H_{\mathrm{KG}}:\mathfrak D_{\mathrm{KG}}\to\mathfrak D_{\mathrm{KG}}\)
 	ist definiert durch
 	\begin{equation}
 		\hat H_{\mathrm{KG}}
@@ -4769,34 +4889,41 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 		\sum_{x\in V}
 		\frac{\hat\pi_{\Phi_R}(x)^2+\hat\pi_{\Phi_I}(x)^2}{\mathbb A_D(x)}
 		+
-		\left\langle
+		\bigl\langle
 		\hat\Phi,
-		(\Delta_r^a+m^2)\hat\Phi
-		\right\rangle_{\lambda\mathfrak E}
+		(\Delta_\lambda^{\Af}+m^2)\hat\Phi
+		\bigr\rangle_{\lambda\mathfrak E}
 		\right).
 		\label{eq:KG-Hamilton}
 	\end{equation}
 	Hierbei wird das Skalarprodukt
-	$\langle\cdot,\cdot\rangle_{\lambda\mathfrak E}$
-	komponentenweise auf $\mathfrak E_{\mathbb C}(G)$ verstanden, d.\,h.
+	\(\langle\cdot,\cdot\rangle_{\lambda\mathfrak E}\) komponentenweise
+	verstanden, das heißt
 	\[
-	\left\langle
+	\bigl\langle
 	\hat\Phi,
-	(\Delta_r^a+m^2)\hat\Phi
-	\right\rangle_{\lambda\mathfrak E}
+	(\Delta_\lambda^{\Af}+m^2)\hat\Phi
+	\bigr\rangle_{\lambda\mathfrak E}
 	=
 	\sum_{x\in V}\mathbb{A}_D(x)\,
 	\overline{\hat\Phi(x)}\,
-	\bigl((\Delta_r^a+m^2)\hat\Phi\bigr)(x),
+	\bigl((\Delta_\lambda^{\Af}+m^2)\hat\Phi\bigr)(x),
 	\]
-	wobei $\overline{\hat\Phi(x)}:=\hat\Phi_R(x)-i\hat\Phi_I(x)$.
-	Da $\hat H_{\mathrm{KG}}$ aus Multiplikation mit Polynomen vom Grad $\le2$ und
-	zweiten Ableitungen besteht, bildet er $\mathfrak D_{\mathrm{KG}}$ in sich ab.\\
+	wobei \(\overline{\hat\Phi(x)}:=\hat\Phi_R(x)-i\hat\Phi_I(x)\). Das
+	ist die Multiplikation mit der Funktion
+	\(\Phi\mapsto\langle\Phi,(\Delta_\lambda^{\Af}+m^2)\Phi\rangle_{\lambda\mathfrak E}\),
+	und diese ist reell, da \(\Delta_\lambda^{\Af}\) bezüglich
+	\(\langle\cdot,\cdot\rangle_{\lambda\mathfrak E}\) selbstadjungiert ist.
+	Da \(\hat H_{\mathrm{KG}}\) aus Multiplikation mit Polynomen vom
+	Grad \(\le2\) und zweiten Ableitungen besteht, bildet er
+	\(\mathfrak D_{\mathrm{KG}}\) in sich ab und ist dort symmetrisch.
 	\\
-	Sei $\psi_0\in\mathfrak D_{\mathrm{KG}}$ gegeben. Eine stetig differenzierbare
-	Abbildung $\psi:\mathbb R\to\mathfrak D_{\mathrm{KG}}\subseteq\mathfrak H_{\mathrm{KG}}(G)$
-	heißt \textbf{Lösung der Schrödinger-Gleichung des Klein-Gordon-Feldes},
-	wenn sie die Gleichung
+	\\
+	Sei \(\psi_0\in\mathfrak D_{\mathrm{KG}}\) gegeben. Eine stetig
+	differenzierbare Abbildung
+	\(\psi:\mathbb R\to\mathfrak D_{\mathrm{KG}}\subseteq\mathfrak h_{\mathrm{KG}}(G)\)
+	heißt \textbf{Lösung der Schrödinger-Gleichung des
+		Klein-Gordon-Feldes}, wenn sie die Gleichung
 	\begin{equation}
 		i\frac{\mathrm d}{\mathrm dt}\psi(t)
 		=
@@ -4811,476 +4938,377 @@ analog zum elektromagnetischen Feld, die zugehörige Schrödinger-Gleichung.
 	\end{equation}
 	erfüllt.
 \end{definition}
+\noindent
+Um den Hamiltonoperator zu diagonalisieren, wählen wir eine Basis aus Eigenvektoren. Da \(\Delta_\lambda^{\Af}\) bezüglich
+\(\langle\cdot,\cdot\rangle_{\lambda\mathfrak E}\) selbstadjungiert und
+positiv semidefinit ist, gibt es eine bezüglich
+\(\langle\cdot,\cdot\rangle_{\lambda\mathfrak E}\) orthonormale Basis
+\((f_x)_{x=1}^{|V|}\) von \(\mathfrak E_{\mathbb C}(G)\) mit
+\[
+\Delta_\lambda^{\Af}f_x=\omega_x^2 f_x,\qquad \omega_x\ge0 .
+\]
+Wir nennen sie eine \textbf{Modenbasis} des Klein-Gordon-Feldes und
+\(Z(x):=\langle f_x,\Phi\rangle_{\lambda\mathfrak E}\) die
+\textbf{Modenkoordinaten} von \(\Phi\). Die Abbildung
+\(T:\Phi\mapsto Z\) ist komplex-linear und eine Isometrie von
+\(\bigl(\mathfrak E_{\mathbb C}(G),\langle\cdot,\cdot\rangle_{\lambda\mathfrak E}\bigr)\)
+nach \(\mathbb C^{|V|}\) mit dem Standardskalarprodukt. Als Matrix
+geschrieben heißt das \(T^\dagger T=\mathbb A_D\).
 \begin{theorem}\label{thm:KG-Hamilton-Spektral}
-	Sei $G$ ein planares metrisches Netz mit Metrik
-	$r:E\to\mathbb R_{>0}$, dualer Metrik
-	$r_D:E\to\mathbb R_{>0}$, Flächenfunktion
-	$\mathbb A:F\to\mathbb R_{>0}$ und dualer Flächenfunktion
-	$\mathbb A_D:V\to\mathbb R_{>0}$.
-	Sei weiterhin $a\in\mathfrak K(G)$ eine Kantenfunktion und
-	$m>0$ eine reelle Zahl.
-	\\
-	\\
-	Dann existiert eine unitäre Abbildung
+	Sei \(G\) ein metrisches Netz, \(\Af\in\mathfrak K(G)\), \(m>0\) eine
+	reelle Zahl und \((f_x)\) eine Modenbasis mit
+	\(\Delta_\lambda^{\Af}f_x=\omega_x^2f_x\). Sei
+	\(\Omega_x:=\sqrt{m^2+\omega_x^2}\). Dann ist
 	\[
-	\hat U:\mathfrak H_{\mathrm{KG}}(G)\to\mathfrak H_{\mathrm{KG}}(G)
+	\widehat U:\mathfrak h_{\mathrm{KG}}(G)\to\mathfrak h_{\mathrm{KG}}(G),
+	\qquad
+	\widehat U(\psi)(\Phi):=c\,\psi(T\Phi),
+	\qquad
+	c:=\prod_{x\in V}\mathbb A_D(x)^{1/2},
 	\]
-	und nichtnegative Frequenzen
-	\[
-	(\omega_j)_{x\in V} \subset\mathbb R_{\ge0},
-	\]
-	sodass für den Hamiltonoperator
-	$\hat H_{\mathrm{KG}}$ des Klein-Gordon-Feldes aus
-	Gleichung~\eqref{eq:KG-Hamilton} gilt:
+	unitär mit \(\widehat U(\mathfrak D_{\mathrm{KG}})=\mathfrak D_{\mathrm{KG}}\),
+	und auf \(\mathfrak D_{\mathrm{KG}}\) gilt
 	\begin{equation}\label{eq:KG-Hamilton-diagonal}
-		\hat U^\dagger\hat H_{\mathrm{KG}}\hat U
+		\widehat U^\dagger\hat H_{\mathrm{KG}}\widehat U
 		=
-		\sum_{x\in V}\hat h_x.
-	\end{equation}
-	Dabei sind die eindimensionalen Modenoperatoren $\hat h_x$ gegeben durch
-	\begin{equation}\label{eq:KG-hj-Wirtinger}
+		\sum_{x=1}^{|V|}\hat h_x,
+		\qquad
 		\hat h_x
 		=
-		-2\frac{\partial^2}{\partial z_x\partial\overline z_x}
+		-2\frac{\partial^2}{\partial Z(x)\,\partial\overline{Z(x)}}
 		+
-		\frac12\bigl(m^2+\omega_x^2\bigr)z_x\overline z_x.
+		\frac12\,\Omega_x^2\,\overline{Z(x)}Z(x).
 	\end{equation}
+	Jedes \(\hat h_x\) ist ein zweidimensionaler harmonischer Oszillator
+	der Frequenz \(\Omega_x\) in der Koordinate \(Z(x)\in\mathbb C\).
 \end{theorem}
 \begin{proof}
 	Wir zerlegen den Hamiltonoperator in einen kinetischen und einen
-	Potentialterm:
-	\begin{equation*}
-		\hat H_{\mathrm{KG}}=\hat T+\hat V,
-	\end{equation*}
-	wobei
+	Potentialterm, \(\hat H_{\mathrm{KG}}=\hat T+\hat V\), mit
 	\begin{align*}
 		\hat T
 		&=
 		-\frac12\sum_{x\in V}
-		\frac{1}{A_D(x)}
+		\frac{1}{\mathbb A_D(x)}
 		\left(
 		\frac{\partial^2}{\partial\Phi_R(x)^2}
 		+
 		\frac{\partial^2}{\partial\Phi_I(x)^2}
 		\right)
-		\\
-		&=
+		=
 		-2\sum_{x\in V}
-		\frac{1}{A_D(x)}
-		\frac{\partial^2}{\partial\overline{\Phi(x)}\partial\Phi(x)},
+		\frac{1}{\mathbb A_D(x)}
+		\frac{\partial^2}{\partial\overline{\Phi(x)}\,\partial\Phi(x)},
 		\\
 		\hat V
 		&=
 		\frac12
-		\left\langle
+		\bigl\langle
 		\hat\Phi,\,
-		(\Delta_r^a+m^2)\hat\Phi
-		\right\rangle_{\lambda\mathfrak E}.
+		(\Delta_\lambda^{\Af}+m^2)\hat\Phi
+		\bigr\rangle_{\lambda\mathfrak E}.
 	\end{align*}
-	Wie im Fall der Maxwell Theorie wenden wir eine lineare Skalierung 
+	Wir drücken beide Terme in den Modenkoordinaten \(Z=T\Phi\) aus. Sei
+	\(\psi\in\mathfrak D_{\mathrm{KG}}\). Da \(T\) komplex-linear ist,
+	gilt nach der Kettenregel des Wirtinger-Kalküls
 	\[
-	S:=\sqrt{A_D}.
-	\]
- ein und führen neue komplexe Feldkoordinaten ein durch
-	\[
-	\widetilde\Phi:=\sqrt{A_D}\Phi.
-	\]
-	Dann gilt
-	\[
-	\frac{\partial}{\partial\Phi(x)}
-	=
-	\sqrt{A_D}(x)\,
-	\frac{\partial}{\partial\widetilde\Phi(x)},
+	\frac{\partial}{\partial\Phi(x)}\psi(T\Phi)
+	=\sum_{z\in V}T_{z,x}\,\frac{\partial\psi}{\partial Z(z)}(T\Phi),
 	\qquad
-	\frac{\partial}{\partial\overline{\Phi(x)}}
-	=
-	\sqrt{A_D}(x)\,
-	\frac{\partial}{\partial\overline{\widetilde\Phi(x)}}.
+	\frac{\partial}{\partial\overline{\Phi(x)}}\psi(T\Phi)
+	=\sum_{y\in V}\overline{T_{y,x}}\,
+	\frac{\partial\psi}{\partial\overline{Z(y)}}(T\Phi),
 	\]
-	Einsetzen in den kinetischen Term ergibt
-	\begin{align*}
-		\hat T
-		&=
-		-\frac12\sum_{x\in V}
-		\frac{1}{A_D}
-		\left(
-		A_D
-		\frac{\partial^2}{\partial\widetilde\Phi_R(x)^2}
-		+
-		A_D
-		\frac{\partial^2}{\partial\widetilde\Phi_I(x)^2}
-		\right)
-		\\
-		&=
-		-\frac12\sum_{x\in V}
-		\left(
-		\frac{\partial^2}{\partial\widetilde\Phi_R(x)^2}
-		+
-		\frac{\partial^2}{\partial\widetilde\Phi_I(x)^2}
-		\right)
-		\\
-		&=
-		-2\sum_{x\in V}
-		\frac{\partial^2}
-		{\partial\overline{\widetilde\Phi(x)}\partial\widetilde\Phi(x)}.
-	\end{align*}
-	Der kinetische Term ist in den Koordinaten \(\widetilde\Phi\) also
-	metrikfrei.\\
-	\\
-	Für den Potentialterm gilt
-	\begin{align*}
-		\hat V
-		&=
-		\frac12
-		\left\langle
-		\Phi,\,
-		(\Delta_r^a+m^2)\Phi
-		\right\rangle_{\lambda\mathfrak E}
-		\\
-		&=
-		\frac12
-		\left\langle
-		S^{-1}\widetilde\Phi,\,
-		S^2(\Delta_r^a+m^2)S^{-1}\widetilde\Phi
-		\right\rangle_{\mathfrak E}
-		\\
-		&=
-		\frac12
-		\left\langle
-		\widetilde\Phi,\,
-		S(\Delta_r^a+m^2)S^{-1}\widetilde\Phi
-		\right\rangle_{\mathfrak E}.
-	\end{align*}
-	Der Operator
-	\[
-	L:=S^2(\Delta_r^a+m^2)
-	\]
-	ist bezüglich des ungewichteten Skalarprodukts
-	\(\langle\cdot,\cdot\rangle_{\mathfrak E}\)
-	selbstadjungiert. Da \(m>0\) ist und \(\Delta_r^a\) positiv
-	semidefinit ist, ist \(L\) positiv definit. Daher ist auch
-	\[
-	\widetilde L:=S(\Delta_r^a+m^2)S^{-1}
-	\]
-	bezüglich des ungewichteten Skalarprodukts
-	\(\langle\cdot,\cdot\rangle_{\mathfrak E}\)
-	selbstadjungiert und positiv definit.
-	\\
-	\\
-	Nach dem Spektralsatz existieren eine unitäre Matrix
-	\(U\in\mathbb C^{V\times V}\) und positive Zahlen
-	\(\lambda_1,\dots,\lambda_{|V|}>0\), sodass
-	\[
-	\widetilde L=U^\dagger D U,
-	\qquad
-	D=\operatorname{diag}(\lambda_1,\dots,\lambda_{|V|}).
-	\]
-	Wir definieren daher die weiteren Koordinaten
-	\[
-	Z:=U\widetilde\Phi.
-	\]
-	Als Nächstes zeigen wir, dass der kinetische Term unter dieser
-	unitären Koordinatentransformation invariant bleibt. Sei
-	\(\phi\in\mathfrak D_{\mathrm{KG}}\). Nach der Kettenregel des
-	Wirtinger-Kalküls gilt
+	und daher
 	\begin{align*}
 		\sum_{x\in V}
-		\frac{\partial}{\partial\overline{\widetilde\Phi(x)}}
-		\frac{\partial}{\partial\widetilde\Phi(x)}
-		\phi(U\widetilde\Phi)
-		&=
-		\sum_{x\in V}
-		\frac{\partial}{\partial\overline{\widetilde\Phi(x)}}
-		\left(
-		\sum_{y\in V}
-		U_{y,x}
-		\frac{\partial\phi}{\partial Z(y)}
-		\right)(U\widetilde\Phi)
-		\\
-		&=
-		\sum_{x\in V}
-		\left(
-		\sum_{y\in V}\sum_{z\in V}
-		\overline{U_{y,x}}U_{z,x}
-		\frac{\partial^2\phi}
-		{\partial\overline{Z(y)}\partial Z(z)}
-		\right)(U\widetilde\Phi)
-		\\
+		\frac{1}{\mathbb A_D(x)}
+		\frac{\partial^2}{\partial\overline{\Phi(x)}\,\partial\Phi(x)}
+		\psi(T\Phi)
 		&=
 		\sum_{y\in V}\sum_{z\in V}
-		\left(
+		\Bigl(
 		\sum_{x\in V}
-		\overline{U_{y,x}}U_{z,x}
-		\right)
-		\frac{\partial^2\phi}
-		{\partial\overline{Z(y)}\partial Z(z)}
-		(U\widetilde\Phi)
+		T_{z,x}\,\mathbb A_D(x)^{-1}\,\overline{T_{y,x}}
+		\Bigr)
+		\frac{\partial^2\psi}
+		{\partial\overline{Z(y)}\,\partial Z(z)}
+		(T\Phi)
 		\\
 		&=
 		\sum_{y\in V}
-		\frac{\partial^2\phi}
-		{\partial\overline{Z(y)}\partial Z(y)}
-		(U\widetilde\Phi).
+		\frac{\partial^2\psi}
+		{\partial\overline{Z(y)}\,\partial Z(y)}
+		(T\Phi).
 	\end{align*}
-	Im vorletzten Schritt wurde die Unitarität von \(U\),
-	\[
-	\sum_{x\in V}\overline{U_{y,x}}U_{z,x}=\delta_{y,z},
-	\]
-	verwendet. Somit gilt
+	Im letzten Schritt wurde
+	\(\bigl(T\,\mathbb A_D^{-1}T^\dagger\bigr)_{z,y}=\delta_{z,y}\)
+	verwendet. Das folgt aus \(T^\dagger T=\mathbb A_D\), da \(T\)
+	invertierbar ist. Somit ist
 	\[
 	\hat T
 	=
 	-2\sum_{x\in V}
 	\frac{\partial^2}
-	{\partial\overline{Z(x)}\partial Z(x)}.
+	{\partial\overline{Z(x)}\,\partial Z(x)} .
 	\]
-	Für den Potentialterm erhalten wir
-	\begin{align*}
-		\hat V
-		&=
-		\frac12
-		\left\langle
-		\widetilde\Phi,\,
-		\widetilde L\widetilde\Phi
-		\right\rangle_{\mathfrak E}
-		\\
-		&=
-		\frac12
-		\left\langle
-		U^\dagger Z,\,
-		\widetilde LU^\dagger Z
-		\right\rangle_{\mathbb{C}^V}
-		\\
-		&=
-		\frac12
-		\left\langle
-		Z,\,
-		U\widetilde LU^\dagger Z
-		\right\rangle_{\mathbb{C}^V}
-		\\
-		&=
-		\frac12
-		\sum_{x\in V}
-		\lambda_x\overline{Z(x)}Z(x).
-	\end{align*}
-	Es bleibt die entsprechende unitäre Transformation auf dem Hilbertraum zu
-	definieren. Die Gesamtabbildung der Feldkoordinaten ist $T:=US$. Als reell-lineare
-	Abbildung auf $\mathfrak E_{\mathbb C}(G)\cong\mathbb R^{2|V|}$ gilt
+	Für den Potentialterm schreiben wir \(\Phi=\sum_x Z(x)f_x\). Da die
+	\(f_x\) orthonormale Eigenvektoren sind, folgt
+	\[
+	\hat V
+	=
+	\frac12
+	\sum_{x\in V}
+	\bigl(m^2+\omega_x^2\bigr)\overline{Z(x)}Z(x)
+	=
+	\frac12
+	\sum_{x\in V}
+	\Omega_x^2\,\overline{Z(x)}Z(x).
+	\]
+	Es bleibt die Unitarität von \(\widehat U\) zu zeigen. Als
+	reell-lineare Abbildung auf
+	\(\mathfrak E_{\mathbb C}(G)\cong\mathbb R^{2|V|}\) gilt
 	\[
 	|\det\nolimits_{\mathbb R}T| = |\det\nolimits_{\mathbb C}T|^2
-	= \bigl(|\det U|\det S\bigr)^2=\det(S)^2 .
+	= \det\bigl(T^\dagger T\bigr)=\prod_{x\in V}\mathbb A_D(x)=c^2 .
 	\]
-	Wir definieren daher
-	\begin{equation}
-		\widehat U(\psi)(\Phi):=\det(S)\,\psi(T\Phi),\qquad \psi\in\mathfrak H_{\mathrm{KG}}(G).
-	\end{equation}
 	Mit dem Transformationssatz folgt
 	\begin{align*}
-		\|\widehat U\psi\|_{\mathfrak H_{KG}}^2
-		&=\det(S)^2\int_{\mathfrak E_{\mathbb C}(G)}|\psi(T\Phi)|^2\,d\lambda(\Phi)\\
-		&=\det(S)^2\det(S)^{-2}\int_{\mathfrak E_{\mathbb C}(G)}|\psi(\xi)|^2\,d\lambda(\xi)
-		=\|\psi\|_{\mathfrak H_{KG}}^2 .
+		\|\widehat U\psi\|_{\mathfrak h_{\mathrm{KG}}}^2
+		&=c^2\int_{\mathfrak E_{\mathbb C}(G)}|\psi(T\Phi)|^2\,d\lambda(\Phi)\\
+		&=c^2\,c^{-2}\int_{\mathbb C^{|V|}}|\psi(Z)|^2\,d\lambda(Z)
+		=\|\psi\|_{\mathfrak h_{\mathrm{KG}}}^2 .
 	\end{align*}
-	Also ist $\widehat U$ unitär, und seine Adjungierte ist
-	\begin{equation}
-		\widehat U^\dagger(\psi)(\xi)=\det(S)^{-1}\,\psi(T^{-1}\xi).
-	\end{equation}
-	Da $\widehat U\psi=\det(S)\,\psi\circ T$ ist und $Z=T\Phi$ gilt, ist
-	$\widehat U^\dagger\hat H_{\mathrm{KG}}\widehat U$ der Hamiltonoperator in den
-	Koordinaten $Z$, also
-	\begin{equation}\label{eq:KG-Hamilton-Zerlegung}
-		\widehat U^\dagger\hat H_{\mathrm{KG}}\widehat U=\sum_{x\in V}\hat h_x,\qquad
-		\hat h_x=-2\frac{\partial^2}{\partial\overline{Z(x)}\,\partial Z(x)}
-		+\frac{\lambda_x}{2}\overline{Z(x)}Z(x).
-	\end{equation}
-	Wegen $\widetilde L=S\Delta_r^aS^{-1}+m^2$ und
-	$S\Delta_r^aS^{-1}=S^{-1}(\mathbb A_D\Delta_r^a)S^{-1}\ge0$ gilt $\lambda_x\ge m^2$.
-	Wir setzen $\omega_x:=\sqrt{\lambda_x-m^2}\ge0$, also $\lambda_x=m^2+\omega_x^2$, und erhalten
-	\begin{equation}
-		\hat h_x=-2\frac{\partial^2}{\partial\overline{Z(x)}\,\partial Z(x)}
-		+\frac12\bigl(m^2+\omega_x^2\bigr)\overline{Z(x)}Z(x).
-	\end{equation}
-	Dies beweist die behauptete Zerlegung.
+	Also ist \(\widehat U\) unitär mit der Adjungierten
+	\(\widehat U^\dagger(\psi)(Z)=c^{-1}\,\psi(T^{-1}Z)\). Da
+	\(\mathfrak D_{\mathrm{KG}}\) unter invertierbaren linearen
+	Koordinatentransformationen invariant ist, gilt
+	\(\widehat U(\mathfrak D_{\mathrm{KG}})=\mathfrak D_{\mathrm{KG}}\). Da
+	\(\widehat U\psi=c\,\psi\circ T\) ist, ist
+	\(\widehat U^\dagger\hat H_{\mathrm{KG}}\widehat U\) der
+	Hamiltonoperator in den Koordinaten \(Z\). Mit den beiden Rechnungen
+	oben ist das \eqref{eq:KG-Hamilton-diagonal}.
 \end{proof}
 \noindent
-Die wichtigste lokal erhaltene Größe der Klein-Gordon-Theorie neben der Gesamtenergie $H$ ist die Ladung $q = \Im(\overline{\Phi}\,\Phi')$. 
-\\
-\\
-Durch den Zusammenhang $\pi = \Phi'$ und eine direkte Umformung gilt:
+\noindent
+Neben der Energie ist die Ladung die wichtigste Erhaltungsgröße der
+Klein-Gordon-Theorie, und sie ist sogar lokal erhalten. Wir drücken sie
+durch die kanonischen Variablen aus. Mit \(\pi=\mathbb A_D\Phi'\) ist die
+Ladung in der dualen Zelle um \(x\)
 \begin{align}
-	q &= \frac{\Phi\,\overline{\pi} - \overline{\Phi}\,\pi}{2i} \nonumber\\
-	&= \frac{(\Phi_R + i\,\Phi_I)(\pi_R - i\,\pi_I) - (\Phi_R - i\,\Phi_I)(\pi_R + i\,\pi_I)}{2i} \nonumber\\
-	&= \Phi_I\,\pi_R - \Phi_R\,\pi_I. \label{eq:KG-Ladung-reell}
+	\mathbb A_D(x)\,\rho(x)
+	&= \Im\bigl(\Phi(x)\,\overline{\pi(x)}\bigr)
+	= \frac{\Phi\,\overline{\pi} - \overline{\Phi}\,\pi}{2i}(x) \nonumber\\
+	&= \frac{(\Phi_R + i\,\Phi_I)(\pi_R - i\,\pi_I)
+		- (\Phi_R - i\,\Phi_I)(\pi_R + i\,\pi_I)}{2i}(x) \nonumber\\
+	&= \bigl(\Phi_I\,\pi_R - \Phi_R\,\pi_I\bigr)(x). \label{eq:KG-Ladung-reell}
 \end{align}
 \noindent
-Damit lässt sich $q$ als Funktion der reellen Größen $\Phi_R$, $\Phi_I$, $\pi_R$ und $\pi_I$ darstellen.\\
-\\
-Wir können nun den Ladungsfeldoperator basierend auf der klassischen Theorie angeben.
-\begin{definition}[Ladungsfeldoperator und Gesamtladungsoperator]\label{def:KG-Ladungsoperator}
-	Sei $G$ ein \textbf{planares Netz}. Für $x\in V$ sei $\Phi(x) = \Phi_R(x) + i\,\Phi_I(x)$ 
-	mit $\Phi_R(x),\Phi_I(x)\in\mathbb{R}$ die Zerlegung des Klein-Gordon-Feldoperators. 
-	\\
-	\\
-	Dann heißt
+Damit lässt sich die Ladung als Funktion der reellen Größen \(\Phi_R\),
+\(\Phi_I\), \(\pi_R\) und \(\pi_I\) darstellen, und wir können den
+zugehörigen Operator angeben.
+\begin{definition}[Ladungsoperatoren]\label{def:KG-Ladungsoperator}
+	Sei \(G\) ein metrisches Netz, und seien \(\hat\Phi_R(x)\),
+	\(\hat\Phi_I(x)\), \(\hat\pi_R(x):=\hat\pi_{\Phi_R}(x)\) und
+	\(\hat\pi_I(x):=\hat\pi_{\Phi_I}(x)\) die Operatoren aus
+	Definition~\ref{def:KG-Feldoperatoren}. Dann heißt
 	\begin{align}\label{eq:KG-Ladungsfeldoperator}
 		\hat{q}(x) &= \hat{\Phi}_I(x)\,\hat{\pi}_R(x) - \hat{\Phi}_R(x)\,\hat{\pi}_I(x)\\
-		&= i\left(\hat{\Phi}_R(x)\frac{\partial}{\partial \Phi_I(x)}  - \hat{\Phi}_I(x)\frac{\partial}{\partial \Phi_R(x)} \right)\nonumber
+		&= i\left(\hat{\Phi}_R(x)\frac{\partial}{\partial \Phi_I(x)}
+		- \hat{\Phi}_I(x)\frac{\partial}{\partial \Phi_R(x)} \right)\nonumber
 	\end{align}
-	der \textbf{Ladungsfeldoperator} am Knoten $x\in V$.\\
-	\\
-	Die Summe über alle Knoten ergibt den \textbf{Gesamtladungsoperator}:
+	der \textbf{Ladungsoperator} an der Ecke \(x\in V\) und
+	\(\hat\rho(x):=\hat q(x)/\mathbb A_D(x)\) der
+	\textbf{Ladungsdichteoperator}. Die Summe über alle Ecken ergibt den
+	\textbf{Gesamtladungsoperator}
 	\begin{equation}\label{eq:KG-Gesamtladung}
 		\hat{Q} = \sum_{x\in V} \hat{q}(x).
 	\end{equation}
 \end{definition}
 \noindent
-Es scheint notwendig unsere Vermutung auch via der quantenmechanischen Kontinuit\"atsgleichung zu belegen. Sp\"ater werden wir mit Hilfe eines Symmetrie Arguments eine fundierte Herleitung der Form des Ladungsfeldoperators erhalten.
-\begin{theorem}\label{thm:KG-QM-Kontinuitaet}
-	Sei $G$ ein planares Netz, $\hat{H}_{\mathrm{KG}}$ der Hamiltonoperator aus Definition~\ref{def:KG-Feldoperatoren} und $\psi:\mathbb{R}\to\mathfrak{D}_{\mathrm{KG}}\subset\mathfrak{H}_{\mathrm{KG}}(G)$ eine Lösung der Schrödinger-Gleichung~\eqref{eq:KG-Schroedinger}.
-	\\
-	\\
-	Dann gilt für jeden Knoten $x\in V$ und den Ladungsfeldoperator $\hat{q}(x)$ aus~\eqref{eq:KG-Ladungsfeldoperator} die \textbf{Kontinuitätsgleichung}:
-	\begin{equation}\label{eq:KG-QM-Kontinuitaet}
-		\langle \psi(t), \hat{q}(x) \psi(t) \rangle_{\mathfrak{H}}^\prime = -\mathrm{div}\Bigl( \langle \psi(t), \hat{j} \psi(t) \rangle_{\mathfrak{H}} \Bigr)(x),
-	\end{equation}
-	wobei der \textbf{Stromoperator} durch
+Die Faktoren in \eqref{eq:KG-Ladungsfeldoperator} vertauschen
+miteinander, da sie zu verschiedenen Koordinaten gehören. Die
+Quantisierung der klassischen Ladung ist daher eindeutig, und
+\(\hat q(x)\) ist auf \(\mathfrak D_{\mathrm{KG}}\) symmetrisch. Dass
+dies der richtige Operator ist, bestätigen zwei Ergebnisse. Zunächst
+zeigen wir die quantenmechanische Kontinuitätsgleichung. Später erhalten
+wir \(\hat q(x)\) aus einem Symmetrieargument als Erzeuger der
+Phasendrehung an der Ecke \(x\).
+\begin{theorem}[Quantenmechanische Kontinuitätsgleichung]\label{thm:KG-QM-Kontinuitaet}
+	Sei \(G\) ein metrisches Netz, \(\Af\in\mathfrak K(G)\), \(m>0\) und
+	\(\hat H_{\mathrm{KG}}\) der Hamiltonoperator aus
+	Definition~\ref{def:KG-Feldoperatoren}. Der \textbf{Stromoperator}
+	\(\hat\Jf(e)\) sei die Multiplikation mit der reellen Funktion
 	\begin{equation}\label{eq:KG-Stromoperator}
-		\hat{j}(e) = -\Im\left( \frac{1}{r(e)^2} \overline{\hat{\Phi}(p(e))} \hat{\Phi}(q(e)) e^{i\frac{a(e)}{r(e)}} \right)
+		\Phi\longmapsto -\frac{1}{r(e)}\,\Im\Bigl(
+		\overline{\Phi(p(e))}\,\Phi(q(e))\,e^{i\Af(e)r(e)}\Bigr),
 	\end{equation}
-	definiert ist.
+	also der klassische Strom~\eqref{eq:kg_jedge} als Operator. Dann gilt
+	auf \(\mathfrak D_{\mathrm{KG}}\) für jede Ecke \(x\in V\)
+	\begin{equation}\label{eq:KG-QM-Kontinuitaet-Op}
+		i\bigl[\hat H_{\mathrm{KG}},\hat q(x)\bigr]
+		=-\mathrm{div}\bigl(r_D\,\hat\Jf\bigr)(x),
+		\qquad\text{also}\qquad
+		i\bigl[\hat H_{\mathrm{KG}},\hat \rho(x)\bigr]
+		=-\mathrm{div}_\lambda\hat\Jf(x).
+	\end{equation}
+	Ist \(\psi:\mathbb{R}\to\mathfrak{D}_{\mathrm{KG}}\) eine Lösung der
+	Schrödinger-Gleichung~\eqref{eq:KG-Schroedinger}, so gilt die
+	\textbf{Kontinuitätsgleichung}
+	\begin{equation}\label{eq:KG-QM-Kontinuitaet}
+		\frac{\mathrm d}{\mathrm dt}
+		\bigl\langle \psi(t), \hat\rho(x) \psi(t) \bigr\rangle_{\mathfrak h_{\mathrm{KG}}}
+		+\mathrm{div}_\lambda\Bigl(
+		\bigl\langle \psi(t), \hat\Jf\, \psi(t) \bigr\rangle_{\mathfrak h_{\mathrm{KG}}}
+		\Bigr)(x)=0 .
+	\end{equation}
 \end{theorem}
 \begin{proof}
-	Wir betrachten die linke Seite von Gleichung~\eqref{eq:KG-QM-Kontinuitaet} und nutzen das Ehrenfest-Theorem der Klein-Gordon-Schrödingergleichung. Für $\psi\in\mathfrak{D}_{\mathrm{KG}}$ gilt:
-	\begin{equation}\label{eq:ehrenfest-q}
-		\langle \psi, \hat{q}(x)\psi\rangle_{\mathfrak{H}}^\prime = i\langle \psi, [\hat{H}_{\mathrm{KG}}, \hat{q}(x)]\psi\rangle_{\mathfrak{H}}.
+	Wir zeigen zuerst \eqref{eq:KG-QM-Kontinuitaet-Op}. Alle Operatoren
+	wirken auf \(\mathfrak D_{\mathrm{KG}}\), und wir lassen die Hüte bei
+	Produkten von Multiplikationsoperatoren weg, wo keine Verwechslung
+	möglich ist. Aus \([\hat\Phi_R(y),\hat\pi_R(x)]=i\delta_{x,y}\) und
+	\([\hat\Phi_I(y),\hat\pi_I(x)]=i\delta_{x,y}\) folgt
+	\[
+	[\hat\Phi_R(y),\hat q(x)]=i\,\delta_{x,y}\,\hat\Phi_I(x),
+	\qquad
+	[\hat\Phi_I(y),\hat q(x)]=-i\,\delta_{x,y}\,\hat\Phi_R(x),
+	\]
+	und daher
+	\begin{equation}\label{eq:KG-Grundkommutator}
+		[\hat\Phi(y),\hat q(x)]=\delta_{x,y}\,\hat\Phi(x),
+		\qquad
+		[\overline{\hat\Phi(y)},\hat q(x)]=-\delta_{x,y}\,\overline{\hat\Phi(x)} .
 	\end{equation}
-	
-	\noindent
-	\textit{Skizze des Ehrenfest-Beweises}\footnote{Der vollständige Beweis ist technischer und findet sich in \textit{``On the Ehrenfest Theorem of quantum mechanics''}, Gero Friesecke und Mario Koppen, 2009.}. Sei $\psi:\mathbb{R}\to\mathfrak{D}_{\mathrm{KG}}$ eine Lösung der Schrödinger-Gleichung~\eqref{eq:KG-Schroedinger}. Dann gilt:
+	\emph{Der kinetische Term.} Mit \([\hat\pi_R^2,\hat\Phi_R]=-2i\hat\pi_R\)
+	und \([\hat\pi_I^2,\hat\Phi_I]=-2i\hat\pi_I\), jeweils an der Ecke
+	\(x\), ist
+	\[
+	[\hat\pi_R(x)^2,\hat q(x)]=2i\,\hat\pi_R(x)\hat\pi_I(x),
+	\qquad
+	[\hat\pi_I(x)^2,\hat q(x)]=-2i\,\hat\pi_I(x)\hat\pi_R(x),
+	\]
+	und für \(y\neq x\) verschwinden beide Kommutatoren. Da
+	\(\hat\pi_R(x)\) und \(\hat\pi_I(x)\) vertauschen, kommutiert der
+	kinetische Term mit \(\hat q(x)\).
+	\\
+	\\
+	\emph{Die Terme \(|\hat\Phi(y)|^2\).} Nach \eqref{eq:KG-Grundkommutator}
+	ist
+	\[
+	[\overline{\hat\Phi(y)}\hat\Phi(y),\hat q(x)]
+	=\overline{\hat\Phi(y)}\,[\hat\Phi(y),\hat q(x)]
+	+[\overline{\hat\Phi(y)},\hat q(x)]\,\hat\Phi(y)
+	=0 .
+	\]
+	Damit kommutieren der Massenterm und alle Terme \(|\hat\Phi(y)|^2\) mit
+	\(\hat q(x)\).
+	\\
+	\\
+	\emph{Der Hüpfterm.} Nach Definition~\ref{def:eich_lap} ist
 	\begin{align*}
-		\langle \psi, \hat{q}(x)\psi\rangle_{\mathfrak{H}}^\prime &= \langle \psi^\prime, \hat{q}(x)\psi\rangle_{\mathfrak{H}} + \langle \psi, \hat{q}(x)\psi^\prime\rangle_{\mathfrak{H}} \\
-		&= \langle -i\hat{H}_{\mathrm{KG}}\psi, \hat{q}(x)\psi\rangle_{\mathfrak{H}} + \langle \psi, -i\hat{q}(x)\hat{H}_{\mathrm{KG}}\psi\rangle_{\mathfrak{H}} \\
-		&= i\bigl(\langle \psi, \hat{H}_{\mathrm{KG}}\hat{q}(x)\psi\rangle_{\mathfrak{H}} - \langle \psi, \hat{q}(x)\hat{H}_{\mathrm{KG}}\psi\rangle_{\mathfrak{H}}\bigr) \\
-		&= i\langle \psi, [\hat{H}_{\mathrm{KG}}, \hat{q}(x)]\psi\rangle_{\mathfrak{H}}.
-	\end{align*}
-	
-	\noindent
-	Nun analysieren wir den Kommutator mit dem Hamiltonoperator~\eqref{eq:KG-Hamilton}:
-	\begin{align*}
-		[\hat{H}_{\mathrm{KG}}, \hat{q}(x)] &= \frac{1}{2}\sum_{y\in V}\Bigl([\hat{\pi}_{\Phi_R}(y)^2 + \hat{\pi}_{\Phi_I}(y)^2, \hat{q}(x)]\Bigr) \\
-		&\quad + \bigl[\bigl\langle \hat{\Phi}, (\Delta_r^{a} + m^2)\hat{\Phi}\bigr\rangle_{\mathfrak{E},\mathbb{C}}, \hat{q}(x)\bigr].
-	\end{align*}
-	Jeder Kommutator von $\hat{q}$ mit den Ausdr\"ucken der Form $\hat{\pi}_{\Phi_R}(y)^2 + \hat{\pi}_{\Phi_I}(y)^2$, $\hat{\Phi}_R(y)^2 + \hat{\Phi}_I(y)^2$ verschwindet:
-	\begin{align*}
-		[\hat{\pi}_{\Phi_R}(y)^2, \hat{q}(x)] &= [\hat{\pi}_{\Phi_R}(y)^2, \hat{\Phi}_R\hat{\pi}_{\Phi_I}]-[\hat{\pi}_{\Phi_R}(y)^2,\hat{\Phi}_I\hat{\pi}_{\Phi_R}]\\
-		&= -2i\hat{\pi}_{\Phi_R}(y)\hat{\pi}_{\Phi_I}(x)\delta_{x,y}
-	\end{align*}
-	\begin{align*}
-	[\hat{\pi}_{\Phi_I}(y)^2, \hat{q}(x)] &= [\hat{\pi}_{\Phi_I}(y)^2, \hat{\Phi}_R\hat{\pi}_{\Phi_I}]-[\hat{\pi}_{\Phi_I}(y)^2,\hat{\Phi}_I\hat{\pi}_{\Phi_R}]\\
-	&= 2i\hat{\pi}_{\Phi_R}(x)\hat{\pi}_{\Phi_I}(y)\delta_{x,y}
+	\bigl\langle\Phi,\Delta_\lambda^{\Af}\Phi\bigr\rangle_{\lambda\mathfrak E}
+	&=\sum_{e\in E}\frac{r_D(e)}{r(e)}
+	\bigl|\Phi(p(e))-e^{i\Af(e)r(e)}\Phi(q(e))\bigr|^2\\
+	&=\sum_{e\in E}\frac{r_D(e)}{r(e)}
+	\Bigl(|\Phi(p(e))|^2+|\Phi(q(e))|^2-2\,\Re K_e\Bigr)
 \end{align*}
-\noindent
-	Es folgt, dass der Kommutator mit dem kinetischen Anteil verschwindet: 
-\begin{align*}[\hat{T}, \hat{q}(x)] = 0\end{align*}
-    und der \textit{Kommutator mit Potential ($m^2$-Term)} verschwindet analog: \begin{align*}[\langle\hat{\Phi},\hat{\Phi}\rangle_{\mathfrak{E},\mathbb{C}}, \hat{q}(x)] = 0\end{align*}
-	Es verbleibt also den Kommutator mit dem \textit{Eich-Laplace-Operator} zu analysieren.
+	mit \(K_e=\overline{\Phi(p(e))}\,e^{i\Af(e)r(e)}\,\Phi(q(e))\). Nach
+	\eqref{eq:KG-Grundkommutator} ist
+	\[
+	[\hat K_e,\hat q(x)]=
+	\begin{cases}
+		-\hat K_e, & p(e)=x,\\
+		\phantom{-}\hat K_e, & q(e)=x,\\
+		\phantom{-}0, & \text{sonst},
+	\end{cases}
+	\qquad
+	[\overline{\hat K_e},\hat q(x)]=-\overline{[\hat K_e,\hat q(x)]},
+	\]
+	also \([\Re\hat K_e,\hat q(x)]=-i\Im\hat K_e\) für \(p(e)=x\) und
+	\([\Re\hat K_e,\hat q(x)]=i\Im\hat K_e\) für \(q(e)=x\). Zusammen
+	ergibt das
 	\begin{align*}
-		[\langle \hat{\Phi}, \Delta^{a}_r\hat{\Phi}\rangle_{\mathfrak{E},\mathbb{C}},\hat{q}(x)]&=
-		[\langle \frac{1}{r}\text{grad}^{\frac{a}{r}}\hat{\Phi}, \frac{1}{r}\text{grad}^{\frac{a}{r}}\hat{\Phi}\rangle_{\mathfrak{K},\mathbb{C}},\hat{q}(x)]\\&=
-		[\langle \frac{1}{r^2} \hat{\Phi}(p), \hat{\Phi}(p)\rangle_{\mathfrak{K},\mathbb{C}} \\&- 2\Re(\langle \frac{1}{r^2}\hat{\Phi}(q)e^{i\frac{a}{r}},\hat{\Phi}(p) \rangle_{\mathfrak{K},\mathbb{C}}) \\&+ \langle \frac{1}{r^2} \hat{\Phi}(q), \hat{\Phi}(q) \rangle_{\mathfrak{K},\mathbb{C}},\hat{q}(x)]
+		i\bigl[\hat H_{\mathrm{KG}},\hat q(x)\bigr]
+		&=-i\sum_{e\in E}\frac{r_D(e)}{r(e)}\,[\Re\hat K_e,\hat q(x)]\\
+		&=\sum_{\substack{e\in E\\ q(e)=x}}\frac{r_D(e)}{r(e)}\Im\hat K_e
+		-\sum_{\substack{e\in E\\ p(e)=x}}\frac{r_D(e)}{r(e)}\Im\hat K_e
+		=-\mathrm{div}\bigl(r_D\,\hat\Jf\bigr)(x),
 	\end{align*}
-Die $|\hat{\Phi}(p(e))|^2$- und $|\hat{\Phi}(q(e))|^2$-Terme kommutieren mit $\hat{q}(x)$. Es bleibt:
-	\begin{align*}
-		[\Re(\langle \frac{1}{r^2}\hat{\Phi}(q)e^{i\frac{a}{r}},&\hat{\Phi}(p) \rangle_{\mathfrak{K},\mathbb{C}}) ,\hat{q}(x)]\\&=
-		\sum_{e\in E, p(e)=x}[\Re(\frac{1}{r(e)^2}\hat{\overline{\Phi}}(q(e))e^{-i\frac{a}{r}(e)}\hat{\Phi}(x)) ,\hat{q}(x)]\\&+
-			\sum_{e\in E, q(e)=x}[\Re(\frac{1}{r(e)^2}\hat{\overline{\Phi}}(x)e^{-i\frac{a}{r}(e)}\hat{\Phi}(p(e))) ,\hat{q}(x)]	
-		\end{align*}
-	Wir betrachten zuerst die Identit\"aten:
-	\begin{align*}
-		\Re(\frac{1}{r(e)^2}&\hat{\overline{\Phi}}(q(e))e^{-i\frac{a}{r}(e)}\hat{\Phi}(p(e)))\\
-		&=\hat{\Phi}_R(q(e))(\hat{\Phi}_R(p(e))\cos(a(e)) + \hat{\Phi}_I(p(e))\sin(a(e)))\\
-		&+\hat{\Phi}_I(q(e))(\hat{\Phi}_I(p(e))\cos(a(e)) - \hat{\Phi}_R(p(e))\sin(a(e)))
-	\end{align*}
-	\begin{align*}
-		 \Im(\frac{1}{r(e)^2}&\hat{\overline{\Phi}}(q(e))e^{-i\frac{a}{r}(e)}\hat{\Phi}(p(e)))\\
-		&=\hat{\Phi}_R(q(e))(\hat{\Phi}_I(p(e))\cos(a(e)) - \hat{\Phi}_R(p(e))\sin(a(e)))\\
-		&-\hat{\Phi}_I(q(e))(\hat{\Phi}_R(p(e))\cos(a(e)) + \hat{\Phi}_I(p(e))\sin(a(e)))
-	\end{align*}
-	und starten mit der linken Summe $p(e)=x$:
-	\begin{align*}
-		[\Re(\frac{1}{r(e)^2}&\hat{\overline{\Phi}}(q(e))e^{-i\frac{a}{r}(e)}\hat{\Phi}(x)), \hat{q}(x)]\\
-		&=\hat{\Phi}_R(q(e))([\hat{\Phi}_R(x), \hat{q}(x)]\cos(a(e)) + [\hat{\Phi}_I(x), \hat{q}(x)]\sin(a(e)))\\
-		&+\hat{\Phi}_I(q(e))([\hat{\Phi}_I(x), \hat{q}(x)]\cos(a(e)) - [\hat{\Phi}_R(x), \hat{q}(x)]\sin(a(e)))\\
-		&=\hat{\Phi}_R(q(e))(i\hat{\Phi}_I(x)\cos(a(e)) - i\hat{\Phi}_R(x)\sin(a(e)))\\
-		&+\hat{\Phi}_I(q(e))(-i\hat{\Phi}_R(x)\cos(a(e)) - i\hat{\Phi}_I(x)\sin(a(e)))\\
-		&=i \Im(\frac{1}{r(e)^2}\hat{\overline{\Phi}}(q(e))e^{-i\frac{a}{r}(e)}\hat{\Phi}(x))
-	\end{align*}
-	als n\"achstes kommen wir zur rechten Summe $q(e)=x$:
-		\begin{align*}
-		[\Re(\frac{1}{r(e)^2}&\hat{\overline{\Phi}}(x)e^{-i\frac{a}{r}(e)}\hat{\Phi}(p(e))), \hat{q}(x)]\\
-		&=[\hat{\Phi}_R(x), \hat{q}(x)](\hat{\Phi}_R(p(e))\cos(a(e)) + \hat{\Phi}_I(p(e))\sin(a(e)))\\
-		&+[\hat{\Phi}_I(x), \hat{q}(x)](\hat{\Phi}_I(p(e))\cos(a(e)) - \hat{\Phi}_R(p(e))\sin(a(e)))\\
-		&=+i\hat{\Phi}_I(x)(\hat{\Phi}_R(p(e))\cos(a(e)) - \hat{\Phi}_I(p(e))\sin(a(e)))\\
-		&-i\hat{\Phi}_R(x)(\hat{\Phi}_I(p(e))\cos(a(e)) + \hat{\Phi}_R(p(e))\sin(a(e)))\\
-		&=-i \Im(\frac{1}{r(e)^2}\hat{\overline{\Phi}}(x)e^{-i\frac{a}{r}(e)}\hat{\Phi}(p(e)))
-	\end{align*}
-	Wir fassen zusammen:
-	\begin{align*}
-		\langle \psi, \hat{q}\psi\rangle_\mathfrak{H}^\prime &=i\langle \psi, [\hat{H}_{\mathrm{KG}},\hat{q}(x)]\psi\rangle_\mathfrak{H} \\&=-i\langle \psi, (\sum_{e\in E, p(e)=x}[\Re(\frac{1}{r(e)^2}\hat{\overline{\Phi}}(q(e))e^{-i\frac{a}{r}(e)}\hat{\Phi}(x)) ,\hat{q}(x)]\\&+
-		\sum_{e\in E, q(e)=x}[\Re(\frac{1}{r(e)^2}\hat{\overline{\Phi}}(x)e^{-i\frac{a}{r}(e)}\hat{\Phi}(p(e))) ,\hat{q}(x)])\psi\rangle_\mathfrak{H} \\&
-		=-i\langle \psi, (\sum_{e\in E, p(e)=x}(i \Im(\frac{1}{r(e)^2}\hat{\overline{\Phi}}(q(e))e^{-i\frac{a}{r}(e)}\hat{\Phi}(x)))\\&-
-		\sum_{e\in E, q(e)=x}(i \Im(\frac{1}{r(e)^2}\hat{\overline{\Phi}}(x)e^{-i\frac{a}{r}(e)}\hat{\Phi}(p(e)))))\psi\rangle_\mathfrak{H} \\&
-		=\langle \psi, (\sum_{e\in E, p(e)=x}(\Im(\frac{1}{r(e)^2}\hat{\overline{\Phi}}(q(e))e^{-i\frac{a}{r}(e)}\hat{\Phi}(p(e))))\\&-
-		\sum_{e\in E, q(e)=x}(\Im(\frac{1}{r(e)^2}\hat{\overline{\Phi}}(q(e))e^{-i\frac{a}{r}(e)}\hat{\Phi}(p(e)))))\psi\rangle_\mathfrak{H} \\
-		&=\text{div}(\langle \psi, \Im(\frac{1}{r(e)^2} \hat{\overline{\Phi}}(p(e))\hat{\Phi}(q(e))e^{i\frac{a}{r}(e)}) \psi\rangle_\mathfrak{H}) 
-	\end{align*}
+	denn \(r_D\,\hat\Jf=-\frac{r_D}{r}\Im\hat K\). Teilt man durch
+	\(\mathbb A_D(x)\), so folgt die zweite Form
+	von~\eqref{eq:KG-QM-Kontinuitaet-Op}.
+	\\
+	\\
+	\emph{Die Erwartungswerte.} Nach dem Ehrenfest-Theorem gilt für eine
+	Lösung \(\psi\) der Schrödinger-Gleichung
+	\[
+	\frac{\mathrm d}{\mathrm dt}
+	\langle \psi, \hat\rho(x)\psi\rangle_{\mathfrak h_{\mathrm{KG}}}
+	= i\bigl\langle \psi, [\hat{H}_{\mathrm{KG}}, \hat\rho(x)]\psi\bigr\rangle_{\mathfrak h_{\mathrm{KG}}}.
+	\]
+	Formal folgt das aus \(\psi'=-i\hat H_{\mathrm{KG}}\psi\) und der
+	Symmetrie von \(\hat H_{\mathrm{KG}}\).\footnote{Der vollständige Beweis
+		ist technischer und findet sich in \textit{On the Ehrenfest Theorem
+			of quantum mechanics}, Gero Friesecke und Mario Koppen, 2009.}
+	Mit \eqref{eq:KG-QM-Kontinuitaet-Op} und der Linearität von
+	\(\mathrm{div}_\lambda\) folgt \eqref{eq:KG-QM-Kontinuitaet}.
 \end{proof}
 \noindent
-\noindent
-Im nächsten Schritt definieren wir, analog zur Maxwell-Theorie, Erzeugungs- und Vernichtungsoperatoren als Leiteroperatoren eines mehrdimensionalen harmonischen Oszillators. Ausgangspunkt sind die Modenoperatoren~\eqref{eq:KG-hj-Wirtinger}:
-\begin{equation}\label{eq:KG-hj-wirtinger}
-	\hat{h}_j = -2\frac{\partial^2}{\partial\Phi_j\partial\overline{\Phi}_j} + \frac{1}{2}(m^2 + \omega_j^2)\Phi_j\overline{\Phi}_j.
-\end{equation}
-
-\noindent
-Dies entspricht einem eindimensionalen komplexen bzw. zweidimensionalen reellen harmonischen Oszillator:
+Im nächsten Schritt definieren wir, analog zur Maxwell-Theorie,
+Erzeugungs- und Vernichtungsoperatoren als Leiteroperatoren eines
+mehrdimensionalen harmonischen Oszillators. Ausgangspunkt sind die
+Modenoperatoren aus Theorem~\ref{thm:KG-Hamilton-Spektral}. Mit
+\(Z_j=Z_{Rj}+iZ_{Ij}\) und \(\Omega_j=\sqrt{m^2+\omega_j^2}\) ist
 \begin{equation}\label{eq:KG-hj-reell}
-	\hat{h}_j = \frac{1}{2}\left(-\frac{\partial^2}{\partial\Phi_{Rj}^2} - \frac{\partial^2}{\partial\Phi_{Ij}^2} + (m^2 + \omega_j^2)(\Phi_{Rj}^2 + \Phi_{Ij}^2)\right).
+	\hat{h}_j = \frac{1}{2}\left(-\frac{\partial^2}{\partial Z_{Rj}^2}
+	- \frac{\partial^2}{\partial Z_{Ij}^2}
+	+ \Omega_j^2\bigl(Z_{Rj}^2 + Z_{Ij}^2\bigr)\right).
 \end{equation}
-
 \noindent
-Analog zu Definition~\ref{def:Vernichtung} führen wir separate Vernichtungsoperatoren für Real- und Imaginärteil ein, wobei $\Phi = \Phi_R + i\Phi_I$:
+Jede Mode ist also ein zweidimensionaler reeller harmonischer
+Oszillator. Analog zu Definition~\ref{def:Vernichtung} führen wir
+Vernichtungsoperatoren für Real- und Imaginärteil ein:
 \begin{align}
-	\hat{r}_j &= \sqrt{\frac{\sqrt{m^2 + \omega_j^2}}{2}}\left(\Phi_{Rj} - \frac{1}{\sqrt{m^2 + \omega_j^2}}\frac{\partial}{\partial\Phi_{Rj}}\right), \label{eq:KG-rj} \\
-	\hat{s}_j &= \sqrt{\frac{\sqrt{m^2 + \omega_j^2}}{2}}\left(\Phi_{Ij} - \frac{1}{\sqrt{m^2 + \omega_j^2}}\frac{\partial}{\partial\Phi_{Ij}}\right). \label{eq:KG-sj}
+	\hat{r}_j &= \sqrt{\frac{\Omega_j}{2}}\left(Z_{Rj}
+	+ \frac{1}{\Omega_j}\frac{\partial}{\partial Z_{Rj}}\right), \label{eq:KG-rj} \\
+	\hat{s}_j &= \sqrt{\frac{\Omega_j}{2}}\left(Z_{Ij}
+	+ \frac{1}{\Omega_j}\frac{\partial}{\partial Z_{Ij}}\right). \label{eq:KG-sj}
 \end{align}
-
 \noindent
-Der wesentliche Unterschied zur Maxwell-Theorie besteht darin, dass jede Mode $\omega_j$ zwei unabhängige Oszillatoren besitzt. Nach Analogie zu Hilfssatz~\ref{thm:Teilcheanzahl} zerlegt sich der Modenoperator als:
+Der wesentliche Unterschied zur Maxwell-Theorie besteht darin, dass jede
+Mode zwei unabhängige Oszillatoren besitzt. Wie in
+Hilfssatz~\ref{thm:Teilcheanzahl} zerlegt sich der Modenoperator als
 \begin{equation}\label{eq:KG-hj-teilchen}
-	\hat{h}_j = \sqrt{m^2 + \omega_j^2}\bigl(\hat{r}_j^\dagger\hat{r}_j + \hat{s}_j^\dagger\hat{s}_j + 1\bigr).
+	\hat{h}_j = \Omega_j\bigl(\hat{r}_j^\dagger\hat{r}_j
+	+ \hat{s}_j^\dagger\hat{s}_j + 1\bigr).
 \end{equation}
-
 \noindent
-Das quantisierte Klein-Gordon-Feld beschreibt somit zwei Teilchensorten pro Mode: Eine die von $\hat{r}$ vernichtet wird und eine die durch $\hat{s}$ vernichtet wird. Die Vertauschungsrelationen lauten:
+Die Vertauschungsrelationen lauten
 \begin{align}
 	[\hat{r}_i, \hat{s}_j^\dagger] &= 0, \label{eq:KG-rs-comm1} \\
 	[\hat{r}_i, \hat{s}_j] &= 0, \label{eq:KG-rs-comm2} \\
 	[\hat{r}_i, \hat{r}_j^\dagger] &= \delta_{i,j}, \label{eq:KG-r-comm} \\
 	[\hat{s}_i, \hat{s}_j^\dagger] &= \delta_{i,j}. \label{eq:KG-s-comm}
 \end{align}
-
 \noindent
-Es existieren verschiedene Wahlmöglichkeiten für diese Erzeugungs- bzw. Vernichtungsoperatoren, die sowohl~\eqref{eq:KG-hj-teilchen} als auch die Vertauschungsrelationen~\eqref{eq:KG-rs-comm1}--\eqref{eq:KG-s-comm} erfüllen.
+Es gibt verschiedene Wahlen von Erzeugungs- und Vernichtungsoperatoren,
+die sowohl~\eqref{eq:KG-hj-teilchen} als auch die
+Vertauschungsrelationen~\eqref{eq:KG-rs-comm1}--\eqref{eq:KG-s-comm}
+erfüllen.
 \begin{remark}\label{rem:KG-unitary-modes}
-	Sei $G$ ein planares Netz. Die Erzeugungs-/Vernichtungsoperatoren $\hat{u} = a\hat{r}_j + b\hat{s}_j$ und $\hat{v} = c\hat{r}_j + d\hat{s}_j$ erfüllen die Vertauschungsrelationen~\eqref{eq:KG-rs-comm1}--\eqref{eq:KG-s-comm} sowie die Zerlegung~\eqref{eq:KG-hj-teilchen} genau dann, wenn die Koeffizientenmatrix
+	Die Operatoren \(\hat{u} = a\hat{r}_j + b\hat{s}_j\) und
+	\(\hat{v} = c\hat{r}_j + d\hat{s}_j\) erfüllen die
+	Vertauschungsrelationen~\eqref{eq:KG-rs-comm1}--\eqref{eq:KG-s-comm}
+	sowie die Zerlegung~\eqref{eq:KG-hj-teilchen} genau dann, wenn die
+	Koeffizientenmatrix
 	\[
 	\begin{pmatrix}
 		a & b \\
 		c & d
 	\end{pmatrix}
 	\]
-	unitär ist, d.h.
+	unitär ist, das heißt
 	\[
 	\begin{pmatrix}
 		a & b \\
@@ -5298,267 +5326,741 @@ Es existieren verschiedene Wahlmöglichkeiten für diese Erzeugungs- bzw. Vernic
 	\]
 \end{remark}
 \noindent
-\noindent
-Wir wählen eine Darstellung, die eine Interpretation des Ladungsoperators über Teilchenzahlen ermöglicht:
+Wir wählen eine Darstellung, in der der Ladungsoperator durch
+Teilchenzahlen ausgedrückt wird. Mit
+\(\partial_{Z}=\frac12(\partial_{Z_R}-i\partial_{Z_I})\) und
+\(\partial_{\overline Z}=\frac12(\partial_{Z_R}+i\partial_{Z_I})\) sei
 \begin{align}
-	\hat{A}_j &= \frac{1}{\sqrt{2}}\bigl(\hat{r}_j - i\hat{s}_j\bigr) = \frac{\sqrt[4]{m^2 + \omega_j^2}}{2}\overline{\Phi}_j - \frac{1}{\sqrt[4]{m^2 + \omega_j^2}}\frac{\partial}{\partial\Phi_j}, \label{eq:KG-Aj} \\
-	\hat{B}_j &= \frac{1}{\sqrt{2}}\bigl(\hat{r}_j + i\hat{s}_j\bigr) = \frac{\sqrt[4]{m^2 + \omega_j^2}}{2}\Phi_j - \frac{1}{\sqrt[4]{m^2 + \omega_j^2}}\frac{\partial}{\partial\overline{\Phi}_j}. \label{eq:KG-Bj}
+	\hat{A}_j &= \frac{1}{\sqrt{2}}\bigl(\hat{r}_j + i\hat{s}_j\bigr)
+	= \frac{\sqrt{\Omega_j}}{2}\,Z_j
+	+ \frac{1}{\sqrt{\Omega_j}}\frac{\partial}{\partial\overline{Z}_j}, \label{eq:KG-Aj} \\
+	\hat{B}_j &= \frac{1}{\sqrt{2}}\bigl(\hat{r}_j - i\hat{s}_j\bigr)
+	= \frac{\sqrt{\Omega_j}}{2}\,\overline{Z}_j
+	+ \frac{1}{\sqrt{\Omega_j}}\frac{\partial}{\partial Z_j}. \label{eq:KG-Bj}
 \end{align}
-
 \noindent
-Die Adjungierten $\hat{A}_j^\dagger$, $\hat{B}_j^\dagger$ sind die zugehörigen Erzeugungsoperatoren. Analog zum eindimensionalen Fall (Hilfssatz~\ref{thm:Teilcheanzahl}) definieren wir die \textbf{Teilchenzahloperatoren des Klein-Gordon-Feldes}:
+Die Adjungierten \(\hat{A}_j^\dagger\) und \(\hat{B}_j^\dagger\) sind die
+zugehörigen Erzeugungsoperatoren. Analog zum eindimensionalen Fall
+(Hilfssatz~\ref{thm:Teilcheanzahl}) definieren wir die
+\textbf{Teilchenzahloperatoren des Klein-Gordon-Feldes}
 \begin{align}
-	\hat{N}_{j+} &= \hat{A}_j^\dagger\hat{A}_j, \label{eq:KG-Nplus} \\
-	\hat{N}_{j-} &= \hat{B}_j^\dagger\hat{B}_j. \label{eq:KG-Nminus}
+	\hat{n}_{j+} &= \hat{A}_j^\dagger\hat{A}_j, \label{eq:KG-Nplus} \\
+	\hat{n}_{j-} &= \hat{B}_j^\dagger\hat{B}_j. \label{eq:KG-Nminus}
 \end{align}
-
 \noindent
-$\hat{A}_j^\dagger$ erhöht die Teilchenzahl $\hat{N}_{j+}$ um eins, während $\hat{A}_j$ sie um eins verringert. Analog verhält sich $\hat{B}_j$ bezüglich $\hat{N}_{j-}$.
-\\
-\\
-Wir bezeichnen $\hat{N}_{j+}$ als \textbf{Teilchenzahloperator} (positive Ladung) und $\hat{N}_{j-}$ als \textbf{Antiteilchenzahloperator} (negative Ladung).
-\\
-\\
-Der Grundzustand dieser Moden
+\(\hat{A}_j^\dagger\) erhöht \(\hat{n}_{j+}\) um eins, während
+\(\hat{A}_j\) es um eins verringert. Analog verhält sich \(\hat{B}_j\)
+bezüglich \(\hat{n}_{j-}\). Es ist
+\(\hat h_j=\Omega_j\bigl(\hat n_{j+}+\hat n_{j-}+1\bigr)\). Der
+Grundzustand der Mode
 \[
-\psi_{0j} = c\,e^{-\sqrt{m^2 + \omega_j^2}\,|\Phi_j|^2/2}
+\psi_{0j} = \sqrt{\frac{\Omega_j}{\pi}}\;e^{-\Omega_j|Z_j|^2/2}
 \]
-wird sowohl von $\hat{A}_j$ als auch von $\hat{B}_j$ vernichtet:
+wird sowohl von \(\hat{A}_j\) als auch von \(\hat{B}_j\) vernichtet:
 \begin{equation}\label{eq:KG-vakuum}
 	\hat{A}_j\psi_{0j} = \hat{B}_j\psi_{0j} = 0.
 \end{equation}
-\noindent
 \begin{proposition}\label{prop:KG-Ladungsoperator}
-	Sei $G$ ein planares Netz. Dann lässt sich der Gesamtladungsoperator~\eqref{eq:KG-Gesamtladung} als Differenz der Teilchen- und Antiteilchenzahloperatoren schreiben:
+	Sei \(G\) ein metrisches Netz und \(\widehat U\) die unitäre
+	Abbildung aus Theorem~\ref{thm:KG-Hamilton-Spektral}. Dann lässt sich
+	der Gesamtladungsoperator~\eqref{eq:KG-Gesamtladung} als Differenz der
+	Teilchen- und Antiteilchenzahloperatoren schreiben:
 	\begin{equation}\label{eq:KG-Q-Teilchenzahlen}
-		\hat{Q} = \sum_{j=1}^{|V|}\bigl(\hat{N}_{j+} - \hat{N}_{j-}\bigr),
+		\widehat U^\dagger\hat{Q}\,\widehat U
+		= \sum_{j=1}^{|V|}\bigl(\hat{n}_{j+} - \hat{n}_{j-}\bigr),
 	\end{equation}
-	wobei $\hat{N}_{j\pm}$ die Operatoren aus~\eqref{eq:KG-Nplus}--\eqref{eq:KG-Nminus} sind.
-	\\
-	\\
-	Insbesondere ist das Spektrum des Gesamtladungsoperators
+	wobei \(\hat{n}_{j\pm}\) die Operatoren
+	aus~\eqref{eq:KG-Nplus}--\eqref{eq:KG-Nminus} sind. Insbesondere ist
+	\(\hat Q\) auf \(\mathfrak D_{\mathrm{KG}}\) wesentlich
+	selbstadjungiert, und sein Spektrum ist
 	\[
 	\sigma(\hat{Q}) = \mathbb{Z}.
 	\]
 \end{proposition}
 \begin{proof}
-Starten wir mit Definition~\ref{def:KG-Ladungsoperator} des Gesamtladungsoperators und formen um:
-	\begin{align*}
-		\hat{Q} = \sum_{x\in V} \hat{q}(x)&=i\sum_{x\in V} \left(\hat{\Phi}_R(x)\frac{\partial}{\partial \Phi_I(x)} - \hat{\Phi}_I(x)\frac{\partial}{\partial \Phi_R(x)} \right)\\
-		&=\sum_{x\in V} \left(\overline{\Phi}(x)\frac{\partial}{\partial\overline{\Phi(x)}} - \frac{\partial}{\partial\Phi(x)}\Phi(x) +1\right)\\
-		&=\sum_{x\in V} \left(\overline{\Phi}(x)\frac{\partial}{\partial\overline{\Phi(x)}} - \Phi(x)\frac{\partial}{\partial\Phi(x)} \right)
-\end{align*}
-Hierbei haben wir die Kommutatoren: \([\hat{\Phi}_I(x),\frac{\partial}{\partial \Phi_I(x)}], [\hat{\Phi}_R(x),\frac{\partial}{\partial \Phi_R(x)}]\) und\([\hat{\Phi}(x),\frac{\partial}{\partial \Phi(x)}]\) verwendet.\\
-\\
-Sei $\psi\in \mathfrak{D}_{\mathrm{KG}}$ und betrachten wir das Verhalten des Gesamtladungsoperators unter der unitären Abbildung \(\hat{U}\) aus Theorem~\ref{thm:KG-Hamilton-Spektral}.
-\begin{align*}
-	\hat{Q}\hat{U}\psi(\Phi) &= \sum_{x\in V}\left(\overline{\Phi}(x)\frac{\partial}{\partial\overline{\Phi(x)}}\psi(U(\Phi)) - \Phi(x)\frac{\partial}{\partial\Phi(x)}\psi(U(\Phi))\right)\\
-	&= \sum_{x\in V} \left(\sum_{j=1}^{|V|}\overline{\Phi}(x)\overline{U_{j,x}}(\frac{\partial}{\partial\overline{\Phi_{j}}}\psi)(U(\Phi)) - \sum_{j=1}^{|V|}\Phi(x) U_{j,x}(\frac{\partial}{\partial\Phi_{j}}\psi)(U(\Phi))\right)\\
-\end{align*}	
-Dann wenden wir \(\hat{U}^\dagger\) an:
-\begin{align*}
-	\hat{U}^\dagger\hat{Q}\hat{U}\psi(\Phi) &= \sum_{x\in V} \left(\sum_{j=1}^{|V|}\sum_{k=1}^{|V|}U_{k,x}\overline{U_{j,x}}\overline{\Phi}_k\frac{\partial}{\partial\overline{\Phi_{j}}}\psi(\Phi)-\sum_{j=1}^{|V|}\sum_{k=1}^{|V|}\overline{U_{k,x}} U_{j,x}\Phi_k\frac{\partial}{\partial\Phi_{j}}\psi(\Phi)\right)\\
-	&= \sum_{x\in V} \left(\sum_{j=1}^{|V|}\sum_{k=1}^{|V|}U_{k,x}U^\dagger_{x,j}\overline{\Phi}_k\frac{\partial}{\partial\overline{\Phi_{j}}}\psi(\Phi) - \sum_{j=1}^{|V|}\sum_{k=1}^{|V|}\overline{U_{k,x}} \overline{U^\dagger_{x,j}}\Phi_k\frac{\partial}{\partial\Phi_{j}}\psi(\Phi)\right)\\
-	&=\sum_{k=1}^{|V|}\left(\overline{\Phi}_k\frac{\partial}{\partial\overline{\Phi_{k}}}\psi(\Phi) - \Phi_k\frac{\partial}{\partial\Phi_{k}}\psi(\Phi)\right)
-\end{align*}
-Anschließend verwenden wir die Definition der Vernichter und Erzeuger und verwenden die Abkürzung \(w_j= \sqrt{m^2 + \omega_j^2}\): 
-\begin{align*}
-	\sum_{j=1}^{|V|}(\hat{N}_{j +} -\hat{N}_{j -})=\sum_{j=1}^{|V|}&(\hat{A}_j^\dagger \hat{A}_j - \hat{B}_j^\dagger \hat{B}_j)\\
-	=\sum_{j=1}^{|V|}&((\frac{w_j}{4}\overline{\Phi}_j\Phi_j +\frac{1}{2}\overline{\Phi}_j\frac{\partial}{\partial\overline{\Phi}_j}-\frac{1}{2}\frac{\partial}{\partial\Phi_j}\Phi_j-\frac{1}{w_j}\frac{\partial^2}{\partial\overline{\Phi}_j\partial\Phi_j})\\&-(\frac{w_j}{4}\Phi_j\overline{\Phi}_j +\frac{1}{2}\Phi_j\frac{\partial}{\partial\Phi_j}-\frac{1}{2}\frac{\partial}{\partial\overline{\Phi}_j}\overline{\Phi}_j-\frac{1}{w_j}\frac{\partial^2}{\partial\Phi_j\partial\overline{\Phi}_j}))\\
-	=\sum_{j=1}^{|V|}&(\overline{\Phi}_j\frac{\partial}{\partial\overline{\Phi}_j} - \Phi_j\frac{\partial}{\partial\Phi_j})
-\end{align*}
-Am Ende haben wir den Kommutator \([\hat{\Phi}_j,\frac{\partial}{\partial \Phi_j}]\) verwendet um das Resultat zu erhalten.\\
-\\
-Aus Satz~\ref{thm:tz-spec} können wir abschließend ableiten, dass das Spektrum genau die Menge der ganzen Zahl ist.
-\end{proof}
-\begin{definition}
-	Sei $G$ ein planares Netz, $x\in \mathfrak{E}(G)$ und $\psi\in\mathfrak{D}_\mathrm{KG}$, dann nennen wir
-	\begin{equation}
-		U_C(\psi)(x) =\psi(\overline{x})
-	\end{equation}
-	den \textbf{Ladungskonjugationoperator.}
-\end{definition}
-
-\begin{remark}
-	Der Ladungskonjugationsoperator ist unit\"ar und selbstadjungiert.
-\end{remark}
-\begin{proposition}
-	Sei $G$ ein planares Netz, $r>0$, $a$ Kantenfunktionen, $1\leq j \leq |V| $ und $U_C$ der Ladungskonjugationsoperator, dann transformieren die Operatoren $A_j$, $B_j$ und $N_{j\pm}$ folgenderma\ss{}en
-	\begin{align}
-	U_CA_j U_C &= B_j\\
-	U_C N_{j \pm} U_C &= N_{j \mp}
-\end{align}
-\end{proposition}
-\begin{proof}
-	Es genügt zu zeigen, dass \(U_CB_j U_C=A_j\)\\
-	\\
-	Sei \(\psi \in \mathfrak{D}_{\mathrm{KG}}\), dann gilt:
-	\begin{align*}
-		U_CB_j U_C\psi(\Phi)&=U_C(\frac{\sqrt[4]{m^2 + \omega_j^2}}{2}\Phi_{j} - \frac{1}{\sqrt[4]{m^2 + \omega_j^2}}\frac{\partial}{\partial\overline{\Phi}_{j}})\psi(\overline{\Phi})\\
-		&=U_C(\frac{\sqrt[4]{m^2 + \omega_j^2}}{2}\Phi_{j} - \frac{1}{\sqrt[4]{m^2 + \omega_j^2}}\frac{\partial}{\partial{\Phi}_{j}}\psi)(\overline{\Phi})
-		\\
-		&=(\frac{\sqrt[4]{m^2 + \omega_j^2}}{2}\overline{\Phi}_{j} - \frac{1}{\sqrt[4]{m^2 + \omega_j^2}}\frac{\partial}{\partial{\Phi}_{j}}\psi)(\Phi)=A_j\psi(\Phi)
-	\end{align*}
-\end{proof}
-\iffalse
-\chapter{Zweite Quantisierung}
-Im Kapitel \textbf{Die Klein-Gordongleichung} haben wir gesehen, dass wir im Fall $m>0$ die klassische Klein-Gordontheorie als Schr\"odingergleichung auf einem Hilbertraum darstellen k\"onnen.\\
-Wir werden diese Darstellung als die Einteilchenzust\"ande einer quantisierten Klein-Gordontheorie interpretieren.
-Aus diesem Raum werden wir durch Bildung von Tensorprodukten Mehrteilchenzust\"ande bilden. Die Gesamtheit aller Ein und Mehrteilchenzust\"ande nennen wir dann den Fockraum.\\
-Diese alternative Quantisierung nennen wir die \textbf{zweite Quantisierung.}\\
- Schlie\ss{}lich werden wir einen Isomorphismus zwischen dem Hilbertraum des kanonisch quantisierten Klein-Gordon Feldes und dem Fockraum konstruieren der eine Identifikation der Anregungen der quantenmechanischen harmonischen Oszillatoren mit Mehrteilchenzust\"anden dieser zweiten Quantisierung zul\"asst.\\
- Die durch den Isomorphismus induzierte Dynamik auf einem $n$-Teilchenzustand wird genau mit der Dynamik, die man f\"ur $n$ freie klassische Klein-Gordonteilchen erwarten w\"urde \"ubereinstimmen.\\
- Kurz gesagt wir werden die Interpretation der Anregungen des Klein-Gordon Feldes als Teilchen voll rechtfertigen.
- \fi
- \chapter{Skalare Quantenelektrodynamik auf planaren Netzen}\label{kap:qed}
- \section{Der Hilbertraum der Quantenelektrodynamik}
-In diesem Kapitel befassen wir uns mit der Entwicklung eines Modells, dass sowohl die Dynamik der elektromagnetischen Felder als auch die zugehörigen Quellenfelder (Ladung und Strom) quantenmechanisch beschreibt. Wir verwenden als Quellen die mit der Klein-Gordon Dynamik assoziierte Ladung und Stroms der Kontinuitätsgleichung.
-\\
-\\
-Wir starten mit der Herleitung der Hamiltonfunktion des gekoppelten Systems. Wir orientieren uns dabei wie üblich an der Symmetrie gegeben durch die allgemeine Eichtransformation~\eqref{eq:erw_eich}. Die Hamiltonfunktion der Klein-Gordontheorie~\eqref{eq:KG-Hamilton} ist bereits invariant unter der allgemeinen Eichtransformation, beinhaltet aber noch nicht die Dynamik des $a$-Feldes. Hierzu addieren wir die stromlose (\(j=0\)) Hamiltonfunktion der Maxwelltheorie ~\eqref{eq:schroedinger_maxwell} hinzu und erhalten folgende Hamiltonfunktion:
- \begin{align}\label{eq:QED-Hamilton-klassisch}
- 	\begin{split}
- 		H(\Phi, \pi_\Phi, a, \pi_a) = \frac{1}{2}\Bigl(&\langle \pi_\Phi, \pi_\Phi \rangle_{\mathfrak{E},\mathbb{C}} + \langle \Phi, (\Delta_r^a + m^2)\Phi \rangle_{\mathfrak{E},\mathbb{C}} \\
- 		&+ \langle \tfrac{\pi_a}{\epsilon}, \pi_a \rangle_{\mathfrak{K}} + \langle \mathrm{div}_D(r^{-1}a), \mathrm{div}_D(r^{-1}a)/\mu \rangle_{\mathfrak{F}}\Bigr).
- 	\end{split}
- \end{align}
- \noindent
- Nachdem beide Summanden invariant sind ist auch die resultierende Hamiltonfunktion invariant unter der erweiterten Eichtransformation.
-\\
-\\
- Die Quantisierung erfolgt analog zur Quantisierung der Maxwell-Theorie und der Klein-Gordon-Theorie. Wir starten unsere Diskussion mit dem formalen Ausdruck des Hamiltonoperators unserer skalaren Quantenelektrodynamik.
- \begin{definition}[Hamiltonoperator der skalaren QED]\label{def:QED-Hamilton}
- 	Sei $G$ ein planares Netz, $r:E\to\mathbb{R}_{>0}$, $\epsilon\in\mathfrak{K}(G)$ Kantenfunktionen. Auf einem geeigneten Teilraum \(\mathfrak{D}(\hat{H}_{\mathrm{QED})}\) eines geeigneten Hilbertraum $\mathfrak{H}_{\mathrm{QED}}(G)$ ist der \textbf{Hamiltonoperator der skalaren Quantenelektrodynamik}
- 	\begin{align}\label{eq:QED-Hamilton}
- 		\begin{split}
- 			\hat{H}_{\mathrm{QED}} = \frac{1}{2}\Biggl(&-\sum_{x\in V}\left(\frac{\partial^2}{\partial\Phi_R(x)^2} + \frac{\partial^2}{\partial\Phi_I(x)^2}\right) + \bigl\langle \hat{\Phi}, (\Delta_r^{\hat{a}} + m^2)\hat{\Phi} \bigr\rangle_{\mathfrak{E},\mathbb{C}} \\
- 			&- \frac{1}{\epsilon}\sum_{e\in E}\frac{\partial^2}{\partial a(e)^2} + \bigl\langle \mathrm{div}_D(r^{-1}\hat{a}), \mathrm{div}_D(r^{-1}\hat{a})/\mu \bigr\rangle_{\mathfrak{F}}\Biggr)
- 		\end{split}
- 	\end{align}
- 	definiert.
- \end{definition}
-\noindent
-\noindent
-Der Hilbertraum $\mathfrak{H}_{\mathrm{QED}}$ und Definitionsbereich \(\mathfrak{D}(\hat{H}_{\mathrm{QED}})\) müssen erst entwickelt werden. Bis dahin betrachten wir den Definitionsbereich allgemein als eine Teilmenge der Menge der Abbildungen von $\mathfrak{E}_\mathbb{C}\times\mathfrak{K}$ nach $\mathbb{C}$. 
-\[
-\mathfrak{D}(\hat{H}_{\mathrm{QED})} \subset F(\mathfrak{E}_\mathbb{C}\times\mathfrak{K}, \mathbb{C}),
-\]
-wobei wir die komplexen Feldkomponenten $\Phi \in \mathfrak{E}_\mathbb{C}$ je nach Kontext als kartesisch-reelle Paare $(\Phi_R, \Phi_I)$ oder in Polarkoordinaten $(\rho, \phi)$ schreiben.
-\\
-\\
-Wir werden mit einigen plausible Annahmen starten und erstmal rein formal an den korrekten Hilbertraum herantasten.
-\\
-\\
-Die klassische erweiterte Eichtransformation aus Gleichung~\eqref{eq:erw_eich} bildet eine Lie-Gruppe.
-In der Quantenmechanik werden solche Gruppen durch eine stark stetige, mehrparametrige unitäre Darstellung auf einem geeigneten Hilbertraum realisiert. Wenn wir einen geeigneten Hilbertraum hätten, könnten wir eine Darstellung der Eichtransformationen folgendermaßen definieren.
-\begin{definition}\label{def:QED-Eichgruppe}
-	Sei $G$ ein \textbf{planares Netz}, $r:E\to\mathbb{R}_{>0}$, $\xi\in\mathfrak{E}(G)$ und $\psi\in\mathfrak{H}_{\mathrm{QED}}$. 
-	Die Familie unitärer Operatoren $\{\hat{U}_\xi\}_{\xi\in\mathfrak{E}(G)}$ definiert durch
-	\begin{align}
-		\hat{U}_\xi(\psi)(\Phi, a) &= \psi(\Phi\,e^{i\xi}, a + r\,\mathrm{grad}\,\xi), \label{eq:QED-Uxi-kartesisch} \\
-		\hat{U}_\xi(\psi)(\rho, \phi, a) &= \psi(\rho, \phi + \xi, a + r\,\mathrm{grad}\,\xi) \label{eq:QED-Uxi-polar}
-	\end{align}
-	für $\Phi = \rho\,e^{i\phi}$ in Polarkoordinaten,
-	wird \textbf{kanonische Darstellung der erweiterten Eichtransformation} oder kurz \textbf{Eichgruppe} genannt.
-\end{definition}
-\noindent
-Wir nehmen an, dass wir nach der vollständigen Konstruktion des Hilbertraums $\mathfrak{H}_{\mathrm{QED}}$ nachweisen können, dass die Ausdrücke $\{\hat{U}_\xi\}_{\xi\in\mathfrak{E}(G)}$ tatsächlich die geforderten Eigenschaften haben.\\
-\\
-Als nächstes berechnen wir den formalen Kommutator und infinitesimalen Erzeuger der Eichgruppe.
-\begin{proposition}\label{prop:QED-Eich-Invarianz}
-	Sei $G$ ein \textbf{planares Netz}, $r:E\to\mathbb{R}_{>0}$, $\epsilon\in\mathfrak{K}(G)$ und $\{\hat{U}_\xi\}_{\xi\in\mathfrak{E}(G)}$ wie in Definition~\ref{def:QED-Eichgruppe}. Dann gilt für alle $\xi\in\mathfrak{E}(G)$ und alle $\psi\in C^2(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G),\mathbb{C})$:
-	\begin{equation}\label{eq:QED-HU-comm}
-		[\hat{H}_{\mathrm{QED}}, \hat{U}_\xi]\psi = 0.
-	\end{equation}
-	
-	\noindent
-	Die Abbildung $\xi\mapsto\hat{U}_\xi$ ist ein Gruppenhomomorphismus von $(\mathfrak{E}(G),+)$ in die Gruppe der linearen Operatoren auf $F(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G),\mathbb{C})$ bezüglich Komposition.
-	
-	\noindent
-	Das infinitesimale Erzeugerfeld der Eichgruppe kann punktweise mit dem  Feldoperator
-	\begin{equation}\label{eq:QED-Eichgenerator}
-		\hat{h}(x) = \hat{q}(x) - \mathrm{div}(r\epsilon\hat{e})(x),
-	\end{equation}
-	identifiziert werden, wobei $\hat{e}$ der elektrische Feldstärkeoperator aus Gleichung~\eqref{def:ek} und
+	Mit
+	\(\partial_{\Phi}=\frac12(\partial_{\Phi_R}-i\partial_{\Phi_I})\) und
+	\(\partial_{\overline\Phi}=\frac12(\partial_{\Phi_R}+i\partial_{\Phi_I})\)
+	ist an jeder Ecke
 	\[
-	\hat{q}(x) = \hat{\Phi}_I(x)\hat{\pi}_{\Phi_R}(x) - \hat{\Phi}_R(x)\hat{\pi}_{\Phi_I}(x)
+	\overline{\Phi}\,\partial_{\overline\Phi}-\Phi\,\partial_{\Phi}
+	=i\bigl(\Phi_R\,\partial_{\Phi_I}-\Phi_I\,\partial_{\Phi_R}\bigr),
 	\]
-	der Ladungsfeldoperator aus Definition~\ref{def:KG-Ladungsoperator} ist. 
-\end{proposition}
-\begin{proof}
-Starten wir mit dem Kommutator:\\
-Sei $\psi\in C^1(\mathfrak{E}_\mathbb{C}\times\mathfrak{K},\mathbb{C})$, $\Phi\in \mathfrak{E}_\mathbb{C}$, $a\in \mathfrak{K}$ und $\xi\in \mathfrak{E}$
-\begin{align*}
-	\hat{H}_{QED}&\hat{U}_\xi\psi(\Phi, a)= \hat{H}_{QED}\psi(\Phi e^{i\xi}, a + r \text{grad}\xi)=\\&(\frac{1}{2}(-\sum_{x\in V}(\frac{\partial^2}{\partial\Phi_R(x)^2} +\frac{\partial^2}{\partial\Phi_I(x)^2})+\langle \Phi, (\Delta_r^a + m^2)(\Phi)\rangle_{\mathfrak{E},\mathbb{C}}+\\ &-\frac{1}{\epsilon}\sum_{e\in E}\frac{\partial^2}{\partial a(e)^2} + \langle \text{div}_D(r^{-1}a), \text{div}_D(r^{-1}a)/\mu\rangle_{\mathfrak{F}}))\psi(\Phi e^{i\xi}, a + r \text{grad}\xi)
-\end{align*}
-Wegen der Invarianz des Laplace Operators unter euklidischen Transformationen, Theorem~\ref{thm:derham} (de Rham Komplex) und dem Resultat
-\begin{equation}
-	e^{i\xi}\Delta_r^a(\Phi) = \Delta_r^{a + r\text{grad}\xi}(e^{i\xi}\Phi)
-\end{equation}
-aus \eqref{eq:eichinv_delta} k\"onnen wir weiter umformen.
-\begin{align*}
-	&(\frac{1}{2}(-\sum_{x\in V}(\frac{\partial^2}{\partial\Phi_R(x)^2} +\frac{\partial^2}{\partial\Phi_I(x)^2})+\langle e^{i\xi}\Phi, (\Delta_r^{a+r\text{grad}\xi} + m^2)(e^{i\xi}\Phi)\rangle_{\mathfrak{E},\mathbb{C}}+\\ &-\frac{1}{\epsilon}\sum_{e\in E}\frac{\partial^2}{\partial a(e)^2} + \langle \text{div}_D(r^{-1}(a+r\text{grad}\xi)), \text{div}_D(r^{-1}(a+r\text{grad}\xi))/\mu\rangle_{\mathfrak{F}}))\\&\psi(\Phi e^{i\xi}, a + r \text{grad}\xi)\\
-	&=\hat{U}_\xi\hat{H}_{QED}\psi(\Phi, a)
-\end{align*}
-Damit kommen wir zu den restlichen Aussagen:\\
-Nach Defintion ist die Eichgruppe ein wie oben beschriebener Morphismus. Als Konsequenz k\"onnen wir $\hat{U}_\xi$ als Produkt nach den Koordinaten von $\xi$ schreiben.\\
-Sei hierzu die $\{e_x\}_{x\in V}\subset\mathfrak{E}(G)$ sodass $e_x(y)=\begin{cases} 1, & y=x \\
-								0, & y\neq x
-				\end{cases}$
-\begin{equation*}
-	\hat{U}_\xi = \prod_{x\in V}\hat{U}_{\xi(x)e_x}
-\end{equation*}
-F\"ur jedes $x\in V$ ist $\hat{U}_{\xi(x)e_x}$ eine einparametrige Gruppe und wir k\"onnen den infinitesimalen Erzeuger berechnen. Hierzu wechseln wir in Polarkoordinaten $\Phi=\rho e^{i\phi}$ und erhalten \eqref{eq:QED-Eichgenerator}. 
-\begin{align*}
-	\hat{h}(x)\psi(\rho, \phi, a) &=i\lim_{\epsilon\rightarrow 0}\frac{\hat{U}_{\epsilon e_x}(\psi)-\psi}{\epsilon}(\rho, \phi, a) \\
-	&=i\lim_{\epsilon\rightarrow 0}\frac{\psi(\rho, \phi + e_x \epsilon, a + r \text{grad}(e_x \epsilon))-\psi(\rho, \phi, a)}{\epsilon} \\
-	&=(i\frac{\partial}{\partial\phi(x)}-\text{div}(ir\frac{\partial}{\partial a})(x))\psi(\rho, \phi, a)
-\end{align*}
-Die Ableitung nach $\phi$ l\"asst sich in karthesischen Koordinaten schreiben als:
-\begin{equation*}
-	\frac{\partial}{\partial\phi(x)}=\Phi_{R}(x)\frac{\partial}{\partial \Phi_I(x)}-\Phi_{I}(x)\frac{\partial}{\partial \Phi_R(x)}
-\end{equation*}
-somit gilt nach \eqref{eq:KG-Ladungsfeldoperator}:
-\begin{equation*}
-	\hat{q}(x)=i\frac{\partial}{\partial\phi(x)}
-\end{equation*}
-und nach \eqref{def:ek}  gilt:
-\begin{equation*}
-	\text{div}(ir\frac{\partial}{\partial a}) = \text{div}(r\epsilon \hat{e})
-\end{equation*}
-womit wir zusammenfassend gezeigt haben:
-\begin{equation*}
-\hat{h}(x) = \hat{q}(x) - \text{div}(r\epsilon \hat{e})(x)
-\end{equation*}
-
+	und nach Definition~\ref{def:KG-Ladungsoperator} daher
+	\[
+	\hat{Q} = \sum_{x\in V}\Bigl(\overline{\Phi(x)}\frac{\partial}{\partial\overline{\Phi(x)}}
+	- \Phi(x)\frac{\partial}{\partial\Phi(x)}\Bigr).
+	\]
+	Sei \(\psi\in \mathfrak{D}_{\mathrm{KG}}\) und \(Z=T\Phi\). Nach der
+	Kettenregel des Wirtinger-Kalküls ist
+	\[
+	\sum_{x\in V}\overline{\Phi(x)}\frac{\partial}{\partial\overline{\Phi(x)}}\,\psi(T\Phi)
+	=\sum_{j=1}^{|V|}\Bigl(\sum_{x\in V}\overline{T_{j,x}}\,\overline{\Phi(x)}\Bigr)
+	\frac{\partial\psi}{\partial\overline{Z_j}}(T\Phi)
+	=\sum_{j=1}^{|V|}\overline{Z_j}\,\frac{\partial\psi}{\partial\overline{Z_j}}(T\Phi),
+	\]
+	und ebenso für den zweiten Summanden. Die Operatoren
+	\(\sum\Phi\,\partial_\Phi\) und \(\sum\overline\Phi\,\partial_{\overline\Phi}\)
+	behalten also unter jeder invertierbaren komplex-linearen
+	Koordinatenänderung ihre Gestalt, und es folgt
+	\[
+	\widehat U^\dagger\hat{Q}\,\widehat U
+	=\sum_{j=1}^{|V|}\Bigl(\overline{Z_j}\frac{\partial}{\partial\overline{Z_j}}
+	- Z_j\frac{\partial}{\partial Z_j}\Bigr).
+	\]
+	Anschließend verwenden wir die Definition der Vernichter und Erzeuger
+	mit \(\Omega_j=\sqrt{m^2 + \omega_j^2}\). Wegen
+	\(\partial_{Z}^\dagger=-\partial_{\overline Z}\) ist
+	\begin{align*}
+		\hat{A}_j^\dagger \hat{A}_j
+		&=\frac{\Omega_j}{4}\,\overline{Z}_jZ_j
+		+\frac{1}{2}\,\overline{Z}_j\frac{\partial}{\partial\overline{Z}_j}
+		-\frac{1}{2}\,\frac{\partial}{\partial Z_j}Z_j
+		-\frac{1}{\Omega_j}\frac{\partial^2}{\partial Z_j\,\partial\overline{Z}_j},\\
+		\hat{B}_j^\dagger \hat{B}_j
+		&=\frac{\Omega_j}{4}\,Z_j\overline{Z}_j
+		+\frac{1}{2}\,Z_j\frac{\partial}{\partial Z_j}
+		-\frac{1}{2}\,\frac{\partial}{\partial\overline{Z}_j}\overline{Z}_j
+		-\frac{1}{\Omega_j}\frac{\partial^2}{\partial\overline{Z}_j\,\partial Z_j}.
+	\end{align*}
+	Mit \(\partial_{Z}Z=Z\partial_{Z}+1\) und
+	\(\partial_{\overline Z}\overline Z=\overline Z\partial_{\overline Z}+1\)
+	folgt
+	\[
+	\sum_{j=1}^{|V|}\bigl(\hat{n}_{j+}-\hat{n}_{j-}\bigr)
+	=\sum_{j=1}^{|V|}\Bigl(\overline{Z}_j\frac{\partial}{\partial\overline{Z}_j}
+	- Z_j\frac{\partial}{\partial Z_j}\Bigr)
+	=\widehat U^\dagger\hat{Q}\,\widehat U .
+	\]
+	Die gemeinsamen Eigenfunktionen der \(\hat n_{j\pm}\) liegen in
+	\(\mathfrak D_{\mathrm{KG}}\) und bilden nach Satz~\ref{thm:tz-spec}
+	eine Orthonormalbasis. Daher ist \(\hat Q\) wesentlich
+	selbstadjungiert, und seine Eigenwerte sind
+	\(\sum_j(m_{j+}-m_{j-})\) mit \(m_{j\pm}\in\mathbb N_0\). Das ist
+	genau \(\mathbb Z\).
 \end{proof}
 \noindent
-Das Erzeugerfeld $\hat{h}$ steht in enger Verbindung mit dem Gau\ss{}schen Gesetz. In der klassischen Maxwelltheorie in Potentialformulierung wird Dieses ja zu einer Anfangsbedingung. Im Rahmen der Quantisierung der Theorie f\"uhrt es zum ersten Hinweis bez\"uglich der Konstruktion von $\mathfrak{H}_{QED}$. \\
-\\
-Wenn wir formal den Regeln der Heisenbergschen Bewegungsgleichung folgen, dann gilt wegen \eqref{eq:QED-HU-comm}, dass $\hat{h}$ eine Erhaltungsgr\"o\ss{}e unter der Dynamik der Schr\"odingergleichung $i\psi^\prime=\hat{H}_{QED}\psi$ ist. Zusammen mit der Kontinuit\"atsgleichung der Klein-Gordon Theorie (Theorem~\ref{thm:KG-QM-Kontinuitaet}) k\"onnen wir den Klein-Gordon Strom mit dem elektromagnetischen Strom $\hat{j}_{\text{em}}$ laut 
-\begin{equation}
-(\text{div}(r\epsilon \hat{e}))^\prime + \hat{j}_{\text{em}}=0
-\end{equation} identifizieren.  Es folgt jedoch nicht, dass $\hat{h}=0$ ist. Der Wunsch nach der G\"ultigkeit des Gau\ss{}schen Gesetzes f\"uhrt uns dann zu der Forderung, dass f\"ur jedes $\psi\in\mathfrak{H}_{QED}$ gilt $\hat{h}(x)\psi = 0\forall x\in V$\\
-\\
-Wir konstruieren eine allgemeine Darstellung stetig differenzierbarer Funktionen $\psi$, die im Kern von $\hat{h}$ liegen. Hierzu betrachten wir formal die Beziehung zwischen $\hat{h}$ und der Eichgruppe.
-\begin{equation}
-	\hat{U}_\xi = e^{i\sum_{x\in V}\xi(x)*\hat{h}(x)} = \prod_{x\in V}e^{i\xi(x)*\hat{h}(x)}
-\end{equation}
-Hätten wir einen Hilbertraum auf dem wir diese starken Grenzübergänge durchführen könnten, würde für stetig differenzierbares $\psi$ folgen, dass $\hat{h}\psi=0$ genau dann wenn $\hat{U}_\xi\psi = \psi$ f\"ur beliebiges $\xi\in\mathfrak{E}$ gilt. Daher muss ein stetiges $\psi\in \mathfrak{H}_{qed}$ entlang Kurven der Form
-\begin{equation}
-	\{(\Phi e^{i\xi}, a + r \text{grad}\xi): \xi\in\mathfrak{E}(G)\}\label{eq:crazy_curve}
-\end{equation} 
-im Konfigurationsraum $\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G)$ konstant sein.\\
-\\
-Eine direkte Konsequenz dieser Beobachtung ist die Unm\"oglichkeit, dass $\mathfrak{H}_{QED}$ ein von Null verschiedenes Element $f\in L^2(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G), \mathbb{C})$ enth\"alt.
-\begin{corollary}\label{cor:ker_h_trivial}
-	Sei $G$ ein planares Netz und $\psi\in C^1(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G),\mathbb{C})\cap L^2(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G),\mathbb{C})$, sodass $\{\hat{U}_\xi\}_{\xi\in\mathfrak{E}(G)}$ eine Familie stark stetiger einparametriger Gruppen auf $L^2(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G),\mathbb{C})$ mit infinitesimalem Erzeugerfeld $\{\hat{h}(x)\}_{x\in V}$ ist. Dann gilt:
-\[\hat{h}(x)\psi=0 \forall x\in V \implies \psi\equiv 0\]
+Wir bezeichnen daher \(\hat{n}_{j+}\) als \textbf{Teilchenzahloperator}
+(positive Ladung) und \(\hat{n}_{j-}\) als
+\textbf{Antiteilchenzahloperator} (negative Ladung).
+\begin{corollary}\label{cor:KG-Ladungssektoren}
+	Der Gesamtladungsoperator vertauscht mit dem Hamiltonoperator,
+	\([\hat H_{\mathrm{KG}},\hat Q]=0\), und der Hilbertraum zerfällt in
+	die Ladungssektoren
+	\[
+	\mathfrak h_{\mathrm{KG}}(G)=\bigoplus_{q\in\mathbb Z}\mathfrak h_q,
+	\qquad
+	\mathfrak h_q=\ker\bigl(\hat Q-q\bigr),
+	\]
+	die von der Zeitentwicklung invariant gelassen werden.
 \end{corollary}
 \begin{proof}
-	Sei $\psi\in C^1(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G), \mathbb{C})\cap L^2(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G), \mathbb{C})$ und $\psi>0$, dann gibt es ein $\epsilon>0$ sodass $\psi(\Phi, a)>\epsilon$ auf einer Teilmenge $U$ mit Lebesgue Ma\ss{} $\mu(U)>0$. Nach \eqref{eq:crazy_curve} muss diese Menge unbeschr\"ankt sein solange $\text{grad}\neq 0$. Als Konsequenz m\"usste gelten $||\psi||_{L^2(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G), \mathbb{C})}=\infty$ und daher $\psi \notin L^2(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G), \mathbb{C})$.
+	Nach Theorem~\ref{thm:KG-Hamilton-Spektral} ist
+	\(\widehat U^\dagger\hat H_{\mathrm{KG}}\widehat U
+	=\sum_j\Omega_j\bigl(\hat n_{j+}+\hat n_{j-}+1\bigr)\), und nach
+	Satz~\ref{prop:KG-Ladungsoperator} ist
+	\(\widehat U^\dagger\hat Q\,\widehat U=\sum_j(\hat n_{j+}-\hat n_{j-})\).
+	Beide sind in derselben Orthonormalbasis diagonal.
 \end{proof}
 \noindent
+Wir bezeichnen daher \(\hat{n}_{j+}\) als \textbf{Teilchenzahloperator}
+(positive Ladung) und \(\hat{n}_{j-}\) als
+\textbf{Antiteilchenzahloperator} (negative Ladung).
+\begin{definition}\label{def:KG-Ladungskonjugation}
+	Sei \(G\) ein metrisches Netz und
+	\(\psi\in\mathfrak h_{\mathrm{KG}}(G)\). Dann nennen wir
+	\begin{equation}
+		U_C(\psi)(\Phi) =\psi(\overline{\Phi})
+	\end{equation}
+	den \textbf{Ladungskonjugationsoperator}.
+\end{definition}
+\begin{remark}
+	Der Ladungskonjugationsoperator ist unitär und selbstadjungiert, denn
+	die Konjugation \(\Phi\mapsto\overline\Phi\) erhält das
+	Lebesgue-Maß, und es gilt \(U_C^2=1\). Außerdem bildet \(U_C\) den
+	Raum \(\mathfrak D_{\mathrm{KG}}\) auf sich ab.
+\end{remark}
+\noindent
+Wir schreiben im Folgenden \(\hat H_{\mathrm{KG}}^{\Af}\), \(\hat A_j^{\Af}\)
+usw., wenn die Abhängigkeit vom Potential \(\Af\) wichtig ist.
+\begin{proposition}\label{prop:KG-Ladungskonjugation-QM}
+	Sei \(G\) ein metrisches Netz, \(\Af\in\mathfrak K(G)\), \(m>0\) und
+	\(U_C\) der Ladungskonjugationsoperator. Dann gilt auf
+	\(\mathfrak D_{\mathrm{KG}}\):
+	\begin{enumerate}
+		\item \(U_C\,\hat H_{\mathrm{KG}}^{\Af}\,U_C=\hat H_{\mathrm{KG}}^{-\Af}\)
+		und \(U_C\,\hat Q\,U_C=-\hat Q\).
+		\item Ist \((f_j)\) eine Modenbasis zu \(\Af\), so ist
+		\((\overline{f_j})\) eine Modenbasis zu \(-\Af\) mit denselben
+		Eigenwerten \(\omega_j^2\). Bildet man die Operatoren zu \(-\Af\)
+		mit dieser Basis, so gilt für \(1\leq j \leq |V|\)
+		\begin{align}
+			U_C\,\hat A_j^{\Af}\, U_C &= \hat B_j^{-\Af},\\
+			U_C\,\hat n_{j \pm}^{\Af}\, U_C &= \hat n_{j \mp}^{-\Af}.
+		\end{align}
+	\end{enumerate}
+	Ist \(\Delta_\lambda^{\Af}\) reell, etwa für \(\Af=0\), so kann man eine
+	reelle Modenbasis wählen. Dann ist \(\hat A_j^{-\Af}=\hat A_j^{\Af}\),
+	und es gilt \(U_C\hat A_jU_C=\hat B_j\) und
+	\(U_C\hat n_{j\pm}U_C=\hat n_{j\mp}\).
+\end{proposition}
+\begin{proof}
+	Für einen Multiplikationsoperator mit einer Funktion \(F\) ist
+	\(U_C F U_C\) die Multiplikation mit \(F(\overline\Phi)\). Für die
+	Ableitungen gilt
+	\(U_C\,\partial_{\Phi(x)}\,U_C=\partial_{\overline{\Phi(x)}}\).
+	\\
+	\\
+	Zu 1. Der kinetische Term von \(\hat H_{\mathrm{KG}}^{\Af}\) ist unter
+	\(\Phi\mapsto\overline\Phi\) invariant. Der Potentialterm ist die
+	Multiplikation mit
+	\(\langle\Phi,(\Delta_\lambda^{\Af}+m^2)\Phi\rangle_{\lambda\mathfrak E}\),
+	und wegen \(\overline{\Delta_\lambda^{\Af}\Phi}=\Delta_\lambda^{-\Af}\overline\Phi\)
+	(Satz~\ref{prop:ladungskonjugation}) ist
+	\[
+	\bigl\langle\overline\Phi,(\Delta_\lambda^{\Af}+m^2)\overline\Phi\bigr\rangle_{\lambda\mathfrak E}
+	=\overline{\bigl\langle\Phi,(\Delta_\lambda^{-\Af}+m^2)\Phi\bigr\rangle_{\lambda\mathfrak E}}
+	=\bigl\langle\Phi,(\Delta_\lambda^{-\Af}+m^2)\Phi\bigr\rangle_{\lambda\mathfrak E},
+	\]
+	denn der Ausdruck ist reell. Nach dem Beweis von
+	Satz~\ref{prop:KG-Ladungsoperator} ist
+	\(\hat Q=\sum_x\bigl(\overline{\Phi(x)}\partial_{\overline{\Phi(x)}}
+	-\Phi(x)\partial_{\Phi(x)}\bigr)\), und \(U_C\) vertauscht die beiden
+	Summanden. Also ist \(U_C\hat QU_C=-\hat Q\).
+	\\
+	\\
+	Zu 2. Wegen
+	\(\Delta_\lambda^{-\Af}\overline{f_j}=\overline{\Delta_\lambda^{\Af}f_j}
+	=\omega_j^2\,\overline{f_j}\) ist \((\overline{f_j})\) eine Modenbasis
+	zu \(-\Af\). Seien \(Z_j=\langle f_j,\Phi\rangle_{\lambda\mathfrak E}\)
+	und \(Z'_j=\langle\overline{f_j},\Phi\rangle_{\lambda\mathfrak E}\)
+	die zugehörigen Modenkoordinaten. Dann ist
+	\[
+	Z_j(\overline\Phi)=\langle f_j,\overline\Phi\rangle_{\lambda\mathfrak E}
+	=\overline{\langle \overline{f_j},\Phi\rangle_{\lambda\mathfrak E}}
+	=\overline{Z'_j(\Phi)} ,
+	\]
+	und unter \(U_C\) geht \(\partial_{\overline{Z_j}}\) in
+	\(\partial_{Z'_j}\) über. Mit \eqref{eq:KG-Aj} und \eqref{eq:KG-Bj} folgt
+	für \(\psi \in \mathfrak{D}_{\mathrm{KG}}\)
+	\[
+	U_C\hat A_j^{\Af} U_C\psi
+	=\Bigl(\frac{\sqrt{\Omega_j}}{2}\,\overline{Z'_j}
+	+\frac{1}{\sqrt{\Omega_j}}\frac{\partial}{\partial Z'_j}\Bigr)\psi
+	=\hat B_j^{-\Af}\psi .
+	\]
+	Da \(U_C\) unitär und selbstadjungiert ist, folgt daraus
+	\(U_C\hat B_j^{\Af}U_C=\hat A_j^{-\Af}\) und
+	\(U_C\hat n_{j\pm}^{\Af}U_C=\hat n_{j\mp}^{-\Af}\).
+\end{proof}
+\noindent
+\noindent
+Schließlich übertragen wir die Eichinvarianz auf die Quantentheorie.
+\begin{proposition}[Eichkovarianz]\label{prop:KG-Eichkovarianz}
+	Sei \(G\) ein metrisches Netz, \(\Af\in\mathfrak K(G)\), \(m>0\) und
+	\(\xi\in\mathfrak E(G)\). Der Operator
+	\[
+	U_\xi(\psi)(\Phi)=\psi\bigl(e^{-i\xi}\Phi\bigr),
+	\qquad \psi\in\mathfrak h_{\mathrm{KG}}(G),
+	\]
+	ist unitär, bildet \(\mathfrak D_{\mathrm{KG}}\) auf sich ab, und es
+	gilt \(U_\xi=\exp\bigl(i\sum_{x\in V}\xi(x)\,\hat q(x)\bigr)\) sowie
+	\[
+	\hat H_{\mathrm{KG}}^{\Af+\mathrm{grad}_\lambda(\xi)}
+	=U_\xi\,\hat H_{\mathrm{KG}}^{\Af}\,U_\xi^\dagger .
+	\]
+\end{proposition}
+\begin{proof}
+	An jeder Ecke ist \(\Phi(x)\mapsto e^{-i\xi(x)}\Phi(x)\) eine Drehung
+	der \((\Phi_R(x),\Phi_I(x))\)-Ebene. Sie erhält das Lebesgue-Maß und
+	ist linear, also ist \(U_\xi\) unitär und
+	\(U_\xi(\mathfrak D_{\mathrm{KG}})=\mathfrak D_{\mathrm{KG}}\). Nach dem
+	Beweis von Satz~\ref{prop:KG-Ladungsoperator} ist \(\hat q(x)\) die
+	Ableitung \(i\frac{\mathrm d}{\mathrm d\theta}\) der Drehung an der Ecke
+	\(x\), und da die \(\hat q(x)\) vertauschen, folgt die
+	Exponentialform.
+	\\
+	\\
+	Der kinetische Term ist eine Summe von Laplace-Operatoren in den
+	einzelnen Ebenen und daher drehinvariant. Der Potentialterm ist die
+	Multiplikation mit
+	\(V^{\Af}(\Phi)=\frac12\langle\Phi,(\Delta_\lambda^{\Af}+m^2)\Phi\rangle_{\lambda\mathfrak E}\),
+	und \(U_\xi V^{\Af}U_\xi^\dagger\) ist die Multiplikation mit
+	\(V^{\Af}(e^{-i\xi}\Phi)\). Nach Gleichung~\eqref{eq:eichinv_delta}
+	ist \(e^{i\xi}\Delta_\lambda^{\Af}e^{-i\xi}
+	=\Delta_\lambda^{\Af+\mathrm{grad}_\lambda(\xi)}\), also
+	\[
+	V^{\Af}\bigl(e^{-i\xi}\Phi\bigr)
+	=\tfrac12\bigl\langle\Phi,e^{i\xi}(\Delta_\lambda^{\Af}+m^2)e^{-i\xi}\Phi\bigr\rangle_{\lambda\mathfrak E}
+	=V^{\Af+\mathrm{grad}_\lambda(\xi)}(\Phi). \qedhere
+	\]
+\end{proof}
+\noindent
+Wie in der Maxwell-Theorie wirkt die Eichtransformation auf die
+Zustände mit dem inversen Argument. Mit
+\(\langle\xi,\hat\rho\rangle_{\lambda\mathfrak E}=\sum_x\xi(x)\hat q(x)\)
+ist \(U_\xi=\exp\bigl(i\langle\xi,\hat\rho\rangle_{\lambda\mathfrak E}\bigr)\).
+In Kapitel~\ref{kap:qed} setzen sich dieser Operator und der Eichoperator
+der Maxwell-Theorie zum Erzeuger des Gaußschen Gesetzes mit Materie
+zusammen.
+\begin{remark}[Fockraum]\label{rem:KG-Fock}
+	Die Vektoren
+	\[
+	\psi_{m}=\prod_{j=1}^{|V|}
+	\frac{(\hat A_j^\dagger)^{m_{j+}}(\hat B_j^\dagger)^{m_{j-}}}
+	{\sqrt{m_{j+}!\,m_{j-}!}}\;\psi_0,
+	\qquad m_{j\pm}\in\mathbb N_0,
+	\]
+	bilden eine Orthonormalbasis von \(\mathfrak h_{\mathrm{KG}}(G)\).
+	Bildet man \(\psi_m\) auf den Zustand des bosonischen Fockraums über
+	\(\mathbb C^{|V|}\oplus\mathbb C^{|V|}\) ab, in dem die Mode \(j\) mit
+	\(m_{j+}\) Teilchen und \(m_{j-}\) Antiteilchen besetzt ist, so
+	erhält man einen unitären Isomorphismus. Unter ihm gehen
+	\(\hat A_j\) und \(\hat B_j\) in die Vernichtungsoperatoren des
+	Fockraums über. Ein Teilchen in der Mode \(j\) entwickelt sich dabei
+	mit \(e^{-i\Omega_jt}\), also wie eine klassische Lösung positiver
+	Frequenz. Der Einteilchenraum ist damit der Eigenraum positiver
+	Frequenzen des Operators \(K\) aus Satz~\ref{prop:spektrum_K}. Die
+	Anregungen des Klein-Gordon-Feldes lassen sich in diesem Sinn als
+	Teilchen deuten. Auf die Konstruktion im Einzelnen verzichten wir.
+\end{remark}
+\subsection{Beispiel: das Tetraeder}\label{sec:kg_tetraeder}
+Wir setzen das Beispiel aus Abschnitt~\ref{sec:tetraeder} fort. Für das
+reguläre Tetraeder mit Kantenlänge \(a\) ist
+\(\mathbb A_D=\frac{\sqrt3}{4}a^2\) an jeder Ecke und \(r_D/r=1/\sqrt3\)
+auf jeder Kante.
+
+\paragraph{Ohne Feld}
+Für \(\Af=0\) ist nach Abschnitt~\ref{sec:metr_poisson}
+\[
+\Delta_\lambda^{0}=\mathbb A_D^{-1}\Delta_{r_D/r}=\frac{4}{3a^2}\,(4I-J).
+\]
+Die konstante Funktion
+\(f_0=3^{-1/4}a^{-1}(1,1,1,1)\) ist normierter Eigenvektor zum Eigenwert
+\(\omega_0^2=0\), und die Funktionen mit Summe Null bilden den
+dreidimensionalen Eigenraum zu \(\omega_1^2=16/(3a^2)\). Die Frequenzen
+der Moden sind daher
+\[
+\Omega_0=m,
+\qquad
+\Omega_1=\Omega_2=\Omega_3=\sqrt{m^2+\frac{16}{3a^2}} .
+\]
+Nach Theorem~\ref{thm:KG-Hamilton-Spektral} und
+Satz~\ref{prop:KG-Ladungsoperator} ist
+\[
+\widehat U^\dagger\hat H_{\mathrm{KG}}\widehat U
+=m\bigl(\hat n_{0+}+\hat n_{0-}+1\bigr)
++\Omega_1\sum_{j=1}^{3}\bigl(\hat n_{j+}+\hat n_{j-}+1\bigr),
+\qquad
+\widehat U^\dagger\hat Q\,\widehat U=\sum_{j=0}^{3}\bigl(\hat n_{j+}-\hat n_{j-}\bigr).
+\]
+Das Vakuum hat die Energie \(m+3\Omega_1\) und die Ladung Null. Ein
+Teilchen kostet die Energie \(m\), wenn es in der homogenen Mode sitzt,
+und \(\Omega_1\) in jeder der drei anderen Moden. Für ein Antiteilchen gilt
+dasselbe. Im Sektor \(\mathfrak h_0\) der Ladung Null ist der niedrigste
+angeregte Zustand ein Paar aus Teilchen und Antiteilchen in der homogenen
+Mode mit der Energie \(2m\) über dem Vakuum. Da \(\Delta_\lambda^0\) reell
+ist, kann man reelle Moden wählen, und nach
+Satz~\ref{prop:KG-Ladungskonjugation-QM} vertauscht \(U_C\) Teilchen und
+Antiteilchen.
+
+\paragraph{Mit magnetischem Fluss}
+Nun trage die Kante \(e_{12}\) die Phase \(\theta=\Af(e_{12})\,r(e_{12})\),
+und \(\Af\) verschwinde auf allen anderen Kanten. Dann tritt durch die
+Dreiecke \(A_4\) und \(A_3\), die an \(e_{12}\) grenzen, der Fluss
+\(\theta\) bzw. \(-\theta\). 
+\\
+\\
+Zwei Potentiale mit denselben Flüssen unterscheiden sich nach dem
+de-Rham-Satz um einen Gradienten. Nach Satz~\ref{prop:KG-Eichkovarianz}
+hängt das Spektrum daher nur von den Flüssen ab, und zwar nur modulo
+\(2\pi\), nicht von der Wahl von \(\Af\).
+\\
+\\
+Für \(\mu=\frac{3a^2}{4}\,\omega^2\) lautet das charakteristische Polynom
+\[
+(\mu-4)\Bigl(\mu\,(\mu-4)^2-8\sin^2\tfrac{\theta}{2}\Bigr)=0 .
+\]
+Daraus lassen sich die Aussagen des Kapitels ablesen:
+\begin{itemize}
+	\item Ein Eigenwert \(\omega^2=0\) tritt genau dann auf, wenn
+	\(\sin\frac\theta2=0\) ist, also \(\theta\in2\pi\mathbb Z\). Das ist
+	die Flussquantisierung aus Bemerkung~\ref{rem:Eichgradient-Kern}.
+	\item Für jeden anderen Fluss ist der kleinste Eigenwert positiv,
+	für kleine \(\theta\) etwa \(\omega_0^2\approx\theta^2/(6a^2)\). Das
+	Magnetfeld öffnet also auch für \(m=0\) eine Lücke, und die Nullmode
+	aus Satz~\ref{prop:kein_m0} verschwindet.
+	\item Das Spektrum hängt nur von \(\cos\theta\) ab, ist also für
+	\(\theta\) und \(-\theta\) gleich. Das entspricht
+	\(U_C\hat H_{\mathrm{KG}}^{\Af}U_C=\hat H_{\mathrm{KG}}^{-\Af}\).
+	\item Für \(\theta=\pi\) ist \(e^{i\theta}=-1\), und
+	\(\Delta_\lambda^{\Af}\) ist reell, obwohl ein Feld vorliegt. Die
+	Eigenwerte sind dann \(\mu\in\{3-\sqrt5,\,2,\,4,\,3+\sqrt5\}\), und die
+	Ladungskonjugation ist wie für \(\Af=0\) eine Symmetrie.
+\end{itemize}
+\begin{figure}[H]
+	\centering
+	\includegraphics[width=0.75\linewidth]{Abbildungen/tetraeder_kg_fluss.pdf}
+	\caption{Eigenwerte \(\frac{3a^2}{4}\omega^2\) des
+		Eich-Laplace-Operators auf dem Tetraeder in Abhängigkeit vom Fluss
+		\(\theta\) durch die Kante \(e_{12}\). Für \(\theta\in2\pi\mathbb Z\)
+		erhält man das Spektrum ohne Feld zurück.}
+	\label{fig:tetraeder_kg_fluss}
+\end{figure}
+\noindent
+Damit ist auch die Quantentheorie des Klein-Gordon-Feldes in einem festen
+äußeren Feld vollständig. Für die Kopplung an das elektromagnetische Feld
+stehen der Ladungsoperator \(\hat q(x)\) mit der quantenmechanischen
+Kontinuitätsgleichung, die Ladungssektoren \(\mathfrak h_q\) und der
+Eichoperator \(U_\xi\) bereit. In Kapitel~\ref{kap:qed} lassen wir das
+Feld \(\Af\) selbst zu einem Quantenfeld werden.
+ \chapter{Skalare Quantenelektrodynamik auf planaren Netzen}\label{kap:qed}
+\section{Der Hilbertraum der Quantenelektrodynamik}
+In diesem Kapitel entwickeln wir ein Modell, das sowohl die Dynamik der
+elektromagnetischen Felder als auch die zugehörigen Quellen, Ladung und
+Strom, quantenmechanisch beschreibt. Als Quellen verwenden wir die
+Ladung und den Strom des Klein-Gordon-Feldes aus der
+Kontinuitätsgleichung.
+\\
+\\
+Wir starten mit der Herleitung der Hamilton-Funktion des gekoppelten
+Systems. Wir orientieren uns dabei wie üblich an der Symmetrie, die durch
+die erweiterte Eichtransformation~\eqref{eq:erw_eich} gegeben ist. Da wir
+\(\phi\equiv0\) gewählt haben, sind das die Transformationen mit
+zeitunabhängigem \(\xi\in\mathfrak E(G)\), also
+\(\Phi\mapsto e^{i\xi}\Phi\) und \(\Af\mapsto\Af+\mathrm{grad}_\lambda(\xi)\).
+Die Hamilton-Funktion der Klein-Gordon-Theorie~\eqref{eq:kg_hamilton} ist
+unter diesen Transformationen bereits invariant, beinhaltet aber noch
+nicht die Dynamik des Feldes \(\Af\). Hierzu addieren wir die
+Hamilton-Funktion der Maxwell-Theorie ohne äußeren Strom und erhalten
+\begin{equation}\label{eq:QED-Hamilton-klassisch}
+	\begin{split}
+		H(\Phi, \pi_\Phi, \Af, \Pf) = \frac{1}{2}\Bigl(
+		&\Bigl\langle \frac{\pi_\Phi}{\mathbb A_D}, \frac{\pi_\Phi}{\mathbb A_D} \Bigr\rangle_{\lambda\mathfrak{E}}
+		+ \bigl\langle \Phi, (\Delta_\lambda^{\Af} + m^2)\Phi \bigr\rangle_{\lambda\mathfrak{E}} \\
+		&+ \Bigl\langle \frac{\Pf}{\epsilon}, \Pf \Bigr\rangle_{\lambda\mathfrak{K}}
+		+ \Bigl\langle \mathrm{rot}_\lambda\Af, \frac{\mathrm{rot}_\lambda\Af}{\mu} \Bigr\rangle_{\lambda\mathfrak{F}}\Bigr).
+	\end{split}
+\end{equation}
+Dabei ist \(\pi_\Phi=\mathbb A_D\Phi'\) wie in
+Satz~\ref{prop:kg_hamilton} der Koordinatenimpuls des
+Klein-Gordon-Feldes und \(\Pf=\epsilon\Af'\) wie in
+Kapitel~\ref{kap:maxwell} der Feldimpuls des elektromagnetischen Feldes.
+Der Maxwell-Anteil ist invariant, weil \(\mathrm{rot}_\lambda\) Gradienten
+annulliert und \(\Pf\) unverändert bleibt. Da beide Summanden invariant
+sind, ist auch die gesamte Hamilton-Funktion unter den
+Resteichtransformationen invariant.
+\begin{proposition}[Bewegungsgleichungen des gekoppelten Systems]\label{prop:QED-klassisch}
+	Die Hamilton-Gleichungen zu~\eqref{eq:QED-Hamilton-klassisch}, für
+	\((\Phi,\pi_\Phi)\) im Sinne von Satz~\ref{prop:kg_hamilton} und für
+	\((\Af,\Pf)\) im Sinne von Theorem~\ref{thm:hamiltongl}, sind
+	gleichwertig zu
+	\begin{align*}
+		\Phi''+\Delta_\lambda^{\Af}\Phi+m^2\Phi&=0,\\
+		\epsilon\,\Ef'&=\mathrm{rot}_\lambda\Tl\Bigl(\frac{\Bf}{\mu}\Bigr)-\Jf,
+	\end{align*}
+	mit \(\Ef=-\Af'\), \(\Bf=\mathrm{rot}_\lambda\Af\) und dem Strom
+	\(\Jf\) aus~\eqref{eq:kg_jedge}. Das sind die Klein-Gordon-Gleichung
+	und das Ampèresche Gesetz mit der Quelle \(\Jf\). Das Faradaysche
+	Gesetz gilt wegen \(\Bf=\mathrm{rot}_\lambda\Af\) von selbst. Die Größe
+	\(\mathrm{div}_\lambda(\epsilon\Ef)-\rho\) ist zeitlich konstant. Gilt
+	das Gaußsche Gesetz \(\mathrm{div}_\lambda(\epsilon\Ef)=\rho\) zu einem
+	Zeitpunkt, so gilt es also für alle Zeiten.
+\end{proposition}
+\begin{proof}
+	Für \((\Phi,\pi_\Phi)\) liefert Satz~\ref{prop:kg_hamilton} die
+	Klein-Gordon-Gleichung, denn der Maxwell-Anteil hängt nicht von
+	\(\Phi\) ab. Für \((\Af,\Pf)\) ist der metrische Gradient nach \(\Pf\)
+	gleich \(\Pf/\epsilon\), also \(\Af'=\Pf/\epsilon\). Der metrische
+	Gradient des Maxwell-Anteils nach \(\Af\) ist
+	\(\mathrm{rot}_\lambda\Tl(\mathrm{rot}_\lambda\Af/\mu)\). Der des
+	Klein-Gordon-Anteils ist nach Bemerkung~\ref{rem:kg_leistung} gleich
+	\(-\Jf\), denn dort wurde
+	\(\partial_{\Af(e)}\frac12\langle\Phi,\Delta_\lambda^{\Af}\Phi\rangle_{\lambda\mathfrak E}
+	=-r(e)\,r_D(e)\,\Jf(e)\) gezeigt. Also ist
+	\(\Pf'=-\mathrm{rot}_\lambda\Tl(\Bf/\mu)+\Jf\), und mit
+	\(\Pf=-\epsilon\Ef\) folgt das Ampèresche Gesetz.
+	\\
+	\\
+	Wegen \(\mathrm{rot}_\lambda\,\mathrm{grad}_\lambda=0\) ist
+	\(\mathrm{div}_\lambda\,\mathrm{rot}_\lambda\Tl
+	=-\bigl(\mathrm{rot}_\lambda\,\mathrm{grad}_\lambda\bigr)\Tl=0\). Daher
+	ist
+	\[
+	\bigl(\mathrm{div}_\lambda(\epsilon\Ef)-\rho\bigr)'
+	=-\mathrm{div}_\lambda\Jf-\rho'=0
+	\]
+	nach der Kontinuitätsgleichung~\eqref{eq:kg_kontinuitaet}.
+\end{proof}
+\noindent
+Die Kopplung über den Eichgradienten liefert also genau die
+Maxwell-Gleichungen aus Kapitel~\ref{kap:maxwell} mit dem Strom des
+Klein-Gordon-Feldes als Quelle. Da \(H\) nicht explizit von der Zeit
+abhängt, ist die Gesamtenergie erhalten, wie in
+Bemerkung~\ref{rem:kg_leistung} vorweggenommen.
+\\
+\\
+Die Quantisierung erfolgt analog zur Quantisierung der Maxwell-Theorie
+und der Klein-Gordon-Theorie. Wir starten mit dem formalen Ausdruck des
+Hamiltonoperators unserer skalaren Quantenelektrodynamik.
+\begin{definition}[Hamiltonoperator der skalaren QED]\label{def:QED-Hamilton}
+	Sei \(G\) ein metrisches Netz, \(\epsilon\in\mathfrak{K}(G)\) eine
+	positive Kantenfunktion, \(\mu\in\mathfrak F(G)\) eine positive
+	Flächenfunktion und \(m>0\). Auf einem geeigneten Teilraum
+	\(\mathfrak{D}(\hat{H}_{\mathrm{QED}})\) eines geeigneten Hilbertraums
+	\(\mathfrak{h}_{\mathrm{QED}}(G)\) ist der \textbf{Hamiltonoperator der
+		skalaren Quantenelektrodynamik}
+	\begin{equation}\label{eq:QED-Hamilton}
+		\begin{split}
+			\hat{H}_{\mathrm{QED}} = \frac{1}{2}\Biggl(
+			&-\sum_{x\in V}\frac{1}{\mathbb A_D(x)}
+			\left(\frac{\partial^2}{\partial\Phi_R(x)^2}
+			+ \frac{\partial^2}{\partial\Phi_I(x)^2}\right)
+			+ \bigl\langle \hat{\Phi}, (\Delta_\lambda^{\hat{\Af}} + m^2)\hat{\Phi} \bigr\rangle_{\lambda\mathfrak{E}} \\
+			&- \sum_{e\in E}\frac{1}{\epsilon(e)\,r(e)\,r_D(e)}
+			\frac{\partial^2}{\partial \Af(e)^2}
+			+ \Bigl\langle \mathrm{rot}_\lambda\hat{\Af},
+			\frac{\mathrm{rot}_\lambda\hat{\Af}}{\mu} \Bigr\rangle_{\lambda\mathfrak{F}}\Biggr)
+		\end{split}
+	\end{equation}
+	definiert. Hierbei ist \(\Delta_\lambda^{\hat\Af}\) der
+	Eich-Laplace-Operator, in dem die Phasen \(e^{i\Af(e)r(e)}\) als
+	Multiplikationsoperatoren wirken.
+\end{definition}
+\noindent
+Der kinetische Maxwell-Term entsteht aus
+\(\frac12\langle\hat\Pf/\epsilon,\hat\Pf\rangle_{\lambda\mathfrak K}\) mit
+dem Feldimpuls
+\(\hat\Pf(e)=-i\,\bigl(r(e)r_D(e)\bigr)^{-1}\partial/\partial\Af(e)\) aus
+Kapitel~\ref{kap:maxwell}, der kinetische Klein-Gordon-Term aus dem
+Koordinatenimpuls wie in Definition~\ref{def:KG-Feldoperatoren}. Für das
+elektromagnetische Feld verwenden wir also den Feldimpuls, für das
+Klein-Gordon-Feld den Koordinatenimpuls. Das ist nur eine Frage der
+Normierung und ändert den Operator nicht. 
+Der Hilbertraum \(\mathfrak{h}_{\mathrm{QED}}\) und der
+Definitionsbereich \(\mathfrak{D}(\hat{H}_{\mathrm{QED}})\) müssen erst
+entwickelt werden. Bis dahin betrachten wir den Definitionsbereich
+allgemein als eine Teilmenge der Menge der Abbildungen von
+\(\mathfrak{E}_\mathbb{C}\times\mathfrak{K}\) nach \(\mathbb{C}\),
+\[
+\mathfrak{D}(\hat{H}_{\mathrm{QED}}) \subset
+F(\mathfrak{E}_\mathbb{C}\times\mathfrak{K}, \mathbb{C}),
+\]
+wobei wir die komplexen Feldkomponenten \(\Phi(x)\) je nach Kontext als
+kartesisch-reelle Paare \((\Phi_R(x), \Phi_I(x))\) oder in
+Polarkoordinaten \(\Phi(x)=s(x)\,e^{i\vartheta(x)}\) schreiben.
+\\
+\\
+Wir starten mit einigen plausiblen Annahmen und tasten uns zunächst rein
+formal an den richtigen Hilbertraum heran.
+\\
+\\
+Die Resteichtransformationen
+\(\Phi\mapsto e^{i\xi}\Phi\), \(\Af\mapsto\Af+\mathrm{grad}_\lambda(\xi)\)
+mit \(\xi\in\mathfrak E(G)\) bilden eine Gruppe, die additive Gruppe
+\(\mathfrak E(G)\cong\mathbb R^{|V|}\). In der Quantenmechanik werden
+solche Gruppen durch eine stark stetige unitäre Darstellung auf einem
+geeigneten Hilbertraum realisiert. Wenn wir einen geeigneten Hilbertraum
+hätten, könnten wir eine Darstellung der Eichtransformationen
+folgendermaßen definieren.
+\begin{definition}\label{def:QED-Eichgruppe}
+	Sei \(G\) ein metrisches Netz, \(\xi\in\mathfrak{E}(G)\) und
+	\(\psi\in\mathfrak{h}_{\mathrm{QED}}\). Die Familie unitärer Operatoren
+	\(\{\hat{U}_\xi\}_{\xi\in\mathfrak{E}(G)}\), definiert durch
+	\begin{align}
+		\hat{U}_\xi(\psi)(\Phi, \Af)
+		&= \psi\bigl(e^{-i\xi}\Phi,\; \Af - \mathrm{grad}_\lambda(\xi)\bigr),
+		\label{eq:QED-Uxi-kartesisch} \\
+		\hat{U}_\xi(\psi)(s, \vartheta, \Af)
+		&= \psi\bigl(s,\; \vartheta - \xi,\; \Af - \mathrm{grad}_\lambda(\xi)\bigr)
+		\label{eq:QED-Uxi-polar}
+	\end{align}
+	in kartesischen Koordinaten und in Polarkoordinaten, heißt
+	\textbf{kanonische Darstellung der Resteichtransformationen} oder kurz
+	\textbf{Eichgruppe}.
+\end{definition}
+\noindent
+Wie in den Kapiteln~\ref{kap:maxwell} und~\ref{kap:kleingordon} wird der
+Zustand mit dem inversen Argument ausgewertet. Auf dem elektromagnetischen
+Feld ist \(\hat U_\xi\) die Eichgruppe aus Kapitel~\ref{kap:maxwell}, auf
+dem Klein-Gordon-Feld der Operator \(U_\xi\) aus
+Satz~\ref{prop:KG-Eichkovarianz}.
+\\
+\\Wir nehmen an, dass wir nach der vollständigen Konstruktion des
+Hilbertraums \(\mathfrak{h}_{\mathrm{QED}}\) nachweisen können, dass die
+Operatoren \(\{\hat{U}_\xi\}_{\xi\in\mathfrak{E}(G)}\) tatsächlich die
+geforderten Eigenschaften haben. Als Nächstes berechnen wir den formalen
+Kommutator mit dem Hamiltonoperator und den infinitesimalen Erzeuger der
+Eichgruppe.
+\begin{proposition}\label{prop:QED-Eich-Invarianz}
+	Sei \(G\) ein metrisches Netz, \(\epsilon\in\mathfrak{K}(G)\),
+	\(\mu\in\mathfrak F(G)\) positiv und
+	\(\{\hat{U}_\xi\}_{\xi\in\mathfrak{E}(G)}\) wie in
+	Definition~\ref{def:QED-Eichgruppe}. Dann gilt:
+	\begin{enumerate}
+		\item Für alle \(\xi\in\mathfrak{E}(G)\) und alle
+		\(\psi\in C^2(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G),\mathbb{C})\)
+		ist
+		\begin{equation}\label{eq:QED-HU-comm}
+			[\hat{H}_{\mathrm{QED}}, \hat{U}_\xi]\psi = 0.
+		\end{equation}
+		\item Die Abbildung \(\xi\mapsto\hat{U}_\xi\) ist ein
+		Gruppenhomomorphismus von \((\mathfrak{E}(G),+)\) in die Gruppe der
+		invertierbaren linearen Operatoren auf
+		\(F(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G),\mathbb{C})\).
+		\item Für alle
+		\(\psi\in C^1(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G),\mathbb{C})\)
+		ist
+		\begin{equation}\label{eq:QED-Eichgenerator}
+			i\,\frac{\mathrm d}{\mathrm dt}\,\hat U_{t\xi}\,\psi\Big|_{t=0}
+			=\bigl\langle\xi,\hat G\bigr\rangle_{\lambda\mathfrak E}\,\psi,
+			\qquad
+			\hat G(x)=\mathrm{div}_\lambda\bigl(\epsilon\hat\Ef\bigr)(x)-\hat\rho(x),
+		\end{equation}
+		mit dem elektrischen Feldoperator \(\hat\Ef=-\hat\Pf/\epsilon\) aus
+		Kapitel~\ref{kap:maxwell} und der Ladungsdichte
+		\(\hat\rho=\hat q/\mathbb A_D\) aus
+		Definition~\ref{def:KG-Ladungsoperator}. Formal ist also
+		\(\hat U_\xi=\exp\bigl(-i\langle\xi,\hat G\rangle_{\lambda\mathfrak E}\bigr)\).
+	\end{enumerate}
+\end{proposition}
+\begin{proof}
+	Sei \(g(\Phi,\Af)=\bigl(e^{i\xi}\Phi,\Af+\mathrm{grad}_\lambda(\xi)\bigr)\).
+	Dann ist \(\hat U_\xi\psi=\psi\circ g^{-1}\). Wir zerlegen
+	\(\hat H_{\mathrm{QED}}=\hat T+V\) in die beiden kinetischen Terme
+	\(\hat T\) und die Multiplikation mit dem Potential
+	\[
+	V(\Phi,\Af)=\frac12\Bigl(
+	\bigl\langle \Phi, (\Delta_\lambda^{\Af} + m^2)\Phi \bigr\rangle_{\lambda\mathfrak{E}}
+	+\Bigl\langle \mathrm{rot}_\lambda\Af,
+	\frac{\mathrm{rot}_\lambda\Af}{\mu} \Bigr\rangle_{\lambda\mathfrak{F}}\Bigr).
+	\]
+	Die Abbildung \(g\) dreht an jeder Ecke die
+	\((\Phi_R(x),\Phi_I(x))\)-Ebene um den Winkel \(\xi(x)\) und
+	verschiebt \(\Af\) um \(\mathrm{grad}_\lambda(\xi)\). Der kinetische
+	Klein-Gordon-Term ist eine Summe von Laplace-Operatoren in diesen
+	Ebenen und daher drehinvariant. Der kinetische Maxwell-Term hat
+	konstante Koeffizienten und ist daher verschiebungsinvariant. Also ist
+	\(\hat T(\psi\circ g^{-1})=(\hat T\psi)\circ g^{-1}\). Für das Potential
+	gilt \(V\circ g=V\): Der Maxwell-Anteil bleibt wegen
+	\(\mathrm{rot}_\lambda\,\mathrm{grad}_\lambda=0\) gleich, und der
+	Klein-Gordon-Anteil wegen
+	\(e^{-i\xi}\Delta_\lambda^{\Af+\mathrm{grad}_\lambda(\xi)}e^{i\xi}=\Delta_\lambda^{\Af}\)
+	nach~\eqref{eq:eichinv_delta}. Daher ist
+	\(V\,(\psi\circ g^{-1})=\bigl((V\circ g)\,\psi\bigr)\circ g^{-1}
+	=(V\psi)\circ g^{-1}\), und zusammen folgt
+	\(\hat H_{\mathrm{QED}}\hat U_\xi\psi=\hat U_\xi\hat H_{\mathrm{QED}}\psi\).
+	\\
+	\\
+	Für 2 ist
+	\(\hat U_\xi\hat U_\eta\psi(\Phi,\Af)
+	=\psi\bigl(e^{-i(\xi+\eta)}\Phi,\Af-\mathrm{grad}_\lambda(\xi+\eta)\bigr)
+	=\hat U_{\xi+\eta}\psi(\Phi,\Af)\), und \(\hat U_0\) ist die Identität.
+	\\
+	\\
+	Für 3 schreiben wir \(\Phi(x)=s(x)e^{i\vartheta(x)}\). Dann ist
+	\(\hat U_{t\xi}\psi(s,\vartheta,\Af)
+	=\psi\bigl(s,\vartheta-t\xi,\Af-t\,\mathrm{grad}_\lambda(\xi)\bigr)\),
+	und die Kettenregel liefert
+	\[
+	i\,\frac{\mathrm d}{\mathrm dt}\,\hat U_{t\xi}\psi\Big|_{t=0}
+	=-i\sum_{x\in V}\xi(x)\,\frac{\partial\psi}{\partial\vartheta(x)}
+	-i\sum_{e\in E}\mathrm{grad}_\lambda(\xi)(e)\,\frac{\partial\psi}{\partial\Af(e)} .
+	\]
+	In kartesischen Koordinaten ist
+	\(\partial_{\vartheta(x)}=\Phi_R(x)\partial_{\Phi_I(x)}-\Phi_I(x)\partial_{\Phi_R(x)}\),
+	also nach~\eqref{eq:KG-Ladungsfeldoperator}
+	\(\hat q(x)=i\,\partial_{\vartheta(x)}\). Der erste Summand ist daher
+	\(-\sum_x\xi(x)\hat q(x)=-\langle\xi,\hat\rho\rangle_{\lambda\mathfrak E}\).
+	Mit dem Feldimpuls
+	\(\hat\Pf(e)=-i\bigl(r(e)r_D(e)\bigr)^{-1}\partial/\partial\Af(e)\) ist der
+	zweite Summand
+	\[
+	\sum_{e\in E}r(e)\,r_D(e)\,\mathrm{grad}_\lambda(\xi)(e)\,\hat\Pf(e)\,\psi
+	=\bigl\langle\mathrm{grad}_\lambda(\xi),\hat\Pf\bigr\rangle_{\lambda\mathfrak K}\psi
+	=\bigl\langle\xi,-\mathrm{div}_\lambda\hat\Pf\bigr\rangle_{\lambda\mathfrak E}\psi .
+	\]
+	Mit \(\hat\Pf=-\epsilon\hat\Ef\) folgt~\eqref{eq:QED-Eichgenerator}.
+\end{proof}
+\noindent
+Der Erzeuger der Eichgruppe ist also der Operator des Gaußschen Gesetzes
+\(\mathrm{div}_\lambda(\epsilon\Ef)=\rho\), der den Gaußoperator aus
+Definition~\ref{def:gaussoperator} um die Ladung der Materie ergänzt.
+Nach Satz~\ref{prop:QED-klassisch} ist die klassische Größe
+\(\mathrm{div}_\lambda(\epsilon\Ef)-\rho\) erhalten. Ihr Gegenstück in der
+Quantentheorie ist \eqref{eq:QED-HU-comm}: \(\hat H_{\mathrm{QED}}\)
+vertauscht mit der Eichgruppe und damit formal mit \(\hat G\).
+\\
+\\
+\noindent
+Der Erzeuger \(\hat G\) steht in enger Verbindung mit dem Gaußschen
+Gesetz. In der klassischen Maxwell-Theorie in Potentialformulierung wird
+dieses zu einer Anfangsbedingung. Im Rahmen der Quantisierung führt es zum
+ersten Hinweis für die Konstruktion von \(\mathfrak{h}_{\mathrm{QED}}\).
+\\
+\\
+Folgen wir formal der Heisenbergschen Bewegungsgleichung, so ist
+\(\hat G\) wegen \eqref{eq:QED-HU-comm} unter der Dynamik der
+Schrödinger-Gleichung \(i\psi'=\hat{H}_{\mathrm{QED}}\psi\) erhalten.
+Zusammen mit der Kontinuitätsgleichung aus
+Theorem~\ref{thm:KG-QM-Kontinuitaet} folgt
+\[
+\bigl(\mathrm{div}_\lambda(\epsilon\hat\Ef)\bigr)'=\hat\rho'
+=-\mathrm{div}_\lambda\hat\Jf .
+\]
+Das ist die Divergenz des Ampèreschen Gesetzes mit dem Klein-Gordon-Strom
+als Quelle. Daraus folgt aber nicht, dass \(\hat G=0\) ist. Der Wunsch
+nach der Gültigkeit des Gaußschen Gesetzes führt uns zu der Forderung,
+dass für jeden physikalischen Zustand \(\psi\) gilt
+\[
+\hat G(x)\,\psi = 0 \qquad\text{für alle } x\in V .
+\]
+Wir untersuchen, welche Funktionen diese Bedingung erfüllen. Hierzu
+betrachten wir formal die Beziehung zwischen \(\hat G\) und der
+Eichgruppe. Da die \(\hat G(x)\) miteinander vertauschen, ist
+\[
+\hat{U}_\xi = e^{-i\langle\xi,\hat G\rangle_{\lambda\mathfrak E}}
+= \prod_{x\in V}e^{-i\,\xi(x)\,\mathbb A_D(x)\,\hat{G}(x)} .
+\]
+Hätten wir einen Hilbertraum, auf dem diese Exponentiale definiert sind,
+so wäre \(\hat G\psi=0\) gleichbedeutend mit \(\hat{U}_\xi\psi = \psi\) für
+alle \(\xi\in\mathfrak{E}(G)\). Ein stetiges \(\psi\) müsste dann auf den
+Bahnen der Eichgruppe
+\begin{equation}\label{eq:eichbahn}
+	\bigl\{\bigl(e^{i\xi}\Phi,\; \Af + \mathrm{grad}_\lambda(\xi)\bigr):
+	\xi\in\mathfrak{E}(G)\bigr\}
+\end{equation}
+im Konfigurationsraum \(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G)\)
+konstant sein. Eine direkte Folge ist, dass es in
+\(L^2(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G))\) keine solchen
+Zustände außer der Null gibt.
+\begin{corollary}\label{cor:ker_h_trivial}
+	Sei \(G\) ein metrisches Netz mit \(|V|\ge2\) und
+	\(\psi\in L^2\bigl(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G)\bigr)\)
+	mit \(\hat U_\xi\psi=\psi\) für alle \(\xi\in\mathfrak E(G)\). Dann ist
+	\(\psi=0\).
+\end{corollary}
+\begin{proof}
+	Die Operatoren \(\hat U_\xi\) sind auf \(L^2\) unitär, denn die
+	Drehungen \(\Phi\mapsto e^{-i\xi}\Phi\) und die Verschiebungen
+	\(\Af\mapsto\Af-\mathrm{grad}_\lambda(\xi)\) erhalten das
+	Lebesgue-Maß \(\Leb\). Angenommen, \(\|\psi\|>0\). Dann gibt es ein
+	\(\delta>0\), sodass die Menge \(S=\{|\psi|>\delta\}\) positives Maß
+	hat, und wegen \(\Leb(S)\le\|\psi\|^2/\delta^2\) ist dieses Maß
+	endlich. Sei \(B\subseteq S\) beschränkt mit \(\Leb(B)>0\).
+	\\
+	\\
+	Da \(|V|\ge2\) ist, gibt es ein \(\xi_0\in\mathfrak E(G)\) mit
+	\(\mathrm{grad}_\lambda(\xi_0)\neq0\). Sei \(g_n\) die Abbildung
+	\((\Phi,\Af)\mapsto\bigl(e^{in\xi_0}\Phi,\Af+n\,\mathrm{grad}_\lambda(\xi_0)\bigr)\).
+	Aus \(\hat U_{n\xi_0}\psi=\psi\) folgt \(|\psi|\circ g_n^{-1}=|\psi|\)
+	fast überall, also ist \(|\psi|>\delta\) fast überall auf \(g_n(B)\).
+	Da \(B\) beschränkt ist und die \(\Af\)-Komponente um
+	\(n\,\mathrm{grad}_\lambda(\xi_0)\) verschoben wird, gibt es unendlich
+	viele \(n\), für die die Mengen \(g_n(B)\) paarweise disjunkt sind.
+	Jede hat das Maß \(\Leb(B)\), und daher ist \(\Leb(S)=\infty\). Das
+	ist ein Widerspruch.
+\end{proof} 
 Wir zeigen als Nächstes, dass für $\xi\in\mathfrak{E}(G)$ mit $\sum_{x\in V}\xi(x)=0$ sich die unter $\hat{U}_\xi$-invarianten Funktionen $\psi$ mit wenig Mühe konstruieren lassen.
 \begin{definition}\label{def:trafo2}
 	Sei $G$ ein planares Netz mit Flächen $f$, $r>0\in\mathfrak{K}(G)$, $Q$ die Pseudoinverse von $r\mathrm{grad}$, sowie $u:\mathfrak{K}(G)\to\mathbb{R}^{|f|-1}$ mit $uu^{\mathsf T}=\mathbf{1}_{\mathbb{R}^{|f|-1}}$ und $u^{\mathsf T}u=P_{\ker(\mathrm{div}\,r)}$, und $v:\mathfrak{K}(G)\to\mathbb{R}^{|V|-1}$ mit $vv^{\mathsf T}=\mathbf{1}_{\mathbb{R}^{|V|-1}}$ und $v^{\mathsf T}v=P_{\ker(\mathrm{div}_D\,r^{-1})}$.
