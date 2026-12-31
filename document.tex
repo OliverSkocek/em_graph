@@ -629,6 +629,11 @@
 		für reelle Funktionen entfällt die Konjugation.
 	\end{definition}
 	\noindent
+	Mit \(\mathbf 1\) bezeichnen wir die konstante Funktion mit dem Wert \(1\).
+	Für \(x\in V\) sei \(\delta_x\in\mathfrak{E}(G)\) die Eckfunktion, die in
+	\(x\) den Wert \(1\) hat und sonst verschwindet.
+	\\
+	\\
 	Die Ausrichtung verbindet Eck- und Kantenfunktionen auf natürliche Weise:
 	\\
 	\begin{definition}[Gradient und Divergenz]\label{def:grad_dev}
@@ -903,7 +908,50 @@
 		Sei $f\in\ker(\mathrm{grad}_D)$. Dann gilt $f(p_D(e))=f(q_D(e))$ für
 		alle $e\in E$. Da $G^D$ nach Satz~\ref{satz: 1.1} zusammenhängend ist,
 		ist $f$ konstant. Also besteht $\ker(\mathrm{grad}_D)$ aus den
-		konstanten Flächenfunktionen.
+		konstanten Flächenfunktionen, und $\operatorname{Bild}(\mathrm{rot})$
+		besteht aus den $f\in\mathfrak{F}(G)$ mit $\sum_{A\in F}f(A)=0$.\\
+		\\
+		Auf dem Bild lässt sich eine Rechtsinverse von $\mathrm{rot}$ explizit
+		konstruieren, also eine lineare Abbildung $\mathcal{S}$ mit
+		$\mathrm{rot}(\mathcal{S}f)=f$ für alle
+		$f\in\operatorname{Bild}(\mathrm{rot})$. Eindeutig ist sie nicht, denn
+		zu $\mathcal{S}f$ kann man jeden Gradienten addieren.
+		Für $e\in A$ sei $\sigma(e,A)=+1$, wenn $A$ die Kante $e$ in
+		Pfeilrichtung durchläuft, und $-1$ sonst. Sei $\delta_e$ die
+		Kantenfunktion mit $\delta_e(e)=1$, die auf allen anderen Kanten
+		verschwindet. Dann ist $\mathrm{rot}(\delta_e)(A)=\sigma(e,A)$ für die
+		beiden Elemente $A$ mit $e\in A$ und $0$ sonst.\\
+		\\
+		Wir halten ein Element $A_0\in F$ fest. Da $G^D$ zusammenhängend
+		ist, gibt es zu jedem $A\neq A_0$
+		einen Pfad $A_0=B_0,B_1,\dots,B_m=A$ in $G^D$, der kein Element zweimal
+		trifft. Sei $e_i$ die gemeinsame Kante von $B_{i-1}$ und $B_i$ und
+		\[
+		v_A:=\sum_{i=1}^{m}\sigma(e_i,B_i)\,\delta_{e_i}.
+		\]
+		Die Rotation des $i$-ten Summanden ist
+		$\sigma(e_i,B_i)\,\sigma(e_i,B)$ auf jedem Element $B$ mit $e_i\in B$
+		und verschwindet auf allen anderen Elementen. Die Kante $e_i$ liegt nur in $B_{i-1}$ und $B_i$. Für
+		$B=B_i$ ergibt sich $\sigma(e_i,B_i)^2=1$, und für $B=B_{i-1}$ ergibt
+		sich $-1$, denn wegen der Verträglichkeit ist
+		$\sigma(e_i,B_{i-1})=-\sigma(e_i,B_i)$. Bezeichnet $1_B$ die
+		Flächenfunktion, die auf $B$ den Wert $1$ hat und sonst verschwindet, so
+		ist die Summe über $i$ eine Teleskopsumme,
+		\[
+		\mathrm{rot}(v_A)=\sum_{i=1}^{m}\bigl(1_{B_i}-1_{B_{i-1}}\bigr)
+		=1_A-1_{A_0}.
+		\]
+		Wir setzen
+		\begin{equation}\label{eq:rot-urbild}
+			\mathcal{S}f:=\sum_{A\neq A_0}f(A)\,v_A .
+		\end{equation}
+		Für $f\in\operatorname{Bild}(\mathrm{rot})$ ist dann $\mathrm{rot}(\mathcal{S}f)(A)=f(A)$ für $A\neq A_0$ und
+		$\mathrm{rot}(\mathcal{S}f)(A_0)=-\sum_{A\neq A_0}f(A)=f(A_0)$, also
+		$\mathrm{rot}(\mathcal{S}f)=f$. Da jeder Pfad eine Kante höchstens einmal
+		überquert, nimmt $v_A$ nur die Werte $0$ und $\pm1$ an, und es gilt
+		\begin{equation}\label{eq:rot-urbild-schranke}
+			|\mathcal{S}f(e)|\ \le\ \sum_{A\in F}|f(A)|\qquad\text{für alle } e\in E.
+		\end{equation}
 		Folglich ist $\mathrm{rot}$ als Abbildung nach
 		$\mathfrak{F}(G)/\mathbb{R}$ surjektiv. Ist $\mathrm{rot}(v)$
 		konstant, so ist $\mathrm{rot}(v)=0$, denn $\mathrm{rot}(v)$ ist
@@ -1000,6 +1048,8 @@
 		\]
 	\end{definition}
 	\noindent
+	Der Index $\lambda$ kennzeichnet stets die metrische Fassung eines Operators
+	oder Skalarprodukts. Er ist keine Variable.
 	$\mathrm{grad}_\lambda(u)(e)$ ist der Differenzenquotient von $u$ längs
 	der Kante $e$ der Länge $r(e)$. $\mathrm{div}_\lambda(v)(x)$ ist der Fluss
 	von $v$ durch den Rand der dualen Zelle um $x$, wobei durch jede duale
@@ -1362,7 +1412,8 @@
 		$x_1 \in \partial V$ und $x_n = x$. Wir wählen ihn so, dass $x_1$ seine
 		einzige Ecke in $\partial V$ ist. Dazu verkürzt man einen beliebigen
 		solchen Pfad auf das Stück ab seiner letzten Ecke in $\partial V$.
-		Seine Kanten $e_1,\dots,e_{n-1}$ sind ebenfalls paarweise verschieden,
+		Zwischen je zwei aufeinanderfolgenden Ecken wählen wir eine Kante, falls es
+		mehrere gibt. Diese Kanten $e_1,\dots,e_{n-1}$ sind ebenfalls paarweise verschieden,
 		und es ist $n-1 \le |V|-|\partial V|$. Wegen $u(x_1)=0$ ist nach der
 		Teleskopformel für Pfadsummen
 		\[
@@ -1545,7 +1596,7 @@
 	Bisher haben wir das Poisson-Problem auf Digraphen mit beliebigen
 	Leitwerten betrachtet. Die Elektrostatik aus der Einleitung dieses
 	Kapitels verlangt dagegen eine Geometrie. Auf einem metrischen Netz liegt
-	sie mit den Operatoren aus Kapitel~1 bereits vor, und es zeigt sich, dass
+	sie mit den Operatoren aus Kapitel~\ref{kap:netze} bereits vor, und es zeigt sich, dass
 	beide Formulierungen zusammenfallen.
 	\\
 	\begin{proposition}\label{prop:metr_poisson}
@@ -1584,7 +1635,7 @@
 		$\sum_{x}\mathbb{A}_D(x)\rho(x)=0$.
 	\end{proof}
 	\noindent
-	Die Satz hat eine anschauliche Deutung. $\mathbb{A}_D(x)\rho(x)$
+	Der Satz hat eine anschauliche Deutung. $\mathbb{A}_D(x)\rho(x)$
 	ist die Ladung in der dualen Zelle um $x$. Eine Kante $e$ verhält sich wie
 	ein leitender Streifen der Länge $r(e)$ und der Breite $r_D(e)$, und ein
 	solcher Streifen hat bei Flächenleitfähigkeit $1$ den Leitwert
@@ -1632,7 +1683,7 @@
 	invariant.
 	\\
 	\\
-	Ohne geerdete Ecke verlangt Teil~2 der Satz eine Gesamtladung Null.
+	Ohne geerdete Ecke verlangt Teil~2 des Satzes eine Gesamtladung Null.
 	Bringen wir etwa $Q$ an der Ecke $1$ und $-Q$ an der Ecke $4$ an, so ist
 	$(4I-J)(\delta_1-\delta_4)=4(\delta_1-\delta_4)$, und die Lösungen sind
 	\[
@@ -1797,7 +1848,9 @@
 	\\
 	\\
 	Das Gewicht $r(k)\,r_D(k)$ in der elektrischen Energie ist doppelt so
-	groß wie die Fläche des Kantenflächenelements. Das ist kein Fehler: Die
+	groß wie die Fläche der beiden Kantenflächenelemente von $k$ zusammen,
+	also doppelt so groß wie der Anteil $r(k)\,r_D(k)/2$, den die Kante $k$
+	zur Gesamtfläche beiträgt. Das ist kein Fehler: Die
 	Kantenfunktion $\Ef$ trägt auf jeder Kante nur die Komponente des Feldes
 	längs der Kante, während $|E|^2$ im Kontinuum beide Komponenten enthält.
 	Für ein konstantes Feld auf einem Quadratgitter mit Gitterweite $h$ ergibt
@@ -1806,7 +1859,7 @@
 	\\
 	Faradaysches und Ampèresches Gesetz bestimmen die zeitliche Entwicklung
 	der Felder. Die beiden Gaußschen Gesetze sind dagegen Nebenbedingungen.
-	Die folgende Satz zeigt, dass sie erhalten bleiben, sobald sie zur
+	Der folgende Satz zeigt, dass sie erhalten bleiben, sobald sie zur
 	Zeit \(0\) gelten, und dass dies genau dann der Fall ist, wenn die Quellen
 	die Ladung erhalten.
 	\begin{proposition}[Kontinuitätsgleichung]\label{prop:kontinuitaet}
@@ -1957,7 +2010,8 @@
 	\end{proposition}
 	\begin{proof}
 		Wegen \(\sum_A\mathbb{A}(A)\Bf(0)(A)=0\) liegt \(\Bf(0)\) im Bild von
-		\(\mathrm{rot}_\lambda\). Es gibt also ein \(\Af_0\in\mathfrak{K}(G)\)
+		\(\mathrm{rot}_\lambda\). Der 3.~Schritt im Beweis von
+		Theorem~\ref{thm:derham} benutzt die Planarität nämlich nicht. Es gibt also ein \(\Af_0\in\mathfrak{K}(G)\)
 		mit \(\mathrm{rot}_\lambda(\Af_0)=\Bf(0)\). Setze \(\phi=0\) und
 		\[
 		\Af(t)=\Af_0-\int_0^t\Ef(s)\,ds .
@@ -2020,7 +2074,7 @@
 		\]
 	\end{proposition}
 	\begin{proof}
-		Die Inklusion \(\supseteq\) ist die Bemerkung vor der Satz.
+		Die Inklusion \(\supseteq\) ist die Bemerkung vor dem Satz.
 		Sei umgekehrt \((\phi, \Af) \in \ker(T)\). Dann ist
 		\(\mathrm{rot}\bigl(r\,\Af(t)\bigr)=0\) für alle \(t\). Nach
 		Theorem~\ref{thm:derham} ist \(\ker(\mathrm{rot})=\operatorname{Bild}(\mathrm{grad})\)
@@ -2465,7 +2519,7 @@
 		bezüglich des Lebesgue-Maßes \(\Leb\) in den Koordinaten
 		\(\Af_k=\Af(k)\), \(k\in E\). Das Skalarprodukt ist gegeben durch
 		\begin{equation}
-			\langle\chi,\psi\rangle_{\mathfrak h}
+			\langle\chi,\psi\rangle_{\mathfrak{H}}
 			=\int_{\mathfrak K(G)}\overline{\chi(\Af)}\,\psi(\Af)\,d\Leb(\Af).
 		\end{equation}
 	\end{definition}
@@ -2669,7 +2723,14 @@
 		- \langle \hat{H}\psi, \hat{\Pf}\psi \rangle_{\mathfrak{H}}\bigr)
 		= i\langle \psi, [\hat{\Pf}, \hat{H}]\psi \rangle_{\mathfrak{H}}.
 		\]
-		Der Kommutator \([\hat{\Pf}, \hat{H}]\) liefert
+		Der kinetische Term von \(\hat H\) vertauscht mit \(\hat\Pf\). Für die
+		Multiplikation mit einer Funktion \(f\) von \(\Af\) ist nach \eqref{eq:pi}
+		\[
+		i\,[\hat\Pf_k,f]=\frac{1}{(r\,r_D)(k)}\,\frac{\partial f}{\partial\Af_k},
+		\]
+		also der metrische Gradient von \(f\) aus Definition~\ref{def:hamilton}.
+		Den Gradienten des magnetischen Terms und des Stromterms haben wir im
+		Beweis von Theorem~\ref{thm:hamiltongl} berechnet. Damit ist
 		\[
 		i[\hat{\Pf}, \hat{H}]
 		= -\,r_D^{-1}\mathrm{grad}_D\Bigl(\frac{\hat{\Bf}}{\mu}\Bigr) - \Jf .
@@ -2864,9 +2925,7 @@
 		Sei \(G\) ein planares metrisches Netz,
 		\(W=\operatorname{Bild}(\mathrm{grad}_\lambda)\) und
 		\(\mathfrak{K}_{\mathrm{phys}}=\ker(\mathrm{div}_\lambda\circ\epsilon)\)
-		das \(\epsilon\)-orthogonale Komplement von \(W\), 
-		\\
-		\\
+		das \(\epsilon\)-orthogonale Komplement von \(W\),
 		versehen mit dem vom Skalarprodukt \(\langle\cdot,\cdot\rangle_\epsilon\)
 		induzierten Lebesgue-Maß \(\Lebeps\). Auf ganz \(\mathfrak K(G)\) ist
 		\(\Lebeps=(\det M)^{1/2}\,\Leb\) mit \(M=\epsilon\,r\,r_D\), denn
@@ -2964,6 +3023,56 @@
 		\(\epsilon f_j\) der Moden liegen in \(\ker(\mathrm{div}_\lambda)\), wie
 		es das Gaußsche Gesetz verlangt.
 	\end{remark}
+	\begin{lemma}\label{lem:omega-schranke}
+		Sei \(G\) ein planares metrisches Netz und
+		\begin{equation}\label{eq:omega-schranke}
+			\kappa:=\Bigl(\sum_{e\in E}\frac{\epsilon(e)\,r_D(e)}{r(e)}\Bigr)^{-1}
+			\Bigl(\sum_{A\in F}\mu(A)\,\mathbb{A}(A)\Bigr)^{-1}>0 .
+		\end{equation}
+		Dann gilt \(\langle\Af,L\Af\rangle_\epsilon\ge\kappa\,\|\Af\|_\epsilon^2\)
+		für alle \(\Af\in\mathfrak{K}_{\mathrm{phys}}\). Insbesondere ist
+		\(\omega_j^2\ge\kappa\) für alle Eigenfrequenzen.
+	\end{lemma}
+	\begin{proof}
+		Sei \(\Bf:=\mathrm{rot}_\lambda\Af\) und \(f(A):=\mathbb{A}(A)\Bf(A)\).
+		Dann ist \(f=\mathrm{rot}(r\Af)\), also \(\sum_{A\in F}f(A)=0\). Mit
+		\(\mathcal{S}\) aus \eqref{eq:rot-urbild} setzen wir
+		\(v:=r^{-1}\mathcal{S}f\). Dann ist \(\mathrm{rot}_\lambda v=\Bf\), also
+		\(\Af-v\in\ker(\mathrm{rot}_\lambda)=W\). Da \(P_\epsilon\) auf \(W\)
+		verschwindet und \(\Af\) festhält, ist \(\Af=P_\epsilon v\) und damit
+		\(\|\Af\|_\epsilon\le\|v\|_\epsilon\). Aus
+		\eqref{eq:rot-urbild-schranke} und der
+		Cauchy--Schwarz-Ungleichung folgt
+		\begin{align*}
+			\|v\|_\epsilon^2
+			&=\sum_{e\in E}\frac{\epsilon(e)\,r_D(e)}{r(e)}\,|\mathcal{S}f(e)|^2
+			\ \le\ \sum_{e\in E}\frac{\epsilon(e)\,r_D(e)}{r(e)}\,
+			\Bigl(\sum_{A\in F}\mathbb{A}(A)\,|\Bf(A)|\Bigr)^2\\
+			&\le\ \kappa^{-1}\sum_{A\in F}\frac{\mathbb{A}(A)}{\mu(A)}\,|\Bf(A)|^2
+			\ =\ \kappa^{-1}\,\langle\Af,L\Af\rangle_\epsilon .\qedhere
+		\end{align*}
+	\end{proof}
+	\begin{remark}[Zur Konstruktivität der Modenbasis]\label{bem:modenbasis-konstruktiv}
+		Die Eigenwerte einer symmetrischen Matrix lassen sich beliebig genau
+		berechnen. Um Eigenvektoren zu bestimmen, muss man dagegen entscheiden,
+		ob zwei Eigenwerte übereinstimmen. Für beliebige reelle Zahlen ist das
+		konstruktiv nicht möglich. Für algebraische Zahlen ist es möglich. Sind
+		\(r\), \(r_D\), \(\mathbb{A}\), \(\epsilon\) und \(\mu\) algebraisch, wie
+		in unseren Beispielen, so lässt sich die Modenbasis also konstruieren. Im
+		allgemeinen Fall ist ihre Existenz eine klassische Aussage. Dasselbe gilt
+		für die Eigenbasen in Kapitel~\ref{kap:kleingordon}.
+		\\
+		\\
+		Eine \(\epsilon\)-Orthonormalbasis von \(\mathfrak{K}_{\mathrm{phys}}\),
+		die nicht aus Eigenvektoren besteht, lässt sich dagegen immer
+		konstruieren. Seien \(A_0\) und \(v_A\) wie im Beweis von
+		Theorem~\ref{thm:derham}. Die \(|F|-1\) Kantenfunktionen
+		\(P_\epsilon(r^{-1}v_A)\) mit \(A\ne A_0\) liegen in
+		\(\mathfrak{K}_{\mathrm{phys}}\). Sie sind linear unabhängig, denn
+		\(\mathbb{A}\,\mathrm{rot}_\lambda P_\epsilon(r^{-1}v_A)=\mathrm{rot}(v_A)\)
+		ist \(1\) auf \(A\), \(-1\) auf \(A_0\) und \(0\) sonst. Das
+		Gram-Schmidt-Verfahren liefert daraus die gesuchte Basis.
+	\end{remark}
 	\noindent
 	\begin{definition}\label{def:phys_operatoren} 
 		Sei \(\mathcal D_{\mathrm{phys}}\) der Raum der
@@ -3003,7 +3112,7 @@
 	einfach.
 	\\
 	\begin{proposition}\label{prop:reduktion} 
-		Sei \(f_1,\dots,f_n\) eine Modenbasis mit
+		Sei \(n=|F|-1\) und \(f_1,\dots,f_n\) eine Modenbasis mit
 		Eigenfrequenzen \(\omega_1,\dots,\omega_n\) und
 		\(J_j(t)=\langle f_j,\Jf(t)\rangle_{\lambda\mathfrak{K}}\). 	Dann definiert
 		\[
@@ -3320,6 +3429,7 @@
 			\sigma(\hat N_\omega)=\mathbb N_0 .
 		\end{equation}
 		Alle Spektralwerte sind Eigenwerte, $\sigma(\hat N_\omega)=\sigma_p(\hat N_\omega)$,
+		wobei $\sigma_p$ die Menge der Eigenwerte bezeichnet,
 		die Eigenräume sind eindimensional, und der Eigenraum zu $n\in\mathbb N_0$ wird von
 		$\psi_n:=\hat a_\omega^{\dagger n}\psi_0$ mit $\psi_0(q)=e^{-\omega q^2/2}$ aufgespannt.
 	\end{proposition}
@@ -3389,7 +3499,7 @@
 		bijektiv mit beschränkter Inverser
 		\(\varphi_k\mapsto(k-z)^{-1}\varphi_k\), deren Norm
 		\(1/\operatorname{dist}(z,\mathbb N_0)\) ist, also
-		\(z\in\rho(\hat N_\omega)\). Damit ist
+		\(z\) in der Resolventenmenge von \(\hat N_\omega\). Damit ist
 		\(\sigma(\hat N_\omega)=\mathbb N_0=\sigma_p(\hat N_\omega)\).
 		Ist schließlich $\hat N_\omega\psi=n\psi$ mit $\psi=\sum_kc_k\varphi_k$, so folgt
 		$(k-n)c_k=0$ für alle $k$, also $c_k=0$ für $k\neq n$ und $\psi\in\mathbb C\varphi_n$.
@@ -3831,9 +3941,16 @@
 		\\
 		Auf einem planaren Netz ist das gleichwertig dazu, dass der Fluss durch
 		jedes Element quantisiert ist, \(\mathrm{rot}(\Af)(A)\in2\pi\mathbb{Z}\)
-		für alle \(A\in F\). Denn dann gibt es ein \(n\in\mathbb{Z}^E\) mit
-		\(\mathrm{rot}(2\pi n)=\mathrm{rot}(\Af)\), und nach dem de-Rham-Satz
-		liegt \(\Af-2\pi n\) im Bild von \(\mathrm{grad}\).
+		für alle \(A\in F\). Aus \eqref{eq:Eichgradient-Kernbedingung} folgt das
+		wegen \(\mathrm{rot}\circ\mathrm{grad}=0\), denn \(\mathrm{rot}\) hat
+		ganzzahlige Einträge. Sei umgekehrt
+		\(f:=\frac{1}{2\pi}\,\mathrm{rot}(\Af)\) ganzzahlig. Da \(f\) im Bild von
+		\(\mathrm{rot}\) liegt, gilt für \(n:=\mathcal{S}f\) mit der
+		Rechtsinversen \(\mathcal S\) aus \eqref{eq:rot-urbild}
+		\(\mathrm{rot}(n)=f\). Die Funktionen \(v_A\) in \eqref{eq:rot-urbild}
+		nehmen nur die Werte \(0\) und \(\pm1\) an, also ist \(n\in\mathbb{Z}^E\).
+		Damit ist \(\mathrm{rot}(\Af-2\pi n)=0\), und nach dem de-Rham-Satz liegt
+		\(\Af-2\pi n\) im Bild von \(\mathrm{grad}\).
 	\end{remark}
 	\noindent
 	\begin{remark}
@@ -4045,7 +4162,8 @@
 		erhält man die transformierte Gleichung~\eqref{eq:eichinv_transformierte}.
 	\end{proof}
 	\noindent
-	Wir können uns somit, wie bereits in der Maxwell-Theorie, ohne
+	Mit \(\xi(t)=\int_0^t\phi(s)\,ds\) ist \(\xi\in C^2\) und
+	\(\phi-\xi'=0\). Wir können uns somit, wie bereits in der Maxwell-Theorie, ohne
 	Beschränkung der Allgemeinheit auf den Fall \(\phi \equiv 0\) beschränken
 	und werden dies von nun an so tun, um eine hamiltonsche Formulierung der
 	Theorie zu erhalten.
@@ -4680,14 +4798,26 @@
 		\(\langle v_-, v_+\rangle=\|u\|^2(1+a_-a_+)=0\).
 		\\
 		\\
-		Sind \(u_1\) und \(u_2\) orthogonale Eigenvektoren von \(L\), so sind
-		die vier daraus konstruierten Eigenvektoren von \(K\) paarweise
-		orthogonal, auch wenn \(u_1\) und \(u_2\) zum selben Eigenwert gehören.
-		Da \(L\) selbstadjungiert ist, gibt es eine Orthogonalbasis
-		\((u_i)_{i=1}^n\) aus Eigenvektoren von \(L\). Die Konstruktion liefert
-		ein Orthogonalsystem \((v_{i\pm})_{i=1}^n\) aus \(2n\) Eigenvektoren
-		von \(K\), also eine Orthogonalbasis von \(V\oplus V\). Damit hat \(K\)
-		genau die angegebenen Eigenwerte.
+		Dass \(K\) genau die angegebenen Eigenwerte hat, zeigen wir mit dem
+		charakteristischen Polynom. Eine Eigenbasis von \(L\) brauchen wir dafür
+		nicht. Mit
+		\[
+		J=\begin{pmatrix} 0 & 1\\ -1 & 0\end{pmatrix}
+		\qquad\text{gilt}\qquad JKJ^{-1}=-K .
+		\]
+		Da \(V\oplus V\) gerade Dimension hat, folgt für \(\mu\in\mathbb{R}\)
+		\[
+		\det(K-\mu)=\det(-K-\mu)=\det(K+\mu).
+		\]
+		Zusammen mit \((K-\mu)(K+\mu)=K^2-\mu^2\) und
+		\(K^2=(L+m^2)\oplus(L+m^2)\) ergibt das
+		\[
+		\det(K-\mu)^2=\det\bigl(L-(\mu^2-m^2)\bigr)^2 .
+		\]
+		Also ist \(\mu\in\sigma(K)\) genau dann, wenn
+		\(\lambda:=\mu^2-m^2\in\sigma(L)\) ist. Da \(L\) positiv semidefinit ist,
+		ist dann \(\lambda\ge0\) und \(|\mu|\ge m>0\), also
+		\(\mu=\sqrt{\lambda+m^2}\) oder \(\mu=-\sqrt{\lambda+m^2}\).
 	\end{proof}
 	\noindent
 	Die Eigenwerte von \(K\) sind Frequenzen, keine Energien. Die Energie
@@ -4794,7 +4924,7 @@
 		\[
 		\mathfrak h_{\mathrm{KG}}(G)
 		=
-		L^2\bigl(\mathfrak E_{\mathbb C}(G),\mathbb C;\Leb,\bigr),
+		L^2\bigl(\mathfrak E_{\mathbb C}(G),\mathbb C;\Leb\bigr),
 		\]
 		wobei \(\Leb\) das Lebesgue-Maß auf
 		\(\mathfrak E_{\mathbb C}(G)\cong\mathbb R^{2|V|}\) bezeichnet. Das
@@ -5343,6 +5473,14 @@
 			0 & 1
 		\end{pmatrix}.
 		\]
+		Es ist nämlich \([\hat u,\hat u^\dagger]=|a|^2+|b|^2\),
+		\([\hat v,\hat v^\dagger]=|c|^2+|d|^2\) und
+		\([\hat u,\hat v^\dagger]=a\overline c+b\overline d\). Die
+		Vertauschungsrelationen besagen also genau, dass die Zeilen der Matrix
+		orthonormal sind. Ist die Matrix unitär, so sind auch ihre Spalten
+		orthonormal, und Ausmultiplizieren ergibt
+		\(\hat u^\dagger\hat u+\hat v^\dagger\hat v
+		=\hat r_j^\dagger\hat r_j+\hat s_j^\dagger\hat s_j\).
 	\end{remark}
 	\noindent
 	Wir wählen eine Darstellung, in der der Ladungsoperator durch
@@ -5451,9 +5589,22 @@
 		- Z_j\frac{\partial}{\partial Z_j}\Bigr)
 		=\widehat U^\dagger\hat{Q}\,\widehat U .
 		\]
-		Die gemeinsamen Eigenfunktionen der \(\hat n_{j\pm}\) liegen in
-		\(\mathfrak D_{\mathrm{KG}}\) und bilden nach Satz~\ref{thm:tz-spec}
-		eine Orthonormalbasis. Daher ist \(\hat Q\) wesentlich
+		Es bleibt zu zeigen, dass die \(\hat n_{j\pm}\) eine gemeinsame
+		Orthonormalbasis aus Eigenfunktionen in \(\mathfrak D_{\mathrm{KG}}\)
+		besitzen. Für eine einzelne Mode bilden nach Satz~\ref{thm:tz-spec} und
+		dem Satz von Fubini die normierten Vektoren
+		\((\hat r_j^\dagger)^k(\hat s_j^\dagger)^l\psi_{0j}\) mit
+		\(k,l\in\mathbb N_0\) eine Orthonormalbasis. Da \(\hat A_j^\dagger\) und
+		\(\hat B_j^\dagger\) invertierbare Linearkombinationen der vertauschenden
+		Operatoren \(\hat r_j^\dagger\) und \(\hat s_j^\dagger\) sind, spannen die
+		Vektoren \((\hat A_j^\dagger)^k(\hat B_j^\dagger)^l\psi_{0j}\) mit
+		\(k+l=N\) für jedes \(N\) denselben Raum auf. Wegen
+		\([\hat A_j,\hat A_j^\dagger]=[\hat B_j,\hat B_j^\dagger]=1\),
+		\([\hat A_j,\hat B_j]=[\hat A_j,\hat B_j^\dagger]=0\) und
+		\eqref{eq:KG-vakuum} sind sie wie im Beweis von Satz~\ref{thm:tz-spec}
+		Eigenvektoren von \(\hat n_{j+}\) zum Eigenwert \(k\) und von
+		\(\hat n_{j-}\) zum Eigenwert \(l\), also paarweise orthogonal. Die
+		Produkte über alle Moden bilden die gesuchte Basis. Daher ist \(\hat Q\) wesentlich
 		selbstadjungiert, und seine Eigenwerte sind
 		\(\sum_j(m_{j+}-m_{j-})\) mit \(m_{j\pm}\in\mathbb N_0\). Das ist
 		genau \(\mathbb Z\).
@@ -5482,9 +5633,6 @@
 		Beide sind in derselben Orthonormalbasis diagonal.
 	\end{proof}
 	\noindent
-	Wir bezeichnen daher \(\hat{n}_{j+}\) als \textbf{Teilchenzahloperator}
-	(positive Ladung) und \(\hat{n}_{j-}\) als
-	\textbf{Antiteilchenzahloperator} (negative Ladung).
 	\begin{definition}\label{def:KG-Ladungskonjugation}
 		Sei \(G\) ein metrisches Netz und
 		\(\psi\in\mathfrak h_{\mathrm{KG}}(G)\). Dann nennen wir
@@ -5594,10 +5742,13 @@
 		der \((\Phi_R(x),\Phi_I(x))\)-Ebene. Sie erhält das Lebesgue-Maß und
 		ist linear, also ist \(U_\xi\) unitär und
 		\(U_\xi(\mathfrak D_{\mathrm{KG}})=\mathfrak D_{\mathrm{KG}}\). Nach dem
-		Beweis von Satz~\ref{prop:KG-Ladungsoperator} ist \(\hat q(x)\) die
-		Ableitung \(i\frac{\mathrm d}{\mathrm d\theta}\) der Drehung an der Ecke
-		\(x\), und da die \(\hat q(x)\) vertauschen, folgt die
-		Exponentialform.
+		Beweis von Satz~\ref{prop:KG-Ladungsoperator} ist
+		\(\hat q(x)=i\,\partial/\partial\theta\) mit dem Winkel \(\theta\) der
+		Ebene an der Ecke \(x\). Wie dort sieht man, dass es eine Orthonormalbasis
+		aus gemeinsamen Eigenfunktionen \(\psi\) aller \(\hat q(x)\) zu
+		Eigenwerten \(k_x\in\mathbb Z\) gibt. An jeder Ecke \(x\) hängt \(\psi\)
+		vom Winkel durch den Faktor \(e^{-ik_x\theta}\) ab. Daher ist
+		\(U_\xi\psi=e^{i\sum_x\xi(x)k_x}\psi\), und das ist die Exponentialform.
 		\\
 		\\
 		Der kinetische Term ist eine Summe von Laplace-Operatoren in den
@@ -5697,7 +5848,11 @@
 	\(2\pi\), nicht von der Wahl von \(\Af\).
 	\\
 	\\
-	Für \(\mu=\frac{3a^2}{4}\,\omega^2\) lautet das charakteristische Polynom
+	Es ist \(\frac{3a^2}{4}\Delta_\lambda^{\Af}=3I-N\), wobei \(N\) außerhalb der
+	Diagonale die Einträge \(1\) hat, bis auf \(N_{21}=e^{i\theta}\) und
+	\(N_{12}=e^{-i\theta}\), und auf der Diagonale verschwindet. Entwickelt man
+	\(\det(3I-N-\mu)\) für \(\mu=\frac{3a^2}{4}\,\omega^2\), so lautet die
+	charakteristische Gleichung
 	\[
 	(\mu-4)\Bigl(\mu\,(\mu-4)^2-8\sin^2\tfrac{\theta}{2}\Bigr)=0 .
 	\]
@@ -5861,10 +6016,12 @@
 	Definitionsbereich \(\mathfrak{D}(\hat{H}_{\mathrm{QED}})\) müssen erst
 	entwickelt werden. Bis dahin betrachten wir den Definitionsbereich
 	allgemein als eine Teilmenge der Menge der Abbildungen von
-	\(\mathfrak{E}_\mathbb{C}\times\mathfrak{K}\) nach \(\mathbb{C}\),
+	\(\mathfrak{E}_\mathbb{C}\times\mathfrak{K}\) nach \(\mathbb{C}\). Für
+	eine Menge \(X\) bezeichne \(\mathcal F(X,\mathbb{C})\) die Menge aller
+	Abbildungen von \(X\) nach \(\mathbb{C}\). Es sei also
 	\[
 	\mathfrak{D}(\hat{H}_{\mathrm{QED}}) \subset
-	F(\mathfrak{E}_\mathbb{C}\times\mathfrak{K}, \mathbb{C}),
+	\mathcal F(\mathfrak{E}_\mathbb{C}\times\mathfrak{K}, \mathbb{C}),
 	\]
 	wobei wir die komplexen Feldkomponenten \(\Phi(x)\) je nach Kontext als
 	kartesisch-reelle Paare \((\Phi_R(x), \Phi_I(x))\) oder in
@@ -5927,7 +6084,7 @@
 			\item Die Abbildung \(\xi\mapsto\hat{U}_\xi\) ist ein
 			Gruppenhomomorphismus von \((\mathfrak{E}(G),+)\) in die Gruppe der
 			invertierbaren linearen Operatoren auf
-			\(F(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G),\mathbb{C})\).
+			\(\mathcal F(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G),\mathbb{C})\).
 			\item Für alle
 			\(\psi\in C^1(\mathfrak{E}_\mathbb{C}(G)\times\mathfrak{K}(G),\mathbb{C})\)
 			ist
@@ -6303,7 +6460,19 @@
 		\(\xi_0(z)=n(z)=0\) ist \(w=\mathrm{grad}_\lambda\xi_0+2\pi\,\mathrm{grad}_\lambda n\),
 		und beide Summanden sind eindeutig bestimmt.
 	\end{proof}
-	\noindent
+	\begin{remark}\label{bem:period-konstruktiv}
+		Die Periodizität ist konstruktiv bewiesen. Die Zerlegung
+		\(w=t+\ell\) mit \(t\in\mathfrak T\) ist dagegen im Allgemeinen eine
+		klassische Aussage, denn liegt \(\xi(x)\) sehr nahe bei einem ungeraden
+		Vielfachen von \(\pi\), so lässt sich nicht entscheiden, auf welcher Seite
+		es liegt. Hat \(\xi(x)\) für jedes \(x\ne z\) einen positiven Abstand zu
+		allen ungeraden Vielfachen von \(\pi\), so lässt sich die Zerlegung
+		angeben. Die Ausnahmen bilden eine Nullmenge. Für jedes \(w\in W\) und
+		jedes \(\delta>0\) finden wir außerdem ein \(n\in\mathbb Z^V\) mit
+		\(n(z)=0\) und \(|\xi(x)-2\pi n(x)|\le\pi+\delta\). Bis auf ein
+		Gitterelement liegt \(w\) also immer in einer festen beschränkten Menge,
+		nur ist \(n\) dann nicht eindeutig.
+	\end{remark}
 	\noindent
 	Wir kommen nun zur vollen Eichinvarianz. Jedes \(\xi\in\mathfrak E(G)\)
 	zerfällt in seinen Mittelwert und einen Anteil in
@@ -6397,10 +6566,10 @@
 		\(L^2\bigl(\mathfrak E_{\mathbb C}(G)\times\mathfrak K_{\mathrm{phys}},\Leb\otimes\Lebeps\bigr)\).
 		Mit dem Ladungssektor \(\mathfrak h_0=\ker\hat Q\) aus
 		Folgerung~\ref{cor:KG-Ladungssektoren} und dem physikalischen
-		Hilbertraum \(\mathfrak h_{\mathrm{phys}}\) aus
+		Hilbertraum \(\mathfrak{H}_{\mathrm{phys}}\) aus
 		Definition~\ref{def:phys_hilbertraum} ist
 		\[
-		\mathfrak h_{\mathrm{QED}}\;\cong\;\mathfrak h_0\otimes\mathfrak h_{\mathrm{phys}} .
+		\mathfrak h_{\mathrm{QED}}\;\cong\;\mathfrak h_0\otimes\mathfrak{H}_{\mathrm{phys}} .
 		\]
 	\end{proposition}
 	\begin{proof}
@@ -6422,7 +6591,7 @@
 		\(\mathfrak h_0\otimes L^2(\mathfrak K_{\mathrm{phys}},\Lebeps)\).
 		Schließlich ist nach Kapitel~\ref{kap:maxwell} die Einschränkung auf
 		\(\mathfrak K_{\mathrm{phys}}\) ein unitärer Operator
-		\(\mathfrak h_{\mathrm{phys}}\to L^2(\mathfrak K_{\mathrm{phys}},\Lebeps)\).
+		\(\mathfrak{H}_{\mathrm{phys}}\to L^2(\mathfrak K_{\mathrm{phys}},\Lebeps)\).
 	\end{proof}
 	\noindent
 	Der Hilbertraum der skalaren Quantenelektrodynamik ist also das
@@ -6461,7 +6630,6 @@
 		\(\xi\mapsto\hat U_\xi\) nach Satz~\ref{prop:QED-Eich-Invarianz} ein
 		Gruppenhomomorphismus ist, gilt
 		\(\hat U_{(t+s)\xi}\psi=\hat U_{t\xi}\hat U_{s\xi}\psi\), und daher ist
-		\(\hat U_{(t+s)\xi}\psi=\hat U_{t\xi}\hat U_{s\xi}\psi\), und daher ist
 		\[
 		\frac{\mathrm d}{\mathrm dt}\hat U_{t\xi}\psi
 		=\hat U_{t\xi}\,\frac{\mathrm d}{\mathrm ds}\hat U_{s\xi}\psi\Big|_{s=0}
@@ -6486,7 +6654,7 @@
 	der Coulomb-Eichung \(\mathrm{div}_\lambda(\epsilon\Af)=0\). Auf ihm
 	bleiben nur die physikalisch relevanten Freiheitsgrade übrig, und nach
 	Satz~\ref{prop:QED-struktur} ist
-	\(\mathfrak h_{\mathrm{QED}}\cong\mathfrak h_0\otimes\mathfrak h_{\mathrm{phys}}\).
+	\(\mathfrak h_{\mathrm{QED}}\cong\mathfrak h_0\otimes\mathfrak{H}_{\mathrm{phys}}\).
 	Dieser Raum genügt für die weitere Analyse des Hamiltonoperators und der
 	zugehörigen Schrödinger-Gleichung.
 	\subsection*{Der Hamiltonoperator auf \texorpdfstring{\(\mathfrak h_{\mathrm{QED}}\)}{h\_QED}}
@@ -6614,10 +6782,11 @@
 		\(\mathfrak E(G)\).
 	\end{proof}
 	\noindent
-	Die Matrix \((\zeta_k(x))\) übernimmt dabei die Rolle der Pseudoinversen
-	\(Q\) eingeschränkt auf \(W\), und die Identität
-	\(\sum_k\zeta_k\zeta_k^{\mathsf T}=G_\epsilon\mathbb A_D^{-1}\) ist die
-	metrische Fassung von \(QQ^{\mathsf T}=\Delta^{-1}\).
+	Die \(\zeta_k=Q(g_k)\) sind die Spalten der Matrix von \(Q|_W\) in der Basis
+	\((g_k)\). Die Identität
+	\(\sum_k\zeta_k\zeta_k^{\mathsf T}=G_\epsilon\mathbb A_D^{-1}\) besagt also, dass
+	das Produkt von \(Q|_W\) mit seiner Transponierten bis auf den Faktor
+	\(\mathbb A_D^{-1}\) die Greensche Funktion ist.
 	\begin{corollary}\label{cor:QED-reduziert}
 		Unter dem unitären Operator \(R\) aus Satz~\ref{prop:QED-struktur}
 		wirkt \(\hat H_{\mathrm{QED}}\) auf \(\mathfrak h_{\mathrm{QED}}\) als
@@ -6645,7 +6814,7 @@
 	\(\frac12\langle\hat\rho,G_\epsilon\hat\rho\rangle_{\lambda\mathfrak E}\),
 	mit der Greenschen Funktion der Poisson-Gleichung im Medium \(\epsilon\).
 	\section{Selbstadjungiertheit des Hamiltonoperators}
-	Wir bereiten nun das zentrale Theorem dieses Kapitels vor, das die Selbstadjungiertheit des Hamiltonoperators sowie die Lösbarkeit der Schrödingergleichung in der skalaren Quantenelektrodynamik betrifft. Als Grundlage beweisen wir zunächst eine Eigenschaft des Hamiltonoperators.
+	Wir bereiten nun das zentrale Theorem dieses Kapitels vor, das die Selbstadjungiertheit des Hamiltonoperators liefert, und zeigen damit die Lösbarkeit der Schrödingergleichung in der skalaren Quantenelektrodynamik. Als Grundlage beweisen wir zunächst eine Eigenschaft des Hamiltonoperators.
 	\begin{definition}\label{def:konf-pot}
 		Sei $V \in C(\mathbb{R}^n, \mathbb{R})$. Wir nennen $V$ ein \textbf{konfinierendes Potential}, falls es eine \textbf{Wachstumsfunktion} $\omega: \mathbb{R}^+ \to \mathbb{R}^+$ gibt, sodass
 		\begin{equation}
@@ -6659,18 +6828,18 @@
 	\noindent
 	Wir folgen dem klassischen Ansatz für Schrödingeroperatoren mit konfinierenden Potentialen und zeigen ein Analogon des Rellichschen Kompaktheitssatzes.
 	\begin{lemma}\label{lem:QED-konfinierend}
-		Sei $G$ ein metrisches planares Netz, $\varepsilon,\mu>0$ und $m>0$. Sei $\hat H_{\mathrm{red}}$ der reduzierte Hamiltonoperator aus Theorem~\ref{thm:QED-reduziert}. Sein Potential ist für alle $(\Phi,\Af)\in\mathfrak E_{\mathbb C}\times\mathfrak K_{\mathrm{phys}}$ gegeben durch
+		Sei $G$ ein metrisches planares Netz, $\epsilon,\mu>0$ und $m>0$. Sei $\hat H_{\mathrm{red}}$ der reduzierte Hamiltonoperator aus Theorem~\ref{thm:QED-reduziert}. Sein Potential ist für alle $(\Phi,\Af)\in\mathfrak E_{\mathbb C}\times\mathfrak K_{\mathrm{phys}}$ gegeben durch
 		\begin{equation*}
 			V(\Phi, \Af) = \frac{1}{2} \Bigl( \bigl\langle \Phi, (\Delta_\lambda^{\Af} + m^2) \Phi \bigr\rangle_{\lambda\mathfrak{E}} + \bigl\langle \operatorname{rot}_\lambda \Af, \mu^{-1}\operatorname{rot}_\lambda \Af \bigr\rangle_{\lambda\mathfrak{F}} \Bigr).
 		\end{equation*}
-		Dann ist $V$ stetig und nichtnegativ, und mit $\|(\Phi,\Af)\|^2:=\|\Phi\|_{\lambda\mathfrak E}^2+\|\Af\|_{\varepsilon}^2$ gilt
+		Dann ist $V$ stetig und nichtnegativ, und mit $\|(\Phi,\Af)\|^2:=\|\Phi\|_{\lambda\mathfrak E}^2+\|\Af\|_{\epsilon}^2$ gilt
 		\begin{equation}\label{eq:V-quadratisch}
 			V(\Phi,\Af)\ \ge\ \tfrac12\min(m^2,\omega_1^2)\,\|(\Phi,\Af)\|^2 ,
 		\end{equation}
-		wobei $\omega_1>0$ die kleinste Eigenfrequenz des Maxwellfeldes ist. Insbesondere ist $V$ ein konfinierendes Potential im Sinne der Definition~\ref{def:konf-pot}.
+		wobei $\omega_1>0$ die kleinste Eigenfrequenz des Maxwellfeldes ist (siehe die Schranke in Hilfssatz~\ref{lem:omega-schranke}). Insbesondere ist $V$ ein konfinierendes Potential im Sinne der Definition~\ref{def:konf-pot}.
 	\end{lemma}
 	\begin{proof}
-		Die Stetigkeit folgt, weil die Einträge von $\Delta_\lambda^{\Af}$ stetig von $\Af$ abhängen. Da $\Delta_\lambda^{\Af}$ positiv semidefinit ist, gilt $\langle \Phi, (\Delta_\lambda^{\Af} + m^2) \Phi \rangle_{\lambda\mathfrak{E}}\ge m^2\|\Phi\|^2_{\lambda\mathfrak E}$. Für den magnetischen Anteil betrachte den Maxwelloperator $L=\varepsilon^{-1}\operatorname{rot}_\lambda^{\mathsf T_\lambda}\mu^{-1}\operatorname{rot}_\lambda$. Er ist bezüglich $\langle\cdot,\cdot\rangle_\varepsilon$ selbstadjungiert und positiv semidefinit, und es gilt $\langle \operatorname{rot}_\lambda \Af, \mu^{-1}\operatorname{rot}_\lambda \Af\rangle_{\lambda\mathfrak F}=\langle\Af,L\Af\rangle_\varepsilon$. Sein Kern ist $\ker\operatorname{rot}_\lambda=\operatorname{Bild}\operatorname{grad}_\lambda$ nach dem Satz von de~Rham, und dieser Raum ist $\varepsilon$-orthogonal zu $\mathfrak K_{\mathrm{phys}}$. Auf $\mathfrak K_{\mathrm{phys}}$ ist $L$ daher positiv definit mit kleinstem Eigenwert $\omega_1^2>0$. Zusammen folgt \eqref{eq:V-quadratisch}. Für $\|(\Phi, \Af)\| > R$ schätzen wir damit
+		Die Stetigkeit folgt, weil die Einträge von $\Delta_\lambda^{\Af}$ stetig von $\Af$ abhängen. Da $\Delta_\lambda^{\Af}$ positiv semidefinit ist, gilt $\langle \Phi, (\Delta_\lambda^{\Af} + m^2) \Phi \rangle_{\lambda\mathfrak{E}}\ge m^2\|\Phi\|^2_{\lambda\mathfrak E}$. Für den magnetischen Anteil betrachte den Maxwelloperator $L=\epsilon^{-1}\operatorname{rot}_\lambda^{\mathsf T_\lambda}\mu^{-1}\operatorname{rot}_\lambda$. Er ist bezüglich $\langle\cdot,\cdot\rangle_\epsilon$ selbstadjungiert und positiv semidefinit, und es gilt $\langle \operatorname{rot}_\lambda \Af, \mu^{-1}\operatorname{rot}_\lambda \Af\rangle_{\lambda\mathfrak F}=\langle\Af,L\Af\rangle_\epsilon$. Sein Kern ist $\ker\operatorname{rot}_\lambda=\operatorname{Bild}\operatorname{grad}_\lambda$ nach dem Satz von de~Rham, und dieser Raum ist $\epsilon$-orthogonal zu $\mathfrak K_{\mathrm{phys}}$. Auf $\mathfrak K_{\mathrm{phys}}$ ist $L$ positiv definit, und nach Hilfssatz~\ref{lem:omega-schranke} ist der kleinste Eigenwert $\omega_1^2\ge\kappa>0$. Zusammen folgt \eqref{eq:V-quadratisch}. Für $\|(\Phi, \Af)\| > R$ schätzen wir damit
 		\[
 		V(\Phi, \Af) \ge \frac{1}{2} \min(\omega_1^2, m^2) R^2 .
 		\]
@@ -6678,21 +6847,21 @@
 	\end{proof}
 	
 	\begin{remark}[Koordinaten]\label{rem:QED-koordinaten}
-		Um die folgenden Aussagen über Schrödingeroperatoren auf $\mathbb R^n$ anzuwenden, wählen wir Koordinaten. Sei $(h_k)_{k=1}^{N}$ eine $\varepsilon$-Orthonormalbasis von $\mathfrak K_{\mathrm{phys}}$ aus Eigenvektoren von $L$, mit $N=|E|-|V|+1$. Wir setzen
+		Um die folgenden Aussagen über Schrödingeroperatoren auf $\mathbb R^n$ anzuwenden, wählen wir Koordinaten. Sei $(h_k)_{k=1}^{N}$ eine $\epsilon$-Orthonormalbasis von $\mathfrak K_{\mathrm{phys}}$, mit $N=|E|-|V|+1$. Nach Bemerkung~\ref{bem:modenbasis-konstruktiv} lässt sie sich konstruieren. Wir setzen
 		\[
-		y_k=\langle h_k,\Af\rangle_\varepsilon,\qquad
+		y_k=\langle h_k,\Af\rangle_\epsilon,\qquad
 		y_{x,R}=\sqrt{\mathbb A_D(x)}\,\operatorname{Re}\Phi(x),\qquad
 		y_{x,I}=\sqrt{\mathbb A_D(x)}\,\operatorname{Im}\Phi(x)
 		\]
 		und $n=2|V|+N$. Dann ist $\|(\Phi,\Af)\|=|y|$, das Maß auf $\mathfrak E_{\mathbb C}\times\mathfrak K_{\mathrm{phys}}$ ist bis auf einen konstanten Faktor das Lebesguemaß auf $\mathbb R^n$, und der reduzierte Hamiltonoperator lautet
 		\[
-		\hat H_{\mathrm{red}}=-\tfrac12\Delta_y+V+K,\qquad K=\tfrac12\langle\hat\rho,G_\varepsilon\hat\rho\rangle_\lambda .
+		\hat H_{\mathrm{red}}=-\tfrac12\Delta_y+V+K,\qquad K=\tfrac12\langle\hat\rho,G_\epsilon\hat\rho\rangle_\lambda .
 		\]
-		Der Coulombterm $K$ ist kein Multiplikationsoperator, denn $\hat q(x)$ enthält Ableitungen. Er gehört daher nicht zu $V$, ist aber nichtnegativ, weil $G_\varepsilon$ positiv semidefinit ist. Da $\Phi(x)$ im Real- und Imaginärteil gleich skaliert wird, erzeugt $\hat q(x)$ eine Drehung in der Ebene $(y_{x,R},y_{x,I})$. Solche Drehungen lassen $|y|$ fest. Diese Beobachtung benutzen wir bei den Abschneide- und Glättungsfunktionen.
+		Der Coulombterm $K$ ist kein Multiplikationsoperator, denn $\hat q(x)$ enthält Ableitungen. Er gehört daher nicht zu $V$, ist aber nichtnegativ, weil $G_\epsilon$ positiv semidefinit ist. Da $\Phi(x)$ im Real- und Imaginärteil gleich skaliert wird, erzeugt $\hat q(x)$ eine Drehung in der Ebene $(y_{x,R},y_{x,I})$. Solche Drehungen lassen $|y|$ fest. Diese Beobachtung benutzen wir bei den Abschneide- und Glättungsfunktionen.
 	\end{remark}
 	Als Nächstes definieren wir die mit dem Hamiltonoperator assoziierte quadratische Form.
 	\begin{definition}\label{def:quad}
-		Sei $n \ge 1$, $V \in C(\mathbb{R}^n, \mathbb{R})$ und $D = C^\infty_0(\mathbb{R}^n, \mathbb{C})$. Für $1\le j\le p$ sei $L_j$ der Erzeuger einer Drehung in einer Koordinatenebene $(y_{\alpha_j},y_{\beta_j})$, also
+		Sei $n \ge 1$, $V \in C(\mathbb{R}^n, \mathbb{R})$ und $D = C^\infty_0(\mathbb{R}^n, \mathbb{C})$. Mit $\Leb$ bezeichnen wir das Lebesguemaß auf $\mathbb R^n$. Für $1\le j\le p$ sei $L_j$ der Erzeuger einer Drehung in einer Koordinatenebene $(y_{\alpha_j},y_{\beta_j})$, also
 		\[
 		L_j=-i\bigl(y_{\alpha_j}\partial_{\beta_j}-y_{\beta_j}\partial_{\alpha_j}\bigr),
 		\]
@@ -6703,7 +6872,7 @@
 		der zumindest auf $D$ definiert ist. 
 		Die mit $\hat{H}$  \textbf{assoziierte quadratische Form} ist die sesquilineare Form $a_{\hat{H}}: D \times D \to \mathbb{C}$, gegeben durch
 		\begin{equation}
-			a_{\hat{H}}(u, v) := \int_{\mathbb{R}^n} \left( \frac{1}{2} \nabla \overline{u} \cdot \nabla v + V \overline{u} v \right) \mathrm{d}\lambda + k(u,v)
+			a_{\hat{H}}(u, v) := \int_{\mathbb{R}^n} \left( \frac{1}{2} \nabla \overline{u} \cdot \nabla v + V \overline{u} v \right) \mathrm{d}\Leb + k(u,v)
 			\label{eq:quad-form}
 		\end{equation}
 		mit
@@ -6713,19 +6882,23 @@
 		für alle $u,v \in D$.
 	\end{definition}
 	\begin{remark}\label{rem:quad-eigenschaften}
-		Die $L_j$ bilden $D$ in sich ab und sind auf $D$ symmetrisch, wie man durch partielle Integration sieht. Daher gilt $\langle u,\hat Hv\rangle_{L^2}=a_{\hat H}(u,v)$ für alle $u,v\in D$. Schreiben wir $C=\sum_l c_l\,w_lw_l^{\mathsf T}$ mit $c_l\ge0$ und Orthonormalvektoren $w_l$, so folgt
+		Die $L_j$ bilden $D$ in sich ab und sind auf $D$ symmetrisch, wie man durch partielle Integration sieht. Daher gilt $\langle u,\hat Hv\rangle_{L^2}=a_{\hat H}(u,v)$ für alle $u,v\in D$. Für $z\in\mathbb C^p$ setzen wir
 		\[
-		k(u,u)=\frac12\sum_l c_l\,\Bigl\|\sum_j w_l(j)\,L_ju\Bigr\|_{L^2}^2\ \ge 0 .
+		q_C(z):=\frac12\sum_{i,j=1}^pC_{ij}\,\overline{z_i}\,z_j .
 		\]
+		Schreiben wir $z=a+ib$ mit $a,b\in\mathbb R^p$, so heben sich die gemischten Terme auf, weil $C$ symmetrisch ist, und es gilt $q_C(z)=\frac12\langle a,Ca\rangle+\frac12\langle b,Cb\rangle\ge0$. Mit $Lu:=(L_1u,\dots,L_pu)$ folgt
+		\begin{equation}\label{eq:k-punktweise}
+			k(u,u)=\int_{\mathbb R^n}q_C\bigl(Lu(y)\bigr)\,\mathrm d\Leb(y)\ \ge\ 0 .
+		\end{equation}
 		Ist zusätzlich $V\ge0$, so ist auch $a_{\hat H}(u,u)\ge0$.
 	\end{remark}
 	\begin{remark}
-		Der reduzierte Hamiltonoperator ist von dieser Form. In den Koordinaten aus Bemerkung~\ref{rem:QED-koordinaten} gilt $\hat q(x)=L_x$ mit $L_x=-i\bigl(y_{x,I}\partial_{y_{x,R}}-y_{x,R}\partial_{y_{x,I}}\bigr)$. % Vorzeichen und Faktor mit der Definition von \hat q in Kapitel 4 abgleichen
+		Der reduzierte Hamiltonoperator ist von dieser Form. In den Koordinaten aus Bemerkung~\ref{rem:QED-koordinaten} gilt $\hat q(x)=L_x$ mit $L_x=-i\bigl(y_{x,I}\partial_{y_{x,R}}-y_{x,R}\partial_{y_{x,I}}\bigr)$.
 		Der Skalierungsfaktor $\sqrt{\mathbb A_D(x)}$ kürzt sich dabei heraus, weil Real- und Imaginärteil gleich skaliert werden. Mit $\hat\rho(x)=\hat q(x)/\mathbb A_D(x)$ wird der Coulombterm
 		\[
-		\tfrac12\langle\hat\rho,G_\varepsilon\hat\rho\rangle_\lambda=\frac12\sum_{x,x'\in V}C_{xx'}\,L_xL_{x'},\qquad C_{xx'}=\frac{G_\varepsilon(x,x')}{\mathbb A_D(x')} .
+		\tfrac12\langle\hat\rho,G_\epsilon\hat\rho\rangle_\lambda=\frac12\sum_{x,x'\in V}C_{xx'}\,L_xL_{x'},\qquad C_{xx'}=\frac{G_\epsilon(x,x')}{\mathbb A_D(x')} .
 		\]
-		Die Matrix $C$ ist symmetrisch und positiv semidefinit, weil $G_\varepsilon$ bezüglich $\langle\cdot,\cdot\rangle_\lambda$ selbstadjungiert und positiv semidefinit ist. Für $u,v\in D$, aufgefasst als Funktionen auf $\mathfrak{E}_\mathbb{C}\times\mathfrak K_{\mathrm{phys}}$, ist die mit $\hat{H}_\text{red}$ assoziierte quadratische Form daher
+		Die Matrix $C$ ist symmetrisch und positiv semidefinit, weil $G_\epsilon$ bezüglich $\langle\cdot,\cdot\rangle_\lambda$ selbstadjungiert und positiv semidefinit ist. Für $u,v\in D$, aufgefasst als Funktionen auf $\mathfrak{E}_\mathbb{C}\times\mathfrak K_{\mathrm{phys}}$, ist die mit $\hat{H}_\text{red}$ assoziierte quadratische Form daher
 		\begin{align}
 			a(u,v) = \frac{1}{2} \int_{\mathbb R^n} \Bigl(& \nabla_\Phi \overline{u} \cdot \nabla_\Phi v + \nabla_{\Af} \overline{u} \cdot \nabla_{\Af} v \notag\\
 			&+ \bigl[ \langle \Phi, (\Delta_\lambda^{\Af} + m^2)\Phi \rangle_{\lambda\mathfrak{E}} \notag\\ 
@@ -6740,14 +6913,14 @@
 		Sei $n \ge 1$, $V \in C(\mathbb{R}^n, \mathbb{R}_{\ge0})$ ein konfinierendes Potential mit Wachstumsfunktion $\omega: \mathbb{R}^+ \to \mathbb{R}^+$ und $\hat{H}$ der Schrödingeroperator aus \eqref{eq:schroe} mit assoziierter quadratischer Form $a_{\hat{H}}$ aus \eqref{eq:quad-form}. 
 		Dann gilt für alle $R > 0$ und $\psi \in D$:
 		\begin{equation}\label{eq:poincare-konf}
-			\int_{\mathbb{R}^n \setminus B_R} |\psi|^2 \, \mathrm{d}\lambda \le \frac{1}{\omega(R)} a_{\hat{H}}(\psi, \psi),
+			\int_{\mathbb{R}^n \setminus B_R} |\psi|^2 \, \mathrm{d}\Leb \le \frac{1}{\omega(R)} a_{\hat{H}}(\psi, \psi),
 		\end{equation}
 		wobei $B_R := \{ x \in \mathbb{R}^n : \|x\| < R \}$.
 	\end{lemma}
 	\begin{proof}
 		Für $\psi \in D$ und $R > 0$ gilt aufgrund der Definition von $V$ und $\omega$:
 		\[
-		\int_{\mathbb{R}^n \setminus B_R} |\psi|^2 \, \mathrm{d}\lambda \le \frac{1}{\omega(R)} \int_{\mathbb{R}^n \setminus B_R} V(x) |\psi|^2 \, \mathrm{d}\lambda \le \frac{1}{\omega(R)} a_{\hat{H}}(\psi, \psi),
+		\int_{\mathbb{R}^n \setminus B_R} |\psi|^2 \, \mathrm{d}\Leb \le \frac{1}{\omega(R)} \int_{\mathbb{R}^n \setminus B_R} V(x) |\psi|^2 \, \mathrm{d}\Leb \le \frac{1}{\omega(R)} a_{\hat{H}}(\psi, \psi),
 		\]
 		da $a_{\hat{H}}(\psi, \psi)$ den Potentialanteil $\int V |\psi|^2$ sowie den kinetischen Term und $k(\psi,\psi)$ enthält, die nach Bemerkung~\ref{rem:quad-eigenschaften} beide nichtnegativ sind.
 	\end{proof}
@@ -6764,7 +6937,7 @@
 	\begin{proof}
 		Sei $1\le j\le n$ und $\kappa>0$. Partielle Integration ergibt
 		\[
-		2\operatorname{Re}\langle\partial_ju,y_ju\rangle_{L^2}=\int_{\mathbb R^n}y_j\,\partial_j|u|^2\,\mathrm d\lambda=-\|u\|_{L^2}^2 .
+		2\operatorname{Re}\langle\partial_ju,y_ju\rangle_{L^2}=\int_{\mathbb R^n}y_j\,\partial_j|u|^2\,\mathrm d\Leb=-\|u\|_{L^2}^2 .
 		\]
 		Damit ist
 		\[
@@ -6820,9 +6993,9 @@
 		\[
 		\|u\|_{L^2(\Omega)}^2 \le \frac{1}{\omega(R)} a_{\hat{H}}(u,u),
 		\]
-		und aus der Definition der Form folgt $\|\nabla u\|_{L^2}^2\le 2\,a_{\hat H}(u,u)$. Für die übrigen Summanden gilt wegen $\gamma^2\le1$ zunächst $\|V^{1/2}\gamma u\|^2\le\|V^{1/2}u\|^2$. Nach der Bemerkung zu Definition~\ref{def:abschneide} ist $L_j(\gamma u)=\gamma L_ju$. Mit der Zerlegung aus Bemerkung~\ref{rem:quad-eigenschaften} folgt
+		und aus der Definition der Form folgt $\|\nabla u\|_{L^2}^2\le 2\,a_{\hat H}(u,u)$. Für die übrigen Summanden gilt wegen $\gamma^2\le1$ zunächst $\|V^{1/2}\gamma u\|^2\le\|V^{1/2}u\|^2$. Nach der Bemerkung zu Definition~\ref{def:abschneide} ist $L_j(\gamma u)=\gamma L_ju$. Mit \eqref{eq:k-punktweise} folgt
 		\[
-		k(\gamma u,\gamma u)=\frac12\sum_l c_l\Bigl\|\gamma\sum_j w_l(j)L_ju\Bigr\|^2\le k(u,u).
+		k(\gamma u,\gamma u)=\int_{\mathbb R^n}\gamma^2\,q_C(Lu)\,\mathrm d\Leb\le k(u,u).
 		\]
 		Fassen wir zusammen, so erhalten wir das gesuchte Resultat:
 		\begin{align*}
@@ -6831,6 +7004,25 @@
 			&\quad+||V^\frac{1}{2} u||_{L^2(\mathbb{R}^n,\mathbb{C})}^2+k(u,u)\\
 			&\leq a_{\hat{H}}(u,u)\left(1 + \frac{\sqrt2\,C}{R\sqrt{\omega(R)}} + \frac{C^2}{2R^2\omega(R)}\right).
 		\end{align*}
+	\end{proof}
+	\noindent
+	Schneidet man eine Lösung der schwachen Gleichung $a_{\hat H}(u,\cdot)=\langle f,\cdot\rangle_{L^2}$ ab, so entstehen Zusatzterme. Der folgende Hilfssatz gibt sie an. Der Coulombterm liefert keinen Beitrag.
+	\begin{lemma}\label{lem:abschneiden-schwach}
+		Sei $\gamma$ eine $R$-Abschneidefunktion und $\hat H$ der Operator aus Definition~\ref{def:quad}. Dann gilt für alle $u,v\in D$
+		\begin{equation}\label{eq:kern-abschneiden}
+			a_{\hat H}(\gamma u,v)=a_{\hat H}(u,\gamma v)-\Bigl\langle\nabla\gamma\cdot\nabla u+\tfrac12(\Delta\gamma)u,\;v\Bigr\rangle_{L^2}.
+		\end{equation}
+	\end{lemma}
+	\begin{proof}
+		Der Potentialteil ist auf beiden Seiten derselbe. Da $\gamma$ radial ist, gilt $L_j(\gamma u)=\gamma L_ju$ und $L_j(\gamma v)=\gamma L_jv$, also $k(\gamma u,v)=k(u,\gamma v)$. Für den Gradiententeil liefert die Produktregel
+		\[
+		\nabla(\gamma\overline u)\cdot\nabla v-\nabla\overline u\cdot\nabla(\gamma v)=\overline u\,\nabla\gamma\cdot\nabla v-v\,\nabla\gamma\cdot\nabla\overline u ,
+		\]
+		und partielle Integration ergibt
+		\[
+		\int_{\mathbb R^n}\overline u\,\nabla\gamma\cdot\nabla v\,\mathrm d\Leb=-\int_{\mathbb R^n}v\,\bigl(\nabla\gamma\cdot\nabla\overline u+(\Delta\gamma)\overline u\bigr)\,\mathrm d\Leb .
+		\]
+		Zusammen mit dem Faktor $\frac12$ folgt die Behauptung.
 	\end{proof}
 	\noindent
 	Als nächstes beweisen wir einige Sätze, die uns helfen die Annäherung der $a(u,u)\leq 1$ Einheitskugel mit Elementen eines endlich dimensionalen Raums abzuschätzen.
@@ -6849,15 +7041,15 @@
 		\]
 		Dann
 		\begin{align*}
-			\int_{\mathbb{R}^n} |u(x + h) - u(x)|^2 \, d\lambda(x)
-			&\overset{\text{Jensen}}{\leq} |h|^2 \int_{\mathbb{R}^n} \int_0^1 |\nabla u(x + t h)|^2 \, dt \, d\lambda(x) \\
-			&\overset{\text{Fubini}}{=} |h|^2 \int_0^1 \int_{\mathbb{R}^n} |\nabla u(x + t h)|^2 \, d\lambda(x) \, dt \\
+			\int_{\mathbb{R}^n} |u(x + h) - u(x)|^2 \, d\Leb(x)
+			&\overset{\text{Jensen}}{\leq} |h|^2 \int_{\mathbb{R}^n} \int_0^1 |\nabla u(x + t h)|^2 \, dt \, d\Leb(x) \\
+			&\overset{\text{Fubini}}{=} |h|^2 \int_0^1 \int_{\mathbb{R}^n} |\nabla u(x + t h)|^2 \, d\Leb(x) \, dt \\
 			&= |h|^2 \|\nabla u\|_{L^2(\mathbb{R}^n)}^2.
 		\end{align*}
 	\end{proof}
 	
 	\begin{definition}\label{def:glaettung}
-		Sei $\chi \in C^1_0(\mathbb{R}^n)$ mit $\chi \geq 0$, $\int_{\mathbb{R}^n} \chi \, d\lambda = 1$, $\operatorname{supp} \chi \subset B_1(0)$, und sei $\chi$ radial, also $\chi(x)$ nur von $\|x\|$ abhängig. 
+		Sei $\chi \in C^\infty_0(\mathbb{R}^n)$ mit $\chi \geq 0$, $\int_{\mathbb{R}^n} \chi \, d\Leb = 1$, $\operatorname{supp} \chi \subset B_1(0)$, und sei $\chi$ radial, also $\chi(x)$ nur von $\|x\|$ abhängig. 
 		Für $\delta > 0$ definieren wir $\chi_\delta(x) = \delta^{-n} \chi(x/\delta)$. 
 		Diese Familie $(\chi_\delta)_{\delta > 0}$ heißt \textbf{Glättungsfunktion}.
 	\end{definition}
@@ -6871,17 +7063,17 @@
 	
 	\begin{proof}\cite[S.~29--35]{Haslinger}
 		\[
-		\|\chi_\delta * u - u\|_{L^2}^2 = \int_{\mathbb{R}^n} \left| \int_{\mathbb{R}^n} \chi_\delta(x - y) (u(y) - u(x)) \, d\lambda(y) \right|^2 d\lambda(x)
+		\|\chi_\delta * u - u\|_{L^2}^2 = \int_{\mathbb{R}^n} \left| \int_{\mathbb{R}^n} \chi_\delta(x - y) (u(y) - u(x)) \, d\Leb(y) \right|^2 d\Leb(x)
 		\]
 		\[
-		\overset{\text{Jensen}}{\leq} \int_{\mathbb{R}^n} \int_{\mathbb{R}^n} \chi_\delta(x - y) |u(y) - u(x)|^2 \, d\lambda(y) \, d\lambda(x).
+		\overset{\text{Jensen}}{\leq} \int_{\mathbb{R}^n} \int_{\mathbb{R}^n} \chi_\delta(x - y) |u(y) - u(x)|^2 \, d\Leb(y) \, d\Leb(x).
 		\]
 		Substitution $z = x - y$ (Jacobi 1) und Fubini:
 		\begin{align*}
-			&= \int_{\mathbb{R}^n} \chi_\delta(z) \int_{\mathbb{R}^n} |u(x - z) - u(x)|^2 \, d\lambda(x) \, d\lambda(z)\\
-			&\overset{\text{Hilfssatz~\ref{lem:1}}}{\leq} \|\nabla u\|_{L^2}^2 \int_{\mathbb{R}^n} \chi_\delta(z) |z|^2 \, d\lambda(z).
+			&= \int_{\mathbb{R}^n} \chi_\delta(z) \int_{\mathbb{R}^n} |u(x - z) - u(x)|^2 \, d\Leb(x) \, d\Leb(z)\\
+			&\overset{\text{Hilfssatz~\ref{lem:1}}}{\leq} \|\nabla u\|_{L^2}^2 \int_{\mathbb{R}^n} \chi_\delta(z) |z|^2 \, d\Leb(z).
 		\end{align*}
-		Da $\operatorname{supp} \chi_\delta \subset B_\delta(0)$, gilt $|z|^2 \leq \delta^2$ und somit $\int \chi_\delta(z) |z|^2 \, d\lambda(z) \leq \delta^2$.
+		Da $\operatorname{supp} \chi_\delta \subset B_\delta(0)$, gilt $|z|^2 \leq \delta^2$ und somit $\int \chi_\delta(z) |z|^2 \, d\Leb(z) \leq \delta^2$.
 	\end{proof}
 	
 	\begin{remark}\label{rem:glaettung-drehung}
@@ -6898,16 +7090,21 @@
 	
 	\begin{proof} Sei $u\in D$ mit $\operatorname{supp} u \subset B_R(0)$. Dann ist $\chi_\delta*u\in D$ und
 		\begin{align*}
-			||\nabla(\chi_\delta*u)||_{L^2(\mathbb{R}^n)}^2&=\int_{\mathbb{R}^n}\Bigl|\nabla_x \int_{\mathbb{R}^n}\chi_\delta(x-y)u(y)\mathrm{d}\lambda(y)\Bigr|^2\mathrm{d}\lambda(x)\\
-			&\overset{\text{Subst.}}{=}\int_{\mathbb{R}^n}\Bigl|\int_{\mathbb{R}^n}\chi_\delta(y)\nabla_x u(x-y)\mathrm{d}\lambda(y)\Bigr|^2\mathrm{d}\lambda(x)\\
-			&\overset{\text{Subst.}}{=}\int_{\mathbb{R}^n}\Bigl|\int_{\mathbb{R}^n}\chi_\delta(x-y)\nabla_y u(y)\mathrm{d}\lambda(y)\Bigr|^2\mathrm{d}\lambda(x)\\
-			&\overset{\text{Jensen}}{\leq}\int_{\mathbb{R}^n}\int_{\mathbb{R}^n}\chi_\delta(x-y)|\nabla u(y)|^2\mathrm{d}\lambda(y)\mathrm{d}\lambda(x)\\
-			&\overset{\text{Fubini}}{=}\int_{\mathbb{R}^n}\int_{\mathbb{R}^n}\chi_\delta(x-y)\mathrm{d}\lambda(x)\,|\nabla u(y)|^2\mathrm{d}\lambda(y)\\
-			&=\int_{\mathbb{R}^n}|\nabla u(y)|^2\mathrm{d}\lambda(y)=||\nabla u||_{L^2(\mathbb{R}^n)}^2 .
+			||\nabla(\chi_\delta*u)||_{L^2(\mathbb{R}^n)}^2&=\int_{\mathbb{R}^n}\Bigl|\nabla_x \int_{\mathbb{R}^n}\chi_\delta(x-y)u(y)\mathrm{d}\Leb(y)\Bigr|^2\mathrm{d}\Leb(x)\\
+			&\overset{\text{Subst.}}{=}\int_{\mathbb{R}^n}\Bigl|\int_{\mathbb{R}^n}\chi_\delta(y)\nabla_x u(x-y)\mathrm{d}\Leb(y)\Bigr|^2\mathrm{d}\Leb(x)\\
+			&\overset{\text{Subst.}}{=}\int_{\mathbb{R}^n}\Bigl|\int_{\mathbb{R}^n}\chi_\delta(x-y)\nabla_y u(y)\mathrm{d}\Leb(y)\Bigr|^2\mathrm{d}\Leb(x)\\
+			&\overset{\text{Jensen}}{\leq}\int_{\mathbb{R}^n}\int_{\mathbb{R}^n}\chi_\delta(x-y)|\nabla u(y)|^2\mathrm{d}\Leb(y)\mathrm{d}\Leb(x)\\
+			&\overset{\text{Fubini}}{=}\int_{\mathbb{R}^n}\int_{\mathbb{R}^n}\chi_\delta(x-y)\mathrm{d}\Leb(x)\,|\nabla u(y)|^2\mathrm{d}\Leb(y)\\
+			&=\int_{\mathbb{R}^n}|\nabla u(y)|^2\mathrm{d}\Leb(y)=||\nabla u||_{L^2(\mathbb{R}^n)}^2 .
 		\end{align*}
-		Dasselbe Argument zeigt $\|\chi_\delta*w\|_{L^2}\le\|w\|_{L^2}$ für jedes $w\in D$. Mit Bemerkung~\ref{rem:glaettung-drehung} und der Zerlegung aus Bemerkung~\ref{rem:quad-eigenschaften} folgt für den Coulombanteil
+		Für den Coulombanteil gehen wir genauso vor. Sei $w:=Lu$. Nach Bemerkung~\ref{rem:glaettung-drehung} ist $L(\chi_\delta*u)=\chi_\delta*w$. Für festes $x$ und $m:=(\chi_\delta*w)(x)$ gilt wegen $\int\chi_\delta\,\mathrm d\Leb=1$
+		\begin{align*}
+			0&\le\int_{\mathbb R^n}\chi_\delta(x-y)\,q_C\bigl(w(y)-m\bigr)\,\mathrm d\Leb(y)\\
+			&=\int_{\mathbb R^n}\chi_\delta(x-y)\,q_C\bigl(w(y)\bigr)\,\mathrm d\Leb(y)-q_C(m).
+		\end{align*}
+		Das ist die Jensensche Ungleichung für $q_C$. Integration über $x$ und der Satz von Fubini ergeben mit \eqref{eq:k-punktweise}
 		\[
-		k(\chi_\delta*u,\chi_\delta*u)=\frac12\sum_l c_l\Bigl\|\chi_\delta*\sum_j w_l(j)L_ju\Bigr\|^2\le k(u,u).
+		k(\chi_\delta*u,\chi_\delta*u)\le\int_{\mathbb R^n}\int_{\mathbb R^n}\chi_\delta(x-y)\,q_C\bigl(w(y)\bigr)\,\mathrm d\Leb(y)\,\mathrm d\Leb(x)=k(u,u).
 		\]
 		Jetzt fehlt noch die Abschätzung für den Potentialteil. Da $\chi_\delta*u-u$ seinen Träger in $B_{R+\delta}(0)$ hat, gilt dort $V^{1/2}\le C_R$, und mit $\|\nabla u\|^2\le2a_{\hat H}(u,u)$ und $\|V^{1/2}u\|^2\le a_{\hat H}(u,u)$ folgt
 		\begin{align*}
@@ -6928,6 +7125,36 @@
 		\end{align*}
 	\end{proof}
 	\noindent
+	Glätten wir eine schwache Lösung mit kompaktem Träger, so erhalten wir Testfunktionen, auf denen auch $\hat H$ konvergiert.
+	\begin{lemma}\label{lem:glaetten-schwach}
+		Sei $\hat H$ wie in Definition~\ref{def:quad}. Seien $w,g\in L^2(\mathbb R^n,\mathbb C)$ mit $\langle w,\hat H\phi\rangle_{L^2}=\langle g,\phi\rangle_{L^2}$ für alle $\phi\in D$, und $w$ verschwinde außerhalb einer Kugel $B_\varrho$. Dann ist $\chi_\delta*w\in D$ für $\delta>0$, und für $\delta\to0$ gilt in $L^2$
+		\[
+		\chi_\delta*w\to w\qquad\text{und}\qquad\hat H(\chi_\delta*w)\to g .
+		\]
+	\end{lemma}
+	\begin{proof}
+		Die Faltung mit $\chi_\delta$ ist symmetrisch und vertauscht mit $\Delta$ und nach Bemerkung~\ref{rem:glaettung-drehung} mit den $L_j$, also auch mit $K$. Nur mit $V$ vertauscht sie nicht. Für $\phi\in D$ ist daher
+		\begin{align*}
+			\langle\hat H(\chi_\delta*w),\phi\rangle_{L^2}
+			&=\langle w,\chi_\delta*(\hat H\phi)\rangle_{L^2}\\
+			&=\langle w,\hat H(\chi_\delta*\phi)\rangle_{L^2}+\langle w,\chi_\delta*(V\phi)-V(\chi_\delta*\phi)\rangle_{L^2}\\
+			&=\langle\chi_\delta*g,\phi\rangle_{L^2}+\langle V(\chi_\delta*w)-\chi_\delta*(Vw),\phi\rangle_{L^2}.
+		\end{align*}
+		Da $D$ dicht ist, folgt
+		\[
+		\hat H(\chi_\delta*w)=\chi_\delta*g+\bigl(V(\chi_\delta*w)-\chi_\delta*(Vw)\bigr).
+		\]
+		Es ist $\chi_\delta*w\to w$ und $\chi_\delta*g\to g$. Die Klammer ist an der Stelle $x$ gleich
+		\[
+		\int_{\mathbb R^n}\chi_\delta(x-y)\bigl(V(x)-V(y)\bigr)w(y)\,\mathrm d\Leb(y),
+		\]
+		und nach der Jensenschen Ungleichung ist ihre Norm höchstens
+		\[
+		\sup\bigl\{|V(x)-V(y)|:\|y\|\le\varrho,\ \|x-y\|\le\delta\bigr\}\,\|w\|_{L^2}.
+		\]
+		Da $V$ auf beschränkten Mengen gleichmäßig stetig ist, geht das gegen null.
+	\end{proof}
+	\noindent
 	Damit können wir die $L^2$-Totalbeschränktheit der Einheitskugel $a(u,u)\leq 1$ zeigen. 
 	\begin{lemma}[Rellich-Kompaktheit]\label{lem:rellich}
 		Sei $n \geq 1$, $V \in C(\mathbb{R}^n, \mathbb{R}_{\geq 0})$ mit $V(y)\ge c\,|y|^2$ für ein $c>0$, und $a_{\hat{H}}$ wie in Definition~\ref{def:quad}. 
@@ -6941,7 +7168,7 @@
 	\begin{proof}
 		Das Potential ist konfinierend mit $\omega(R)=cR^2$, und nach Hilfssatz~\ref{lem:oszillator} gilt $\|\psi\|_{L^2}\le E_0^{-1/2}$ für alle $\psi\in b_a$. Außerdem ist $\|\nabla\psi\|_{L^2}\le\sqrt2$ für $\psi\in b_a$.\\
 		\\
-		Sei $\epsilon>0$. Im ersten Schritt wählen wir nach Hilfssatz~\ref{lem:cutoff-estimate} und Hilfssatz~\ref{lem:poincare-konf} $R>0$ so, dass für die $R$-Abschneidefunktion $\gamma$ und
+		Sei $\varepsilon>0$. Im ersten Schritt wählen wir nach Hilfssatz~\ref{lem:cutoff-estimate} und Hilfssatz~\ref{lem:poincare-konf} $R>0$ so, dass für die $R$-Abschneidefunktion $\gamma$ und
 		\[
 		c_R:=1 + \frac{\sqrt2\,C}{R\sqrt{\omega(R)}} + \frac{C^2}{2R^2\omega(R)}
 		\]
@@ -6949,11 +7176,14 @@
 		\begin{equation*} 
 			A_R=\left\{\frac{\gamma\psi}{c_R}:\psi\in b_a\right\}
 		\end{equation*}
-		eine $\epsilon/3$-Annäherung von $b_{a}$ bezüglich der $L^2(\mathbb{R}^n)$-Norm ist und $A_R\subset b_{a}$. Das ist möglich, denn für $\psi\in b_a$ gilt
+		eine $\varepsilon/3$-Annäherung von $b_{a}$ bezüglich der $L^2(\mathbb{R}^n)$-Norm ist und $A_R\subset b_{a}$. Das ist möglich, denn für $\psi\in b_a$ gilt
 		\[
 		\Bigl\|\psi-\frac{\gamma\psi}{c_R}\Bigr\|\le\|\psi\|_{L^2(\mathbb R^n\setminus B_R)}+\Bigl(1-\frac1{c_R}\Bigr)\|\psi\|\le\omega(R)^{-1/2}+\Bigl(1-\frac1{c_R}\Bigr)E_0^{-1/2},
 		\]
-		und die rechte Seite geht für $R\to\infty$ gegen null. Außerdem ist $a_{\hat H}(\gamma\psi/c_R,\gamma\psi/c_R)\le a_{\hat H}(\psi,\psi)/c_R\le1$.\\
+		und die rechte Seite geht für $R\to\infty$ gegen null. Außerdem ist
+		\[
+		a_{\hat H}\Bigl(\frac{\gamma\psi}{c_R},\frac{\gamma\psi}{c_R}\Bigr)\le\frac{a_{\hat H}(\psi,\psi)}{c_R}\le1 .
+		\]
 		\\
 		Die Funktionen in $A_R$ haben Träger in $B_{2R}$. Für $0<\delta\le1$ setzen wir $C_{2R}:=\sup_{\|x\|\le2R+1}V^{1/2}(x)$ und
 		\[
@@ -6963,31 +7193,45 @@
 		\begin{equation*} 
 			D_\delta=\left\{\frac{\chi_\delta*\psi}{d_\delta}:\psi\in A_R\right\}
 		\end{equation*}
-		eine $\epsilon/3$-Annäherung von $A_R$ bezüglich der $L^2(\mathbb{R}^n)$-Norm ist und $D_\delta\subset b_{a}$. Das ist möglich, denn für $\psi\in A_R$ gilt
+		eine $\varepsilon/3$-Annäherung von $A_R$ bezüglich der $L^2(\mathbb{R}^n)$-Norm ist und $D_\delta\subset b_{a}$. Das ist möglich, denn für $\psi\in A_R$ gilt
 		\[
 		\Bigl\|\psi-\frac{\chi_\delta*\psi}{d_\delta}\Bigr\|\le\delta\|\nabla\psi\|+\Bigl(1-\frac1{d_\delta}\Bigr)\|\psi\|\le\sqrt2\,\delta+\Bigl(1-\frac1{d_\delta}\Bigr)E_0^{-1/2},
 		\]
 		und die rechte Seite geht für $\delta\to0$ gegen null.\\
 		\\
-		Abschließend machen wir die Beobachtung, dass wir eine $2\epsilon/3$-Annäherung $D_\delta$ von $b_a$ haben, deren Elemente ihren Träger in $\overline{B_{2R+1}}$ haben. Für $u\in A_R$ ist $D_\delta$ punktweise beschränkt
+		Abschließend verwenden wir das Arzelà-Ascoli Theorem in der konstruktiven Fassung \cite[Kap.~4, (5.6)]{BishopBridges1985}.
+		Für $w\in A_R$ liegt $u=\chi_\delta*w/d_\delta$ in $b_a$, hat seinen Träger in $\overline{B_{2R+1}}$, ist punktweise beschränkt
 		\begin{equation*}
-			\Bigl|\frac{\chi_{\delta} * u}{d_\delta}\Bigr|(x)
+			|u(x)|
 			\overset{\text{C.S.}}{\leq}
-			\|\chi_{\delta}\|_{L^2(\mathbb{R}^n,\mathbb{C})}
-			\|u\|_{L^2(\mathbb{R}^n,\mathbb{C})}\le\|\chi_{\delta}\|_{L^2}\,E_0^{-1/2}\quad\forall x \in \mathbb{R}^n
+			\|\chi_{\delta}\|_{L^2}\,\|w\|_{L^2}\le\|\chi_{\delta}\|_{L^2}\,E_0^{-1/2}=:K_0\quad\forall x \in \mathbb{R}^n
 		\end{equation*}
 		und gleichgradig stetig:
 		\begin{align*}
-			\Bigl|\frac{\chi_{\delta} * u(x+h)-\chi_{\delta} * u(x)}{d_\delta}\Bigr|
+			|u(x+h)-u(x)|
 			&\overset{\text{C.S.}}{\leq}
-			\|\chi_{\delta}\|_{L^2(\mathbb{R}^n,\mathbb{C})}
-			\|u(.+h)-u\|_{L^2(\mathbb{R}^n,\mathbb{C})}\\
-			&\overset{\text{Hilfssatz~\ref{lem:1}}}{\leq}|h|\, \|\chi_{\delta}\|_{L^2(\mathbb{R}^n,\mathbb{C})}\|\nabla u\|_{L^2}\\
-			&\le\sqrt2\,|h|\, \|\chi_{\delta}\|_{L^2(\mathbb{R}^n,\mathbb{C})}.
+			\|\chi_{\delta}\|_{L^2}\|w(\cdot+h)-w\|_{L^2}\\
+			&\overset{\text{Hilfssatz~\ref{lem:1}}}{\leq}\sqrt2\,\|\chi_{\delta}\|_{L^2}\,|h|=:\Lambda_0\,|h| .
 		\end{align*}
-		Wir können deshalb das Arzelà-Ascoli Theorem \cite[S.~28]{Haslinger} auf $C(\overline{B_{2R+1}},\mathbb{C})$ verwenden, um eine endliche $\eta$-Näherung $\{\phi_n: 1\leq n\leq N\}\subset D_\delta$ von $D_\delta$ bezüglich der $||.||_\infty$-Norm zu konstruieren, mit $\eta=\epsilon/\bigl(3|B_{2R+1}|^{1/2}\bigr)$. Wegen $\|f\|_{L^2(\overline{B_{2R+1}})}\le|B_{2R+1}|^{1/2}\|f\|_\infty$ ist das eine $\frac{\epsilon}{3}$-Näherung bezüglich der $L^2(\overline{B_{2R+1}},\mathbb{C})$-Norm.\\
+		Sei $X:=\overline{B_{2R+2}}$ und $S$ die Menge \emph{aller} stetigen Funktionen $g:X\to\mathbb C$, deren Real- und Imaginärteil durch $K_0$ beschränkt und Lipschitz-stetig mit Konstante $\Lambda_0$ sind. Nach dem Arzelà-Ascoli Theorem ist $S$ kompakt bezüglich $\|\cdot\|_\infty$, und es ist $u|_X\in S$ für alle $u\in D_\delta$.\\
 		\\
-		Zusammengefasst haben wir damit eine endliche $\epsilon$-Näherung von $b_a$ konstruiert, die wegen $D_\delta\subset b_a$ aus Elementen von $b_a$ besteht.
+		Eine endliche Näherung von $S$ besteht im Allgemeinen nicht aus Elementen von $b_a$. Wir glätten daher noch einmal und wählen aus. Sei $\zeta\in C^\infty_0(\mathbb R^n,[0,1])$ mit $\zeta=1$ auf $B_{2R+1}$ und Träger in $X$. Für $0<s\le1$ setzen wir
+		\[
+		J_s(g):=\chi_s*(\zeta g)\in D,\qquad g\in C(X,\mathbb C).
+		\]
+		Die Abbildung $J_s$ ist linear. Da $J_s(g)$ seinen Träger in $\overline{B_{2R+3}}$ hat und dort $V$ und die Koeffizienten der $L_j$ beschränkt sind, gibt es ein $\kappa_s$ mit $\|J_s(g)\|_{\hat H}\le\kappa_s\|g\|_\infty$, wobei $\|v\|_{\hat H}:=a_{\hat H}(v,v)^{1/2}$ ist. Als gleichmäßig stetiges Bild einer totalbeschränkten Menge ist $J_s(S)$ totalbeschränkt bezüglich $\|\cdot\|_{\hat H}$.\\
+		\\
+		Sei $\eta>0$ mit $4\eta E_0^{-1/2}\le\varepsilon/6$. Für $u\in D_\delta$ ist $J_s(u)=\chi_s*u$. Nach Hilfssatz~\ref{lem:2} und Hilfssatz~\ref{lem:3} können wir $s$ so klein wählen, dass für alle $u\in D_\delta$
+		\[
+		\|J_s(u)-u\|_{L^2}\le\sqrt2\,s\le\frac\varepsilon6\qquad\text{und}\qquad\|J_s(u)\|_{\hat H}\le1+\eta
+		\]
+		gilt. Seien $v_1,\dots,v_N\in J_s(S)\subset D$, sodass jedes Element von $J_s(S)$ von einem $v_i$ in $\|\cdot\|_{\hat H}$ höchstens den Abstand $\eta$ hat. Für jedes $i$ gilt $\|v_i\|_{\hat H}<1+3\eta$ oder $\|v_i\|_{\hat H}>1+2\eta$. Wir entscheiden uns für jedes $i$ für eine zutreffende Möglichkeit, behalten die $v_i$ der ersten Art und setzen $\phi_i:=v_i/(1+3\eta)\in b_a$.\\
+		\\
+		Zu $u\in D_\delta$ gibt es ein $i$ mit $\|J_s(u)-v_i\|_{\hat H}\le\eta$. Dann ist $\|v_i\|_{\hat H}\le1+2\eta$, also wurde $v_i$ behalten. Wegen $\|v_i-\phi_i\|_{\hat H}=3\eta\,\|\phi_i\|_{\hat H}\le3\eta$ und Hilfssatz~\ref{lem:oszillator} folgt
+		\[
+		\|u-\phi_i\|_{L^2}\le\|u-J_s(u)\|_{L^2}+E_0^{-1/2}\,\|J_s(u)-\phi_i\|_{\hat H}\le\frac\varepsilon6+4\eta E_0^{-1/2}\le\frac\varepsilon3 .
+		\]
+		Zusammengefasst haben wir damit eine endliche $\varepsilon$-Näherung von $b_a$ konstruiert, die aus Elementen von $b_a$ besteht.
 	\end{proof}
 	\noindent
 	Wir können nun das zentrale Theorem dieses Kapitels beweisen, n\"amlich die L\"osbarkeit der Schr\"odingergleichung der skalaren Quantenelektrodynamik.
@@ -6997,10 +7241,14 @@
 		\[
 		\hat{H}_F : \mathfrak{D}_{\hat{H}} \to L^2(\mathbb{R}^n,\mathbb{C})
 		\]
-		ein selbstadjungierter Operator mit kompakter Resolvente ist. Es gilt $\langle u,\hat H_Fu\rangle_{L^2}\ge E_0\|u\|_{L^2}^2$ mit $E_0$ aus Hilfssatz~\ref{lem:oszillator}.
+		ein selbstadjungierter Operator mit kompakter Resolvente ist. Es gilt
+		\[
+		\langle u,\hat H_Fu\rangle_{L^2}\ge E_0\|u\|_{L^2}^2
+		\]
+		mit $E_0$ aus Hilfssatz~\ref{lem:oszillator}.
 	\end{theorem}
 	\begin{proof}
-		Wir betrachten zunächst den Raum der Testfunktionen \(D=C_0^\infty(\mathbb{R}^n,\mathbb{C})\), versehen mit der Norm
+		Wir betrachten zunächst den Raum \(D=C_0^\infty(\mathbb{R}^n,\mathbb{C})\) der Testfunktionen, versehen mit der Norm
 		\[
 		\|u\|_{\hat{H}} = a_{\hat{H}}(u,u)^{1/2}, \qquad u \in D.
 		\]
@@ -7023,7 +7271,7 @@
 		\]
 		Also ist jede \(\|\cdot\|_{\hat{H}}\)-Cauchyfolge auch eine \(L^2\)-Cauchyfolge, und wir erhalten eine stetige lineare Abbildung $\hat{\mathfrak j}:\mathfrak{Q}_{\hat{H}}\to L^2(\mathbb{R}^n,\mathbb{C})$.\\
 		\\
-		Diese Abbildung ist injektiv. Sei dazu $(f_n)$ eine Cauchyfolge in $\|\cdot\|_{\hat H}$ mit $f_n\to0$ in $L^2$, und sei $M:=\sup_n\|f_n\|_{\hat H}$. Zu $\eta>0$ wählen wir $N$ mit $\|f_n-f_m\|_{\hat H}<\eta$ für $n,m\ge N$. Für $n,m\ge N$ gilt nach Bemerkung~\ref{rem:quad-eigenschaften}
+		Diese Abbildung ist injektiv. Sei dazu $(f_n)$ eine Cauchyfolge in $\|\cdot\|_{\hat H}$ mit $f_n\to0$ in $L^2$, und sei $M$ eine Schranke für die Normen $\|f_n\|_{\hat H}$. Zu $\eta>0$ wählen wir $N$ mit $\|f_n-f_m\|_{\hat H}<\eta$ für $n,m\ge N$. Für $n,m\ge N$ gilt nach Bemerkung~\ref{rem:quad-eigenschaften}
 		\[
 		\|f_n\|_{\hat H}^2=a_{\hat H}(f_n,f_n-f_m)+a_{\hat H}(f_n,f_m)\le M\eta+\langle\hat Hf_n,f_m\rangle_{L^2}.
 		\]
@@ -7032,7 +7280,7 @@
 		\\
 		Als nächstes sei $f\in L^2(\mathbb{R}^n)$, dann definieren wir ein lineares Funktional:
 		\begin{equation}
-			l(v) = \int_{\mathbb{R}^n}\overline{f}v\, d\lambda,\qquad v\in\mathfrak Q_{\hat H}.
+			l(v) = \int_{\mathbb{R}^n}\overline{f}v\, d\Leb,\qquad v\in\mathfrak Q_{\hat H}.
 		\end{equation}
 		Mit Hilfe der Cauchy Schwarz'schen Ungleichung und \eqref{eq:Q-in-L2} können wir zeigen, dass $l$ ein stetiges Funktional bezüglich der $\|\cdot\|_{\hat H}$-Norm ist, denn $|l(v)|\le\|f\|_{L^2}E_0^{-1/2}\|v\|_{\hat H}$. Nachdem $D$ dicht in \(\mathfrak{Q}_{\hat{H}}\) bezüglich der $||\cdot||_{\hat{H}}$-Norm ist, folgt aus dem Hilfssatz~\ref{lem:rellich} zur Rellich Kompaktheit, dass die Einheitskugel von \(\mathfrak{Q}_{\hat{H}}\) total beschränkt bezüglich der $L^2$-Norm ist. Als Konsequenz können wir die Funktionalnorm berechnen
 		\[
@@ -7081,46 +7329,65 @@
 		\end{equation*}
 		Die Definition von $\hat{\mathfrak{j}}^\dagger$ stimmt damit nach \eqref{eq:loesungsop} genau mit der von $\hat{\mathfrak{L}}$ überein.\\
 		\\
-		Nach Hilfssatz~\ref{lem:rellich} bildet $\hat{\mathfrak{j}}$ die Einheitskugel von $\mathfrak Q_{\hat H}$ auf eine bezüglich der $L^2$-Norm totalbeschränkte Menge ab, $\hat{\mathfrak{j}}$ ist also ein kompakter Operator. Da $\hat{\mathfrak L}$ beschränkt ist, bildet $\hat{\mathfrak{j}}\hat{\mathfrak{L}}$ die Einheitskugel von $L^2$ in das $|||\hat{\mathfrak{L}}|||$-fache dieser Menge ab, und damit ist auch die Komposition $\hat{\mathfrak{j}}\hat{\mathfrak{L}}$ kompakt.
+		Nach Hilfssatz~\ref{lem:rellich} bildet $\hat{\mathfrak{j}}$ die Einheitskugel von $\mathfrak Q_{\hat H}$ auf eine bezüglich der $L^2$-Norm totalbeschränkte Menge $\mathcal B$ ab, $\hat{\mathfrak{j}}$ ist also ein kompakter Operator. Wir zeigen, dass auch $T:=\hat{\mathfrak{j}}\hat{\mathfrak{L}}$ kompakt ist. Aus \eqref{eq:loesungsop} mit $v=\hat{\mathfrak L}f$ und Hilfssatz~\ref{lem:oszillator} folgt
+		\[
+		\|\hat{\mathfrak L}f\|_{\hat H}^2=\langle f,\hat{\mathfrak L}f\rangle_{L^2}\le\|f\|_{L^2}\,E_0^{-1/2}\,\|\hat{\mathfrak L}f\|_{\hat H},
+		\]
+		also $\|\hat{\mathfrak L}f\|_{\hat H}\le E_0^{-1/2}\|f\|_{L^2}$. Das Bild der Einheitskugel von $L^2$ unter $T$ liegt daher in $E_0^{-1/2}\mathcal B$. Das genügt konstruktiv noch nicht, denn eine Teilmenge einer totalbeschränkten Menge muss nicht totalbeschränkt sein.\\
+		\\
+		Sei $\eta>0$ und $v_1,\dots,v_N$ eine endliche $\eta$-Näherung von $\mathcal B$. Wir konstruieren einen endlichdimensionalen Unterraum $F\subset L^2(\mathbb R^n,\mathbb C)$, zu dem jedes $v_i$ höchstens den Abstand $\eta$ hat. Wir beginnen mit $F_0=\{0\}$. Ist $F_{i-1}$ konstruiert, so ist der Abstand von $v_i$ zu $F_{i-1}$ kleiner als $\eta$ oder größer als $\eta/2$. Im ersten Fall setzen wir $F_i:=F_{i-1}$, im zweiten nehmen wir $v_i$ zu $F_{i-1}$ hinzu. Dann leistet $F:=F_N$ das Gewünschte. Sei $\Pi$ die orthogonale Projektion auf $F$. Für $v\in\mathcal B$ gibt es ein $v_i$ mit $\|v-v_i\|_{L^2}\le\eta$, also ist $\|v-\Pi v\|_{L^2}\le2\eta$, und für alle $f\in L^2(\mathbb R^n,\mathbb C)$ folgt
+		\[
+		\|(1-\Pi)Tf\|_{L^2}\le\beta\,\|f\|_{L^2},\qquad\beta:=2\eta E_0^{-1/2}.
+		\]
+		Da $T$ und $\Pi$ symmetrisch sind, gilt mit $g:=T(1-\Pi)f$
+		\[
+		\|g\|_{L^2}^2=\langle T(1-\Pi)f,g\rangle_{L^2}=\langle f,(1-\Pi)Tg\rangle_{L^2}\le\beta\,\|f\|_{L^2}\|g\|_{L^2},
+		\]
+		also $\|Tf-T\Pi f\|_{L^2}\le\beta\|f\|_{L^2}$. Durchläuft $f$ die Einheitskugel von $L^2$, so durchläuft $\Pi f$ die Einheitskugel von $F$. Diese ist totalbeschränkt, weil $F$ endlichdimensional ist, und damit auch ihr Bild unter der gleichmäßig stetigen Abbildung $T$. Eine endliche $\eta$-Näherung dieses Bildes ist eine $(\eta+\beta)$-Näherung von $\{Tf:\|f\|_{L^2}\le1\}$. Da $\eta>0$ beliebig war, ist $T$ kompakt.
 		\\
 		\\
 		Damit wurde gezeigt, dass $\hat{\mathfrak{j}}\hat{\mathfrak{L}}$ ein positiver, symmetrischer und kompakter Operator auf $L^2(\mathbb{R}^n,\mathbb{C})$ ist. 
 		\\
 		\\
-		Die Normen der Operatoren entsprechen unserer Erwartung:
-		\begin{align*}
-			|||\hat{\mathfrak{L}}|||^2 &= \sup_{\substack{f \in L^2(\mathbb{R}^n,\mathbb{C}) \\ f \neq 0}} \Big( \frac{||\hat{\mathfrak{L}}f||_{\hat{H}}}{||f||_{L^2}}\Big)^2= \sup_{\substack{f \in L^2(\mathbb{R}^n,\mathbb{C}) \\ f \neq 0}}  \frac{a_{\hat{H}}(\hat{\mathfrak{L}}f, \hat{\mathfrak{L}}f)}{\langle f, f\rangle_{L^2}}\\&= \sup_{\substack{f \in L^2(\mathbb{R}^n,\mathbb{C}) \\ f \neq 0}}  \frac{\langle f, \hat{\mathfrak{L}}f\rangle_{L^2}}{\langle f, f\rangle_{L^2}}=|||\hat{\mathfrak{j}}\hat{\mathfrak{L}}|||
-		\end{align*}
-		Im letzten Schritt haben wir die Positivität und Symmetrie von $\hat{\mathfrak{L}}$ ausgenutzt.\\
-		Es gilt aber auch:
-		\begin{align*}
-			|||\hat{\mathfrak{j}}|||^2 &= \sup_{\substack{u \in D \\ u \neq 0}}\Big( \frac{||u||_{L^2}}{||u||_{\hat{H}}}\Big)^2= \sup_{\substack{u \in D \\ u \neq 0}} \frac{\langle u, u\rangle_{L^2}}{\langle \hat{H}u, u\rangle_{L^2}}\\&= \Big(\inf_{\substack{u \in D \\ u \neq 0}} \frac{\langle \hat{H}u, u\rangle_{L^2}}{\langle u, u\rangle_{L^2}}\Big)^{-1}=\sup_{\substack{u \in D \\ u \neq 0}} \frac{\langle \hat{\mathfrak{L}}u, u\rangle_{L^2}}{\langle u, u\rangle_{L^2}}=|||\hat{\mathfrak{j}}\hat{\mathfrak{L}}|||
-		\end{align*}
-		Im letzten Schritt haben wir wieder die Positivät von $\hat{\mathfrak{L}}$ ausgenutzt, genauso wie im Schritt davor wo wir implizit die Existenz der Quadratwurzel von $\hat{\mathfrak{L}}$ benutzt haben um die Umformung zu machen.\\
-		\\
-		Zusammengefasst gilt also:
-		\begin{equation*}
-			|||\hat{\mathfrak{j}}|||^2=|||\hat{\mathfrak{j}}\hat{\mathfrak{L}}|||=|||\hat{\mathfrak{L}}|||^2
-		\end{equation*}
 		Wir definieren abschließend $\hat{H}_F=\hat{\mathfrak{L}}^{-1}$ und $\mathfrak{D}_{\hat{H}}=\mathrm{Bild}(\hat{\mathfrak{L}})$. 
-		Dies ist ein selbstadjungierter linearer Operator, weil seine Inverse $T:=\hat{\mathfrak j}\hat{\mathfrak{L}}$ beschränkt, injektiv und selbstadjungiert ist \cite[Lemma~1.20]{Haslinger}.
+		Dies ist ein selbstadjungierter linearer Operator, weil seine Inverse $T=\hat{\mathfrak j}\hat{\mathfrak{L}}$ beschränkt, injektiv und selbstadjungiert ist \cite[Lemma~1.20]{Haslinger}.
 		Liegt nämlich $v$ im Definitionsbereich der Adjungierten von $T^{-1}$ und ist $w=(T^{-1})^\dagger v$, so gilt $\langle T^{-1}u,v\rangle=\langle u,w\rangle$ für alle $u\in\mathrm{Bild}(T)$. Mit $u=Tf$ folgt $\langle f,v\rangle=\langle Tf,w\rangle=\langle f,Tw\rangle$ für alle $f$, also $v=Tw\in\mathrm{Bild}(T)$ und $T^{-1}v=w$. Daher ist $(T^{-1})^\dagger\subset T^{-1}$, und zusammen mit der Symmetrie gilt Gleichheit. Wegen $\langle u,\hat H_Fu\rangle=a_{\hat H}(u,u)$ für $u\in\mathfrak D_{\hat H}$ folgt aus Hilfssatz~\ref{lem:oszillator} außerdem $\hat H_F\ge E_0$.
 		\\
 		\\
-		Die Resolvente $\hat H_F^{-1}=\hat{\mathfrak j}\hat{\mathfrak L}$ an der Stelle $0$ ist kompakt. Wegen der ersten Resolventengleichung:
+		Die Resolvente $\hat H_F^{-1}=T$ an der Stelle $0$ ist kompakt. Wegen der ersten Resolventengleichung:
 		\begin{equation*}
-			(T-\lambda )^{-1}-(T-\mu )^{-1}= (\lambda-\mu)(T-\lambda )^{-1}(T-\mu )^{-1}
+			(\hat H_F-\lambda )^{-1}=\bigl(1+(\lambda-\mu)(\hat H_F-\lambda )^{-1}\bigr)(\hat H_F-\mu )^{-1}
 		\end{equation*}
-		ist die Resolvente $(\hat{H}_F-\lambda)^{-1}$ für beliebiges $\lambda$ in der Resolventenmenge von $\hat{H}_F$ kompakt, wenn es das für ein einziges $\mu$ ist.	
+		ist die Resolvente $(\hat{H}_F-\lambda)^{-1}$ für beliebiges $\lambda$ in der Resolventenmenge von $\hat{H}_F$ kompakt, wenn es das für ein einziges $\mu$ ist. Denn das Bild der Einheitskugel unter $(\hat H_F-\mu)^{-1}$ ist dann totalbeschränkt, und der Operator in der Klammer ist beschränkt, bildet es also wieder auf eine totalbeschränkte Menge ab.
 	\end{proof}
 	\noindent
-	Wir wenden das Theorem nun auf den reduzierten Hamiltonoperator an. Dabei ist zu beachten, dass der physikalische Hilbertraum nur aus Wellenfunktionen mit Gesamtladung null besteht.
-	\begin{corollary}\label{cor:QED-selbstadjungiert}
-		Sei $G$ ein metrisches planares Netz, $\varepsilon,\mu>0$, $m>0$ und $\hat H_{\mathrm{red}}$ der reduzierte Hamiltonoperator aus Theorem~\ref{thm:QED-reduziert} auf den unter der globalen Phase invarianten Testfunktionen. Dann besitzt $\hat H_{\mathrm{red}}$ eine selbstadjungierte Erweiterung $\hat H_F$ auf $\mathfrak h_{\mathrm{QED}}$ mit kompakter Resolvente und
+	Die Friedrichs-Erweiterung ist sogar die einzige selbstadjungierte Erweiterung von $\hat H$. Sie ist also schon durch den Differentialausdruck auf den Testfunktionen festgelegt.
+	\begin{theorem}[Wesentliche Selbstadjungiertheit]\label{thm:kern}
+		Unter den Voraussetzungen von Theorem~\ref{thm:friedrichs} ist $\hat H$ auf $D$ wesentlich selbstadjungiert. Der Abschluss von $\hat H$ ist $\hat H_F$, und $\hat H_F$ ist die einzige selbstadjungierte Erweiterung von $\hat H$.
+	\end{theorem}
+	\begin{proof}
+		Sei $u\in\mathfrak D_{\hat H}$ und $f:=\hat H_Fu$, also $a_{\hat H}(u,v)=\langle f,v\rangle_{L^2}$ für alle $v\in D$. Wir konstruieren zu jedem $\eta>0$ ein $v\in D$ mit $\|v-u\|_{L^2}\le\eta$ und $\|\hat Hv-f\|_{L^2}\le\eta$.\\
+		\\
+		Sei $\gamma(x)=\varphi_1(\|x\|/R)$ mit $R\ge1$ wie in der Bemerkung zu Definition~\ref{def:abschneide}. Dann gibt es ein von $R$ unabhängiges $C'$ mit $\|\nabla\gamma\|\le C'/R$ und $|\Delta\gamma|\le C'/R^2$. Nach Hilfssatz~\ref{lem:cutoff-estimate} und wegen $\|\nabla u\|_{L^2}^2\le2a_{\hat H}(u,u)$ sind beide Seiten von \eqref{eq:kern-abschneiden} in $u$ stetig bezüglich $\|\cdot\|_{\hat H}$. Die Gleichung gilt daher für alle $u\in\mathfrak Q_{\hat H}$. Für unser $u$ und $w:=\gamma u$ folgt
+		\[
+		\langle w,\hat Hv\rangle_{L^2}=a_{\hat H}(w,v)=\langle g,v\rangle_{L^2}\quad\text{für alle }v\in D
+		\]
+		mit $g:=\gamma f-\nabla\gamma\cdot\nabla u-\tfrac12(\Delta\gamma)u$. Es ist $\|w-u\|_{L^2}\le\|(1-\gamma)u\|_{L^2}$ und
+		\[
+		\|g-f\|_{L^2}\le\|(1-\gamma)f\|_{L^2}+\frac{C'}{R}\|\nabla u\|_{L^2}+\frac{C'}{2R^2}\|u\|_{L^2}.
+		\]
+		Wir wählen $R$ so groß, dass beides höchstens $\eta/2$ ist, und danach nach Hilfssatz~\ref{lem:glaetten-schwach} ein $\delta>0$ mit $\|\chi_\delta*w-w\|_{L^2}\le\eta/2$ und $\|\hat H(\chi_\delta*w)-g\|_{L^2}\le\eta/2$. Dann leistet $v:=\chi_\delta*w$ das Verlangte.\\
+		\\
+		Da $\hat H_F$ abgeschlossen ist, ist $\hat H_F$ also der Abschluss von $\hat H$. Jede selbstadjungierte Erweiterung $A$ von $\hat H$ ist abgeschlossen und umfasst daher $\hat H_F$. Aus $\hat H_F\subset A$ folgt $A=A^\dagger\subset\hat H_F^\dagger=\hat H_F$, also $A=\hat H_F$.
+	\end{proof}
+	\noindent
+	Wir wenden beide Theoreme nun auf den reduzierten Hamiltonoperator an. Dabei ist zu beachten, dass der physikalische Hilbertraum nur aus Wellenfunktionen mit Gesamtladung null besteht.
+	\begin{theorem}[Selbstadjungiertheit des Hamiltonoperators der skalaren QED]\label{cor:QED-selbstadjungiert}
+		Sei $G$ ein metrisches planares Netz, $\epsilon,\mu>0$, $m>0$ und $\hat H_{\mathrm{red}}$ der reduzierte Hamiltonoperator aus Theorem~\ref{thm:QED-reduziert} auf dem Raum $D_{\mathrm{inv}}$ der unter der globalen Phase invarianten Testfunktionen. Dann ist $\hat H_{\mathrm{red}}$ in $\mathfrak h_{\mathrm{QED}}$ wesentlich selbstadjungiert. Seine einzige selbstadjungierte Erweiterung $\hat H_F$ hat eine kompakte Resolvente, und es gilt
 		\[
 		\langle\psi,\hat H_F\psi\rangle\ \ge\ E_0\,\|\psi\|^2,\qquad E_0=\tfrac n2\min(m,\omega_1),\quad n=|V|+|E|+1 .
 		\]
-	\end{corollary}
+	\end{theorem}
 	\begin{proof}
 		In den Koordinaten aus Bemerkung~\ref{rem:QED-koordinaten} ist $\hat H_{\mathrm{red}}=-\frac12\Delta_y+V+K$ von der Form aus Definition~\ref{def:quad}, und nach Hilfssatz~\ref{lem:QED-konfinierend} gilt $V(y)\ge c|y|^2$ mit $c=\frac12\min(m^2,\omega_1^2)$. Das Maß auf $\mathfrak E_{\mathbb C}\times\mathfrak K_{\mathrm{phys}}$ ist bis auf einen konstanten Faktor das Lebesguemaß, nach Definition~\ref{def:QED2} und Satz~\ref{prop:QED-struktur}
 		ist $\mathfrak h_{\mathrm{QED}}$ daher unitär äquivalent zu
@@ -7138,35 +7405,72 @@
 			\item $D_{\mathrm{inv}}$ ist dicht in $L^2_{\mathrm{inv}}$. Die Mittelung $P u:=\frac1{2\pi}\int_0^{2\pi}U_\theta u\,\mathrm d\theta$ bildet $D$ nach $D_{\mathrm{inv}}$ ab, denn Drehungen erhalten Glattheit und kompakten Träger. Außerdem ist $P$ die orthogonale Projektion auf $L^2_{\mathrm{inv}}$. Ist $\psi\in L^2_{\mathrm{inv}}$ und $u_k\in D$ mit $u_k\to\psi$, so folgt $Pu_k\to P\psi=\psi$.
 			\item $\hat H_{\mathrm{red}}$ vertauscht auf $D$ mit $U_\theta$. Der Laplaceoperator ist drehinvariant, $V$ ist nach Satz~\ref{prop:QED-eichinvariant} invariant unter der globalen Phase, und jedes $L_x$ vertauscht mit $U_\theta$, weil Drehungen in derselben oder in verschiedenen Ebenen miteinander vertauschen. Daher bildet $\hat H_{\mathrm{red}}$ den Raum $D_{\mathrm{inv}}$ in sich ab.
 			\item Die Hilfssätze \ref{lem:poincare-konf}, \ref{lem:oszillator}, \ref{lem:cutoff-estimate} und \ref{lem:3} gelten für alle $u\in D$, insbesondere für $u\in D_{\mathrm{inv}}$.
-			\item Im Beweis von Hilfssatz~\ref{lem:rellich} bleiben alle konstruierten Funktionen invariant, wenn $\psi$ es ist. Da $\gamma$ und $\chi_\delta$ radial sind, gilt $U_\theta(\gamma\psi)=\gamma\,U_\theta\psi$ und $U_\theta(\chi_\delta*\psi)=\chi_\delta*U_\theta\psi$. Damit liegen $A_R$ und $D_\delta$ in $b_a\cap D_{\mathrm{inv}}$, und die endliche Näherung besteht aus invarianten Funktionen. Die Einheitskugel $b_a\cap D_{\mathrm{inv}}$ ist also totalbeschränkt.
+			\item Die Einheitskugel $b_a\cap D_{\mathrm{inv}}$ ist totalbeschränkt. Nach der zweiten Beobachtung gilt $a_{\hat H}(U_\theta u,U_\theta v)=a_{\hat H}(u,v)$ für $u,v\in D$. Mit der Dreiecksungleichung folgt $\|Pu\|_{\hat H}\le\frac1{2\pi}\int_0^{2\pi}\|U_\theta u\|_{\hat H}\,\mathrm d\theta=\|u\|_{\hat H}$, also bildet $P$ die Menge $b_a$ nach $b_a\cap D_{\mathrm{inv}}$ ab. Sei nun $\phi_1,\dots,\phi_N\in b_a$ eine endliche $\varepsilon$-Näherung von $b_a$ nach Hilfssatz~\ref{lem:rellich}. Zu $u\in b_a\cap D_{\mathrm{inv}}$ gibt es ein $i$ mit $\|u-\phi_i\|_{L^2}\le\varepsilon$. Wegen $Pu=u$ und $\|P\|\le1$ ist dann
+			\[
+			\|u-P\phi_i\|_{L^2}=\|P(u-\phi_i)\|_{L^2}\le\varepsilon .
+			\]
+			Also ist $P\phi_1,\dots,P\phi_N\in b_a\cap D_{\mathrm{inv}}$ eine endliche $\varepsilon$-Näherung von $b_a\cap D_{\mathrm{inv}}$.
 		\end{enumerate}
-		Mit diesen Beobachtungen übertragen sich alle Schritte des Beweises von Theorem~\ref{thm:friedrichs}. Die Vervollständigung $\mathfrak Q_{\mathrm{inv}}$ von $D_{\mathrm{inv}}$ liegt in $L^2_{\mathrm{inv}}$, der Rieszsche Darstellungssatz wird in $\mathfrak Q_{\mathrm{inv}}$ angewandt, und $\hat{\mathfrak L}\hat H_{\mathrm{red}}\psi=\psi$ gilt für $\psi\in D_{\mathrm{inv}}$, weil $\hat H_{\mathrm{red}}\psi\in D_{\mathrm{inv}}$ ist. Wir erhalten so einen selbstadjungierten Operator $\hat H_F$ auf $L^2_{\mathrm{inv}}\cong\mathfrak h_{\mathrm{QED}}$ mit kompakter Resolvente und $\hat H_F\ge E_0$. Für $n$ gilt $n=2|V|+(|E|-|V|+1)=|V|+|E|+1$.
+		Mit diesen Beobachtungen übertragen sich alle Schritte des Beweises von Theorem~\ref{thm:friedrichs}. Die Vervollständigung $\mathfrak Q_{\mathrm{inv}}$ von $D_{\mathrm{inv}}$ liegt in $L^2_{\mathrm{inv}}$, der Rieszsche Darstellungssatz wird in $\mathfrak Q_{\mathrm{inv}}$ angewandt, und $\hat{\mathfrak L}\hat H_{\mathrm{red}}\psi=\psi$ gilt für $\psi\in D_{\mathrm{inv}}$, weil $\hat H_{\mathrm{red}}\psi\in D_{\mathrm{inv}}$ ist. Wir erhalten so einen selbstadjungierten Operator $\hat H_F$ auf $L^2_{\mathrm{inv}}\cong\mathfrak h_{\mathrm{QED}}$ mit kompakter Resolvente und $\hat H_F\ge E_0$. Für $n$ gilt $n=2|V|+(|E|-|V|+1)=|V|+|E|+1$.\\
+		\\
+		Auch der Beweis von Theorem~\ref{thm:kern} überträgt sich. Die Gleichung $a_{\hat H}(u,v)=\langle f,v\rangle_{L^2}$ gilt für $u\in\mathfrak D_{\hat H}$ zunächst für $v\in D_{\mathrm{inv}}$ und wegen $a_{\hat H}(u,v)=a_{\hat H}(u,Pv)$ und $\langle f,v\rangle_{L^2}=\langle f,Pv\rangle_{L^2}$ dann für alle $v\in D$. Da $\gamma$ und $\chi_\delta$ radial sind, ist mit $u$ auch $\chi_\delta*(\gamma u)$ invariant, liegt also in $D_{\mathrm{inv}}$.
 	\end{proof}
 	
 	\begin{remark}[Lösbarkeit der Schrödingergleichung]\label{rem:QED-dynamik}
-		Da $\hat H_F^{-1}$ kompakt, selbstadjungiert und positiv ist, gibt es nach dem Spektralsatz für kompakte selbstadjungierte Operatoren eine Orthonormalbasis $(\psi_j)_{j\ge1}$ von $\mathfrak h_{\mathrm{QED}}$ aus Eigenvektoren von $\hat H_F$. Die zugehörigen Eigenwerte $E_0\le\mathcal E_1\le\mathcal E_2\le\dots$ haben endliche Vielfachheit und streben gegen unendlich. Für jedes $\psi_0\in\mathfrak h_{\mathrm{QED}}$ ist
+		Wir konstruieren die Zeitentwicklung aus $T:=\hat H_F^{-1}$. Der Operator $T$ ist selbstadjungiert mit $0\le T\le s_0:=1/E_0$. Für eine stetige Funktion $g:[0,s_0]\to\mathbb C$ ist nach dem Funktionalkalkül für beschränkte selbstadjungierte Operatoren \cite[Kap.~7, (8.22)]{BishopBridges1985}
+		der Operator $g(T)$ definiert, mit $\|g(T)\|\le\|g\|_\infty$, $g(T)^\dagger=\overline g(T)$ und $(gh)(T)=g(T)h(T)$. Für $t\in\mathbb R$ sei
 		\[
-		\psi(t)=e^{-it\hat H_F}\psi_0=\sum_{j\ge1}e^{-i\mathcal E_jt}\langle\psi_j,\psi_0\rangle\,\psi_j
+		g_t(s):=s\,e^{-it/s}\quad(s>0),\qquad g_t(0):=0 .
 		\]
-		für alle $t\in\mathbb R$ definiert und erhält die Norm. Für $\psi_0\in\mathfrak D_{\hat H}$ ist $\psi$ differenzierbar und löst die Schrödingergleichung $i\,\partial_t\psi=\hat H_F\psi$. Wir haben damit eine selbstadjungierte Erweiterung und eine wohldefinierte Dynamik konstruiert.\\
+		Wegen $|g_t(s)|=s$ ist $g_t$ auf $[0,s_0]$ stetig. Für $\psi_0=Tf\in\mathfrak D_{\hat H}$ setzen wir
+		\begin{equation}\label{eq:zeitentwicklung}
+			e^{-it\hat H_F}\psi_0:=g_t(T)f,\qquad f=\hat H_F\psi_0 .
+		\end{equation}
+		Aus $|g_t(s)|^2=s^2$ folgt $\|g_t(T)f\|^2=\langle f,T^2f\rangle=\|\psi_0\|^2$. Da $\mathfrak D_{\hat H}$ dicht ist, setzt sich $e^{-it\hat H_F}$ zu einer Isometrie auf ganz $\mathfrak h_{\mathrm{QED}}$ fort.\\
 		\\
-		Ohne den Coulombterm ist $-\frac12\Delta+V$ mit stetigem $V\ge0$ nach \cite[Prop.~3.11]{Haslinger}, angewandt auf $2\cdot(-\frac12\Delta+V)=-\Delta+2V$, auf $C_0^\infty$ wesentlich selbstadjungiert. Die Friedrichs-Erweiterung ist dann die einzige selbstadjungierte Erweiterung. Der Coulombterm $K$ ist jedoch ein Differentialoperator zweiter Ordnung mit polynomialen Koeffizienten und fällt nicht unter dieses Kriterium. Ob $D_{\mathrm{inv}}$ ein Kern von $\hat H_F$ ist, ob also $\hat H_{\mathrm{red}}$ auf $D_{\mathrm{inv}}$ wesentlich selbstadjungiert und diese Erweiterung die einzige ist, haben wir daher nicht gezeigt.
+		Es gilt $T\,g_t(T)=g_t(T)\,T$ und $g_s\,g_t=\mathrm{id}\cdot g_{s+t}$. Auf dem dichten Teilraum $\mathrm{Bild}(T^2)$ folgt daraus
+		\[
+		e^{-is\hat H_F}e^{-it\hat H_F}T^2f=g_s(T)\,g_t(T)f=T\,g_{s+t}(T)f=e^{-i(s+t)\hat H_F}T^2f .
+		\]
+		Die $e^{-it\hat H_F}$ bilden also eine Gruppe, und wegen $e^{-it\hat H_F}e^{it\hat H_F}=1$ sind sie unitär. Außerdem vertauschen sie mit $T$.\\
+		\\
+		Für die Differenzierbarkeit benutzen wir die Taylorformel. Für $s>0$ und $h\in\mathbb R$ ist
+		\[
+		\bigl|s\,g_{t+h}(s)-s\,g_t(s)+ih\,g_t(s)\bigr|=s^2\,\bigl|e^{-ih/s}-1+ih/s\bigr|\le\tfrac12h^2 .
+		\]
+		Mit $\psi(t):=e^{-it\hat H_F}\psi_0$ ist daher für $\psi_0=T^2f$
+		\[
+		\|\psi(t+h)-\psi(t)+ih\,e^{-it\hat H_F}\hat H_F\psi_0\|\le\tfrac12h^2\|f\| .
+		\]
+		Also ist $\psi$ auf $\mathrm{Bild}(T^2)$ differenzierbar. Insbesondere ist $t\mapsto e^{-it\hat H_F}\psi_0$ dort stetig und wegen der Isometrie dann für jedes $\psi_0\in\mathfrak h_{\mathrm{QED}}$. Integration ergibt
+		\begin{equation}\label{eq:schroedinger-integral}
+			\psi(t)=\psi_0-i\int_0^te^{-is\hat H_F}\hat H_F\psi_0\,\mathrm ds .
+		\end{equation}
+		Schreiben wir $\psi_0=Tf$ und $\hat H_F\psi_0=f$, so sind beide Seiten stetig in $f$. Die Gleichung gilt daher nicht nur für $f\in\mathrm{Bild}(T)$, sondern für alle $f$, also für jedes $\psi_0\in\mathfrak D_{\hat H}$. Da $e^{-it\hat H_F}$ mit $T$ vertauscht, liegt $\psi(t)=T\,e^{-it\hat H_F}f$ in $\mathfrak D_{\hat H}$ mit $\hat H_F\psi(t)=e^{-it\hat H_F}\hat H_F\psi_0$. Somit löst $\psi$ für jedes $\psi_0\in\mathfrak D_{\hat H}$ die Schrödingergleichung $i\,\partial_t\psi=\hat H_F\psi$. Wir haben damit eine selbstadjungierte Erweiterung und eine wohldefinierte Dynamik konstruiert.\\
+		\\
+		Klassisch gibt es nach dem Spektralsatz für kompakte selbstadjungierte Operatoren zusätzlich eine Orthonormalbasis $(\psi_j)_{j\ge1}$ von $\mathfrak h_{\mathrm{QED}}$ aus Eigenvektoren von $\hat H_F$. Die zugehörigen Eigenwerte $E_0\le\mathcal E_1\le\mathcal E_2\le\dots$ haben endliche Vielfachheit und streben gegen unendlich, und es ist
+		\[
+		e^{-it\hat H_F}\psi_0=\sum_{j\ge1}e^{-i\mathcal E_jt}\langle\psi_j,\psi_0\rangle\,\psi_j .
+		\]
+		Das Spektrum ist in diesem Sinn rein diskret. Die Existenz der Eigenbasis ist nicht konstruktiv, denn um Eigenvektoren zu bestimmen, muss man entscheiden, welche Eigenwerte übereinstimmen. Die Eigenwerte selbst lassen sich dagegen beliebig genau berechnen. Ist nämlich $\Pi$ die Projektion auf einen endlichdimensionalen Unterraum mit $\|T-\Pi T\Pi\|\le\eta$ wie im Beweis von Theorem~\ref{thm:friedrichs}, so unterscheiden sich die der Größe nach geordneten Eigenwerte $1/\mathcal E_j$ von $T$ und die der Matrix $\Pi T\Pi$ höchstens um $\eta$.
 	\end{remark}
 	\begin{remark}[Zur Eindeutigkeit]\label{rem:QED-eindeutigkeit}
-		Die Friedrichs-Erweiterung ist unter den selbstadjungierten Erweiterungen von $\hat H_{\mathrm{red}}$ ausgezeichnet. Ihr Formbereich $\mathfrak Q_{\hat H}$ besteht aus den Zuständen endlicher Energie, und ihre Energieform stimmt auf $D_{\mathrm{inv}}$ mit $\langle\psi,\hat H_{\mathrm{red}}\psi\rangle$ überein. Ob $D_{\mathrm{inv}}$ ein Kern von $\hat H_F$ ist und damit jede selbstadjungierte Erweiterung mit $\hat H_F$ übereinstimmt, lassen wir offen. Ein möglicher Weg wäre ein Vergleich mit dem Oszillator $N=-\Delta_y+|y|^2+1$, für den alle Terme von $\hat H_{\mathrm{red}}$ polynomial sind.
+		Nach Theorem~\ref{cor:QED-selbstadjungiert} ist die Dynamik allein durch den Differentialausdruck $\hat H_{\mathrm{red}}$ auf $D_{\mathrm{inv}}$ festgelegt. Randbedingungen im Unendlichen müssen nicht gewählt werden. Der Formbereich $\mathfrak Q_{\hat H}$ besteht aus den Zuständen endlicher Energie, und die Energieform von $\hat H_F$ stimmt auf $D_{\mathrm{inv}}$ mit $\langle\psi,\hat H_{\mathrm{red}}\psi\rangle$ überein.\\
+		\\
+		Ohne den Coulombterm ist die wesentliche Selbstadjungiertheit von $-\frac12\Delta+V$ mit stetigem $V\ge0$ bekannt \cite[Prop.~3.11]{Haslinger}. Der Coulombterm $K$ ist ein Differentialoperator zweiter Ordnung mit quadratisch wachsenden Koeffizienten und fällt nicht unter dieses Kriterium. Unser Beweis kommt trotzdem durch, weil $K$ nur längs der Drehungen ableitet und die Abschneide- und Glättungsfunktionen radial sind.
 	\end{remark}
 	\noindent
-	Damit ist der abschließende Beweis gelungen. Die skalare Quantenelektrodynamik auf einem metrischen planaren Netz besitzt einen selbstadjungierten Hamiltonoperator mit rein diskretem Spektrum, und die Schrödingergleichung ist für jeden Anfangszustand lösbar. Im folgenden Abschnitt berechnen wir dieses Spektrum und die zugehörige Dynamik für das Tetraeder und das Ikosaeder numerisch.
+	Damit ist der abschließende Beweis gelungen. Die skalare Quantenelektrodynamik auf einem metrischen planaren Netz besitzt einen eindeutig bestimmten selbstadjungierten Hamiltonoperator mit kompakter Resolvente, und die Schrödingergleichung ist für jeden Anfangszustand aus $\mathfrak D_{\hat H}$ lösbar. Im folgenden Abschnitt berechnen wir dieses Spektrum und die zugehörige Dynamik für das Tetraeder und das Ikosaeder numerisch.
 	\section{Das Tetraeder als vollständige Quantenelektrodynamik}\label{sec:tetraeder_qed}
 	
-	Wir ernten nun die Früchte der vorangegangenen Abschnitte. Nach Folgerung~\ref{cor:QED-selbstadjungiert} besitzt der reduzierte Hamiltonoperator aus Theorem~\ref{thm:QED-reduziert} ein rein diskretes Spektrum. Auf dem Tetraeder ist der Konfigurationsraum klein genug, dass wir die tiefsten Eigenwerte und die Zeitentwicklung in einer geeigneten Basis numerisch berechnen können. Wir erhalten so ein vollständig berechenbares Modell einer wechselwirkenden Quantenfeldtheorie mit Teilchen, Antiteilchen, Photonen und Coulombwechselwirkung.\\ \\
+	Wir ernten nun die Früchte der vorangegangenen Abschnitte. Nach Bemerkung~\ref{rem:QED-dynamik} besitzt der reduzierte Hamiltonoperator aus Theorem~\ref{thm:QED-reduziert} ein rein diskretes Spektrum. Auf dem Tetraeder ist der Konfigurationsraum klein genug, dass wir die tiefsten Eigenwerte und die Zeitentwicklung in einer geeigneten Basis numerisch berechnen können. Wir erhalten so ein vollständig berechenbares Modell einer wechselwirkenden Quantenfeldtheorie mit Teilchen, Antiteilchen, Photonen und Coulombwechselwirkung.\\ \\
 	%
-	Wir wählen das regelmäßige Tetraeder mit Kantenlänge $a=1$, also $r=1$, $r_D=1/\sqrt3$ und $\mathbb A_D=\mathbb A=\sqrt3/4$. Die Permittivität $\varepsilon$ und die Permeabilität $\mu$ seien konstant mit $\mu=1/\varepsilon$, sodass die Lichtgeschwindigkeit $c=(\varepsilon\mu)^{-1/2}=1$ ist. Die Masse sei $m=1$.
+	Wir wählen das regelmäßige Tetraeder mit Kantenlänge $a=1$, also $r=1$, $r_D=1/\sqrt3$ und $\mathbb A_D=\mathbb A=\sqrt3/4$. Die Permittivität $\epsilon$ und die Permeabilität $\mu$ seien konstant mit $\mu=1/\epsilon$, sodass die Lichtgeschwindigkeit $c=(\epsilon\mu)^{-1/2}=1$ ist. Die Masse sei $m=1$.
 	
 	\begin{remark}[Die Kopplungskonstante]\label{rem:tetraeder_kopplung}
-		Die Eigenfrequenzen des freien Maxwellfeldes hängen bei $\varepsilon\mu=1$ nicht von $\varepsilon$ ab. Auf dem Tetraeder ist $\dim\mathfrak K_{\mathrm{phys}}=|E|-|V|+1=3$, und alle drei Photonenmoden haben die Frequenz $\omega=4$. Der Parameter $\varepsilon$ geht daher nur an zwei Stellen in $\hat H_{\mathrm{red}}$ ein. Die Amplitude des Feldoperators $\hat{\Af}_{\mathrm{phys}}$ skaliert wie $\varepsilon^{-1/2}$, und die Greensche Funktion $G_\varepsilon$ im Coulombterm skaliert wie $\varepsilon^{-1}$. Die Größe
+		Die Eigenfrequenzen des freien Maxwellfeldes hängen bei $\epsilon\mu=1$ nicht von $\epsilon$ ab. Auf dem Tetraeder ist $\dim\mathfrak K_{\mathrm{phys}}=|E|-|V|+1=3$, und alle drei Photonenmoden haben die Frequenz $\omega=4$. Der Parameter $\epsilon$ geht daher nur an zwei Stellen in $\hat H_{\mathrm{red}}$ ein. Die Amplitude des Feldoperators $\hat{\Af}_{\mathrm{phys}}$ skaliert wie $\epsilon^{-1/2}$, und die Greensche Funktion $G_\epsilon$ im Coulombterm skaliert wie $\epsilon^{-1}$. Die Größe
 		\[
-		g:=\frac1\varepsilon
+		g:=\frac1\epsilon
 		\]
 		spielt also die Rolle des Quadrats der Elementarladung. Für $g\to0$ entkoppeln Klein-Gordon-Feld und Maxwellfeld.
 	\end{remark}
@@ -7187,17 +7491,17 @@
 		\hat\Psi(x)&=\sum_{j=0}^{3}\frac{f_j(x)}{\sqrt{\Omega_j}}\bigl(\hat A_j+\hat B_j^{\dagger}\bigr),\\
 		\hat{\Af}_{\mathrm{phys}}(e)&=\sum_{k=1}^{3}\frac{h_k(e)}{\sqrt{2\omega_k}}\bigl(\hat a_k+\hat a_k^{\dagger}\bigr),
 	\end{align*}
-	wobei $(f_j)$ eine $\lambda$-Orthonormalbasis aus Eigenvektoren von $\Delta_\lambda^{0}$ und $(h_k)$ eine $\varepsilon$-Orthonormalbasis aus Eigenvektoren des Maxwelloperators auf $\mathfrak K_{\mathrm{phys}}$ ist.
+	wobei $(f_j)$ eine $\lambda$-Orthonormalbasis aus Eigenvektoren von $\Delta_\lambda^{0}$ und $(h_k)$ eine $\epsilon$-Orthonormalbasis aus Eigenvektoren des Maxwelloperators auf $\mathfrak K_{\mathrm{phys}}$ ist.
 	Der Ladungsoperator $\hat Q=\sum_j(\hat n_{j+}-\hat n_{j-})$ ist in dieser Basis diagonal. Da $\hat H_{\mathrm{red}}$ mit $\hat Q$ vertauscht, können wir jeden Ladungssektor getrennt behandeln. Der physikalische Hilbertraum $\mathfrak h_{\mathrm{QED}}$ ist der Sektor $Q=0$. Den Sektor $Q=1$ betrachten wir nur als Vergleich für eine einzelne Ladung, deren Gaußgesetz auf dem geschlossenen Netz nicht erfüllbar ist.\\ \\
 	%
-	Die Wechselwirkung besteht aus zwei Teilen. Der Coulombterm $\tfrac12\langle\hat\rho,G_\varepsilon\hat\rho\rangle_\lambda$ ist ein Polynom vierten Grades in den Erzeugern und Vernichtern des Klein-Gordon-Feldes. Der Eich-Laplace enthält die Phasen $e^{i\hat{\Af}_{\mathrm{phys}}(e)r(e)}$. Diese berechnen wir in der abgeschnittenen Photonenbasis als Matrixexponential, ohne nach $g$ zu entwickeln. Abgeschnitten wird bei höchstens $N_K$ Klein-Gordon-Quanten und höchstens $N_P$ Photonen. Für alle gezeigten Ergebnisse ist $N_K=N_P=4$. Der Vergleich mit $N_K=6$ beziehungsweise $N_P=6$ ändert bei $g=1$ die Grundzustandsenergie um weniger als $10^{-4}$ und die Anregungsenergien um höchstens $0{,}2\,\%$.
+	Die Wechselwirkung besteht aus zwei Teilen. Der Coulombterm $\tfrac12\langle\hat\rho,G_\epsilon\hat\rho\rangle_\lambda$ ist ein Polynom vierten Grades in den Erzeugern und Vernichtern des Klein-Gordon-Feldes. Der Eich-Laplace enthält die Phasen $e^{i\hat{\Af}_{\mathrm{phys}}(e)r(e)}$. Abgeschnitten wird bei höchstens $N_K$ Klein-Gordon-Quanten und höchstens $N_P$ Photonen. Für die Phasen genügt es nicht, das Matrixexponential in der abgeschnittenen Basis zu bilden, denn das ergibt nicht die Matrixelemente der Phasen. Wir berechnen es deshalb ohne Entwicklung nach $g$ in einer größeren Basis mit bis zu $N_P+6$ Photonen und schränken das Ergebnis danach auf höchstens $N_P$ Photonen ein. Die Energien stimmen dann bis $g=3$ auf mindestens $10^{-11}$ mit denen überein, die man aus den exakten Matrixelementen erhält. Für alle gezeigten Ergebnisse ist $N_K=N_P=4$. Der Vergleich mit $N_K=6$ beziehungsweise $N_P=6$ ändert bei $g=1$ die Grundzustandsenergie um weniger als $10^{-4}$ und die Anregungsenergien relativ um höchstens $0{,}2\,\%$. Für die tiefste Paarenergie sind das absolut etwa $0{,}005$. Bei $g=2$ ist ihr Fehler mit etwa $1\,\%$ größer. Für die Abbildungen genügt das. Für die Bindungsenergien, die selbst nur einige Hundertstel betragen, genügt es nicht. Diese berechnen wir gesondert in Bemerkung~\ref{rem:bindungsenergie}.
 	
 	\begin{remark}[Was die Numerik berechnet]\label{rem:tetraeder_rayleigh_ritz}
-		Die Fockzustände der freien Moden sind Polynome mal Gaußfunktionen und haben endliche Energie. Die Diagonalisierung in einem endlichen Teilraum aus solchen Zuständen ist daher ein Rayleigh--Ritz-Verfahren für die Form $a_{\hat H}$. Nach dem Min-Max-Prinzip \cite{Teschl} sind die so erhaltenen Energien obere Schranken für die Eigenwerte $\mathcal E_j$ der Friedrichs-Erweiterung aus Folgerung~\ref{cor:QED-selbstadjungiert}, und sie fallen, wenn die Basis vergrößert wird.
+		Die Fockzustände der freien Moden sind Polynome mal Gaußfunktionen und haben endliche Energie. Die Diagonalisierung in einem endlichen Teilraum aus solchen Zuständen ist daher ein Rayleigh--Ritz-Verfahren für die Form $a_{\hat H}$, sofern alle Matrixelemente der Form exakt sind. Das ist hier bis auf die genannte Genauigkeit und die Rundungsfehler erfüllt. Nach dem Min-Max-Prinzip \cite{Teschl} sind die so erhaltenen Energien obere Schranken für die Eigenwerte $\mathcal E_j$ der Friedrichs-Erweiterung aus Theorem~\ref{cor:QED-selbstadjungiert}, und sie steigen nicht, wenn die Basis vergrößert wird. Für Differenzen von Energien gilt das nicht. Anregungsenergien und Bindungsenergien sind daher keine Schranken und müssen eigens auf Konvergenz geprüft werden.
 	\end{remark}
 	
 	\begin{remark}[Kontrollen]\label{rem:tetraeder_kontrollen}
-		Das Programm wurde an folgenden Aussagen geprüft. Der aus den Feldoperatoren aufgebaute freie Hamiltonoperator stimmt mit $\sum_j\Omega_j(\hat n_{j+}+\hat n_{j-}+1)$ überein. Der aus $\hat q(x)=\hat\Phi_I\hat\pi_R-\hat\Phi_R\hat\pi_I$ aufgebaute Ladungsoperator stimmt mit $\sum_j(\hat n_{j+}-\hat n_{j-})$ überein. Für $g\to0$ ergibt sich das freie Spektrum. Die Gleichheit $\hat H_{\mathrm{QED}}\Gamma F=\Gamma\hat H_{\mathrm{red}}F$ aus Theorem~\ref{thm:QED-reduziert} wurde unabhängig davon symbolisch für zufällige $\varepsilon$ und $\mu$ nachgerechnet.
+		Das Programm wurde an folgenden Aussagen geprüft. Der aus den Feldoperatoren aufgebaute freie Hamiltonoperator stimmt mit $\sum_j\Omega_j(\hat n_{j+}+\hat n_{j-}+1)$ überein. Der aus $\hat q(x)=\hat\Phi_I\hat\pi_R-\hat\Phi_R\hat\pi_I$ aufgebaute Ladungsoperator stimmt mit $\sum_j(\hat n_{j+}-\hat n_{j-})$ überein. Für $g\to0$ ergibt sich das freie Spektrum. Die Gleichheit $\hat H_{\mathrm{QED}}\Gamma F=\Gamma\hat H_{\mathrm{red}}F$ aus Theorem~\ref{thm:QED-reduziert} wurde unabhängig davon symbolisch für zufällige $\epsilon$ und $\mu$ nachgerechnet.
 	\end{remark}
 	
 	\subsection{Das Spektrum}
@@ -7207,7 +7511,7 @@
 	Mit wachsendem $g$ beobachten wir drei Effekte.
 	\begin{enumerate}
 		\item Alle Paarenergien steigen. Eine einzelne Ladung trägt eine Selbstenergie, denn ihr Coulombfeld und die Ankopplung an das Photonenfeld kosten Energie. Sei $E_G$ die Grundzustandsenergie im Sektor $Q=0$ und $E^{(1)}$ die tiefste Energie im Sektor $Q=1$. Dann steigt $E^{(1)}-E_G$ von $1$ bei $g=0$ auf etwa $1{,}31$ bei $g=1$.
-		\item Das tiefste Paar liegt unter der Energie $2(E^{(1)}-E_G)$ zweier ungebundener Ladungen (gestrichelt). Die Differenz ist die Bindungsenergie durch die Coulombanziehung. Sie beträgt etwa $0{,}023$ bei $g=1$ und $0{,}084$ bei $g=2$. Das Tetraeder kennt also ein Analogon des Positroniums.
+		\item Das tiefste Paar liegt unter der Energie $2(E^{(1)}-E_G)$ zweier ungebundener Ladungen (gestrichelt). Die Differenz ist die Bindungsenergie. Sie beträgt $0{,}0238$ bei $g=1$ und $0{,}0887$ bei $g=2$ (Bemerkung~\ref{rem:bindungsenergie}). Das Tetraeder kennt also ein Analogon des Positroniums.
 		\item Die sechs Zustände bei $3{,}517$ spalten in zwei Tripletts auf. Die Ladungskonjugation vertauscht $\hat A_0^{\dagger}\hat B_j^{\dagger}|0\rangle$ und $\hat A_j^{\dagger}\hat B_0^{\dagger}|0\rangle$ und vertauscht mit $\hat H_{\mathrm{red}}$. Die beiden Tripletts sind die unter der Ladungskonjugation symmetrischen und antisymmetrischen Kombinationen. Die dreifache Entartung innerhalb eines Tripletts bleibt wegen der Symmetrie des Tetraeders erhalten.
 	\end{enumerate}
 	Die Photonenzustände bei $4$ verschieben sich dagegen kaum. Die zugehörigen Linien kreuzen die aufsteigenden Paarlinien, wobei die Abbildung die Eigenwerte der Größe nach verbindet.
@@ -7215,7 +7519,7 @@
 	\begin{figure}[ht]
 		\centering
 		\includegraphics[width=0.8\textwidth]{Abbildungen/tetraeder_qed_spektrum.pdf}
-		\caption{Tiefste Anregungsenergien $E-E_G$ der skalaren QED auf dem Tetraeder im Sektor $Q=0$ in Abhängigkeit von der Kopplung $g=1/\varepsilon$ ($m=1$, $c=1$, Kantenlänge $1$). Gestrichelt ist die doppelte Energie einer einzelnen Ladung aus dem Sektor $Q=1$.}
+		\caption{Tiefste Anregungsenergien $E-E_G$ der skalaren QED auf dem Tetraeder im Sektor $Q=0$ in Abhängigkeit von der Kopplung $g=1/\epsilon$ ($m=1$, $c=1$, Kantenlänge $1$). Gestrichelt ist die doppelte Energie einer einzelnen Ladung aus dem Sektor $Q=1$.}
 		\label{fig:tetraeder_qed_spektrum}
 	\end{figure}
 	\begin{remark}[Warum ein Photon kein Paar erzeugt]\label{rem:tetraeder_resonanz}
@@ -7223,7 +7527,7 @@
 		\[
 		\langle h_k,\operatorname{grad}_\lambda f_1\rangle_{\lambda\mathfrak K}=-\langle\operatorname{div}_\lambda h_k,f_1\rangle_{\lambda\mathfrak E}=0,
 		\]
-		denn bei konstantem $\varepsilon$ folgt aus $h_k\in\mathfrak K_{\mathrm{phys}}=\ker(\operatorname{div}_\lambda\varepsilon)$ schon $\operatorname{div}_\lambda h_k=0$. Ein transversales Photon kann dieses Paar daher in erster Ordnung nicht erzeugen.
+		denn bei konstantem $\epsilon$ folgt aus $h_k\in\mathfrak K_{\mathrm{phys}}=\ker(\operatorname{div}_\lambda\epsilon)$ schon $\operatorname{div}_\lambda h_k=0$. Ein transversales Photon kann dieses Paar daher in erster Ordnung nicht erzeugen.
 	\end{remark}
 	
 	\subsection{Dynamik eines Paares}
@@ -7263,14 +7567,43 @@
 	%
 	Mit $2\cdot12$ Klein-Gordon-Moden und $19$ Photonenmoden ist ein Abschneiden nach der Gesamtzahl der Quanten zu grob. Wir nehmen stattdessen alle freien Basiszustände, deren freie Energie höchstens $E_c$ beträgt. Für $E_c=8$ hat der Sektor $Q=0$ die Dimension $4571$, für $E_c=9$ die Dimension $11749$. Die Anregungsenergien ändern sich zwischen beiden um höchstens $0{,}012$. Die Phasen $e^{i\hat{\Af}_{\mathrm{phys}}(e)r(e)}$ sind Produkte von Verschiebungsoperatoren der einzelnen Photonenmoden, deren Matrixelemente wir ohne Entwicklung berechnen. Am Tetraeder liefert dieses Verfahren für wachsendes $E_c$ dieselben Werte wie die Rechnung mit Quantenzahlschranke.\\ \\
 	%
-	Abbildung~\ref{fig:ikosaeder_qed_spektrum} zeigt die tiefsten Anregungen im Sektor $Q=0$ für $E_c=8$. Die Farbe gibt die mittlere Photonenzahl des Eigenzustandes an. Die Photonenzustände verschieben sich mit wachsendem $g$ kaum, die Paarzustände steigen dagegen stark an. Die tiefste Anregung ist für alle $g$ ein Photon. Bei $g\approx1{,}25$ kreuzt das tiefste Paar die fünf Einphotonenzustände bei $2\sqrt2$. Das tiefste Paar ist wieder gebunden. Seine Bindungsenergie gegenüber $2(E^{(1)}-E_G)$ beträgt etwa $0{,}023$ bei $g=1$ und $0{,}080$ bei $g=2$.
+	Abbildung~\ref{fig:ikosaeder_qed_spektrum} zeigt die tiefsten Anregungen im Sektor $Q=0$ für $E_c=8$. Die Farbe gibt die mittlere Photonenzahl des Eigenzustandes an. Die Photonenzustände verschieben sich mit wachsendem $g$ kaum, die Paarzustände steigen dagegen stark an. Die tiefste Anregung ist für alle $g$ ein Photon. Bei $g\approx1{,}25$ kreuzt das tiefste Paar die fünf Einphotonenzustände bei $2\sqrt2$. Das tiefste Paar ist wieder gebunden. Seine Bindungsenergie gegenüber $2(E^{(1)}-E_G)$ beträgt etwa $0{,}013$ bei $g=1$ und etwa $0{,}064$ bei $g=2$. Sie ist also deutlich kleiner als am Tetraeder. Aus den Daten der Abbildung lässt sie sich nicht zuverlässig ablesen, wie die folgende Bemerkung zeigt.
 	
 	\begin{figure}[ht]
 		\centering
 		\includegraphics[width=0.8\textwidth]{Abbildungen/ikosaeder_qed_spektrum.pdf}
-		\caption{Tiefste Anregungsenergien der skalaren QED auf dem Ikosaeder im Sektor $Q=0$ ($m=1$, $c=1$, Kantenlänge $1$, $E_c=8$). Die Farbe gibt die mittlere Photonenzahl an. Gestrichelt ist die doppelte Energie einer einzelnen Ladung.}
+		\caption{Tiefste Anregungsenergien der skalaren QED auf dem Ikosaeder im Sektor $Q=0$ ($m=1$, $c=1$, Kantenlänge $1$, $E_c=8$). Die Farbe gibt die mittlere Photonenzahl an. Gestrichelt ist die doppelte Energie einer einzelnen Ladung. Der Abstand zum tiefsten Paar ist bei diesem Abschnitt noch nicht konvergiert.}
 		\label{fig:ikosaeder_qed_spektrum}
 	\end{figure}
+	
+	\begin{remark}[Konvergenz der Bindungsenergie]\label{rem:bindungsenergie}
+		Sei $E_P$ die Energie des tiefsten Paares. Die Bindungsenergie
+		\[
+		B=2E^{(1)}-E_G-E_P
+		\]
+		ist eine kleine Differenz großer Zahlen. Schneidet man alle drei Zustände bei derselben freien Gesamtenergie $E_c$ ab, so bleibt dem Paar weniger Spielraum für virtuelle Quanten als dem Vakuum, und $B$ schwankt stark. Am Tetraeder erhält man so bei $g=1$ für $E_c=8,11,14$ die Werte $0{,}023$, $0{,}015$ und $0{,}024$. Wir geben daher jedem Zustand denselben Spielraum $E_a$ und schneiden das Vakuum bei $E_a$, die einzelne Ladung bei $E_a+m$ und das Paar bei $E_a+2m$ ab. Das ergibt für $B$
+		\begin{center}
+			\setlength{\tabcolsep}{4pt}
+			\begin{tabular}{c|cccc|cccc}
+				& \multicolumn{4}{c|}{Tetraeder} & \multicolumn{4}{c}{Ikosaeder}\\
+				$E_a$ & $8$ & $14$ & $20$ & $23$ & $5$ & $6$ & $7$ & $8$\\\hline
+				$g=1$ & $0{,}0239$ & $0{,}0238$ & $0{,}0238$ & $0{,}0238$ & $0{,}0136$ & $0{,}0135$ & $0{,}0136$ & $0{,}0130$\\
+				$g=2$ & $0{,}0882$ & $0{,}0886$ & $0{,}0887$ & $0{,}0887$ & $0{,}0650$ & $0{,}0656$ & $0{,}0668$ & $0{,}0635$
+			\end{tabular}
+		\end{center}
+		Am Tetraeder sind auch die drei Einzelenergien konvergiert. Sie ändern sich zwischen $E_a=20$ und $E_a=23$ um weniger als $5\cdot10^{-5}$. Am Ikosaeder ändern sie sich im letzten Schritt noch um etwa $0{,}015$ bei $g=1$, also um mehr als $B$ selbst, und um etwa $0{,}02$ bei $g=2$. Dort beruht der Wert darauf, dass sich diese Fehler in der Differenz weitgehend aufheben. Er ist daher eine Schätzung und keine Schranke.\\
+		\\
+		Für kleine $g$ wächst $B$ wie $g^2$. In erster Ordnung trägt der Coulombterm nicht bei, denn das Paar in der konstanten Mode $f_0$ hat konstante Ladungsdichten, und $G_\epsilon$ bildet Konstanten auf null ab. In zweiter Ordnung streut die Coulombanziehung das Paar aus der Mode $0$ in die Paare der Moden $j\ge1$. Das Matrixelement des Ladungsoperators eines Teilchens zwischen $f_0$ und $f_j$ enthält den Faktor $\frac{\Omega_j+m}{2\sqrt{m\Omega_j}}$, und $G_\epsilon$ hat auf $f_j$ den Eigenwert $g/(\Omega_j^2-m^2)$. Der Betrag des Matrixelements der Anziehung ist daher
+		\[
+		\frac{g}{A}\,\frac{\Omega_j+m}{4m\,\Omega_j\,(\Omega_j-m)},\qquad A=\sum_{x\in V}\mathbb A_D(x).
+		\]
+		Teilt man sein Quadrat durch die Energiedifferenz $2(\Omega_j-m)$ und summiert über $j$, so erhält man als Beitrag der Coulombanziehung allein
+		\[
+		B_C=\frac{g^2}{A^2}\sum_{j\ge1}\frac{(\Omega_j+m)^2}{32\,m^2\,\Omega_j^2\,(\Omega_j-m)^3}.
+		\]
+		Das sind $0{,}0175\,g^2$ am Tetraeder und $0{,}0082\,g^2$ am Ikosaeder, gegenüber numerisch etwa $0{,}033\,g^2$ und $0{,}014\,g^2$ für den vollen Hamiltonoperator. Gut die Hälfte der Bindung ist also die Coulombanziehung. Der Rest stammt von der Paarerzeugung und der Kopplung an die Photonen.
+	\end{remark}
+	
 	
 	Für die Dynamik setzen wir bei $g=1{,}5$ ein Teilchen an eine Ecke und ein Antiteilchen an den Gegenpol, wie beim Tetraeder. Die übrigen zehn Ecken bilden zwei Ringe zu je fünf Ecken, einen um jeden der beiden Pole. Die Drehungen um die Polachse lassen $\psi_0$ fest, daher tragen alle Ecken eines Ringes dieselbe Ladung. Die Ladungskonjugation zusammen mit der Punktspiegelung lässt $\psi_0$ ebenfalls fest, daher ist $\langle\hat q(-x)\rangle=-\langle\hat q(x)\rangle$. Abbildung~\ref{fig:ikosaeder_qed_dynamik} zeigt das Ergebnis.\\ \\
 	%
@@ -7302,19 +7635,15 @@
 		\caption{Eigenwerte des Eich-Laplace auf der Oberfläche eines Würfels mit $8\times8$ Quadraten je Seite in Abhängigkeit vom Fluss $\theta$ je Quadrat ($r=r_D=1$). Zulässig sind wegen der Flussquantisierung nur die Werte $\theta/2\pi=k/384$.}
 		\label{fig:hofstadter}
 	\end{figure}
-	\newpage
 	\section{Ausblick}\label{sec:ausblick}
 	
 	Zum Schluss sammeln wir einige Fragen, die dieses Buch offen lässt und die sich für eine Fortsetzung anbieten.
-	
-	\paragraph{Eindeutigkeit der Dynamik.}
-	Wir haben eine selbstadjungierte Erweiterung des reduzierten Hamiltonoperators konstruiert, die Friedrichs-Erweiterung aus Folgerung~\ref{cor:QED-selbstadjungiert}. Ob sie die einzige ist, ob also $D_{\mathrm{inv}}$ ein Kern von $\hat H_F$ ist, haben wir in Bemerkung~\ref{rem:QED-eindeutigkeit} offen gelassen. Da alle Terme von $\hat H_{\mathrm{red}}$ in den Koordinaten aus Bemerkung~\ref{rem:QED-koordinaten} polynomial sind, liegt ein Vergleich mit dem Oszillator $N=-\Delta_y+|y|^2+1$ nahe. Gelänge er, so wäre die Dynamik allein durch den Differentialausdruck festgelegt.
 	
 	\paragraph{Netze höheren Geschlechts.}
 	Auf einem Netz auf dem Torus gibt es nach Bemerkung~\ref{rem:torus} Kantenfunktionen mit $\mathrm{rot}(v)=0$, die keine Gradienten sind. Solche harmonischen Felder liegen in $\mathfrak K_{\mathrm{phys}}$, und auf ihnen verschwindet die magnetische Energie. Die Abschätzung $V\ge\frac12\min(m^2,\omega_1^2)\,|y|^2$ aus Hilfssatz~\ref{lem:QED-konfinierend} gilt dann nicht mehr, denn es ist $\omega_1=0$. Andererseits gehen diese Felder in den Klein-Gordon-Anteil nur über die Phasen $e^{i\Af r}$ ein, also über ihre Holonomien längs der geschlossenen Pfade um den Torus. Felder, deren Holonomien sich um ganzzahlige Vielfache von $2\pi$ unterscheiden, sind nach Bemerkung~\ref{rem:Eichgradient-Kern} eichäquivalent, und der Konfigurationsraum wird in diesen Richtungen kompakt. Wir erwarten daher weiterhin ein diskretes Spektrum, der Beweis bräuchte aber ein anderes Argument als das hier verwendete. Zugleich zeigen sich auf solchen Netzen Effekte, bei denen ein geladenes Teilchen ein Magnetfeld spürt, das auf seinem Weg verschwindet, weil nur die Holonomie zählt.
 	
 	\paragraph{Der Kontinuumsgrenzwert.}
-	Was geschieht, wenn das Netz immer feiner wird? Für die freien Felder ist zu erwarten, dass die Eigenfrequenzen gegen die der kontinuierlichen Theorie streben. Für die wechselwirkende Theorie ist das schon deshalb unklar, weil das Coulombpotential in zwei Dimensionen logarithmisch wächst. Die Selbstenergie einer Ladung, die in unserem Hamiltonoperator über $G_\varepsilon$ eingeht, wächst vermutlich wie der Logarithmus des Kehrwerts der Maschenweite. Ein Grenzwert ist daher ohne eine Renormierung der Parameter nicht zu erwarten.
+	Was geschieht, wenn das Netz immer feiner wird? Für die freien Felder ist zu erwarten, dass die Eigenfrequenzen gegen die der kontinuierlichen Theorie streben. Für die wechselwirkende Theorie ist das schon deshalb unklar, weil das Coulombpotential in zwei Dimensionen logarithmisch wächst. Die Selbstenergie einer Ladung, die in unserem Hamiltonoperator über $G_\epsilon$ eingeht, wächst vermutlich wie der Logarithmus des Kehrwerts der Maschenweite. Ein Grenzwert ist daher ohne eine Renormierung der Parameter nicht zu erwarten.
 	
 	\paragraph{Numerik.}
 	Die Rechnungen in Abschnitt~\ref{sec:tetraeder_qed} lassen sich auf größere Netze ausdehnen, und eine genauere numerische Behandlung des Spektralsatzes kompakter selbstadjungierter Operatoren soll in einer separaten Arbeit geschehen. Besonders anschaulich sind Strahlungsprozesse. In einer Näherung mit genau einem Teilchen-Antiteilchen-Paar und höchstens drei Photonen zerfällt ein hoch angeregter Zustand eines gebundenen Paares auf einer Kugel aus $92$ Ecken unter Aussendung von zwei Photonen in tiefere Zustände. Da das Licht das geschlossene Netz nicht verlassen kann, wird ein Teil davon später wieder absorbiert. Die zugehörigen Programme liegen dem Buch als Begleitmaterial bei.
@@ -7331,9 +7660,10 @@
 	
 	\begin{thebibliography}{}
 		\bibitem{Bishop1967} E.~Bishop, {\em Foundations of Constructive Analysis}, McGraw-Hill, New York, 1967.
+		\bibitem{BishopBridges1985} E.~Bishop und D.~Bridges, {\em Constructive Analysis}, Springer, 1985.
 		\bibitem{Teschl} G.~Teschl, {\em Mathematical Methods in Quantum Mechanics. With Applications to Schrödinger Operators}, Graduate Studies in Mathematics, American Mathematical Society, Providence. % Auflage, Band und Jahr der gelesenen Ausgabe
 		\bibitem{FrieseckeKoppen2009} G.~Friesecke und M.~Koppen, On the Ehrenfest theorem of quantum mechanics, {\em J. Math. Phys.} 50 (2009), 082102.
-		\bibitem{Haslinger} F.~Haslinger, Vorlesungsskript, Universität Wien,\\ \url{http://www.mat.univie.ac.at/~has/main2.pdf}, 2013.
+		\bibitem{Haslinger} F.~Haslinger, {\em Skript zu Theorie partieller Differentialgleichungen}, Vorlesungsskript, Universität Wien,\\ \url{http://www.mat.univie.ac.at/~has/main2.pdf}, 2013.
 	\end{thebibliography}
 \end{document}
 
